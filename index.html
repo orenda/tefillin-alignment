@@ -32,26 +32,21 @@ video,canvas {object-fit:contain; transform:scaleX(-1); pointer-events:none;}
 .icon {font:700 1.35rem/1 system-ui; min-inline-size:1.9rem; text-align:center; direction:ltr;}
 .readout strong {display:block; line-height:1.3;}
 .readout .en {color:inherit;}
-button {width:100%; min-height:52px; border:0; border-radius:12px; background:#174434; color:#fff; cursor:pointer; font:inherit; padding:6px 12px;}
-button:hover {background:#205843;}
-button:focus-visible {outline:3px solid #17563b; outline-offset:3px;}
-button strong {display:block;}
-button .en {color:#dceee4; text-align:center; font-size:.75rem;}
+button, #share {min-height:52px; border:0; border-radius:12px; background:#eaf1eb; color:#174434; cursor:pointer; font:inherit; padding:6px 10px; text-align:center;}
+button:hover, #share:hover {background:#dceee4;}
+button:focus-visible, #share:focus-visible {outline:3px solid #17563b; outline-offset:3px;}
+button .en, #share .en {color:inherit; text-align:center; font-size:.75rem;}
+#camera {width:100%; background:#174434; color:#fff;}
+#camera:hover {background:#205843;}
+#camera .en {color:#dceee4;}
+.actions {display:flex; flex-wrap:wrap; gap:8px; margin-block-start:8px;}
+.actions > * {flex:1 1 9rem;}
+#share {display:grid; align-content:center; text-decoration:none;}
 footer {padding-block-start:11px; margin-block-start:13px; border-block-start:1px solid #e7e8e2; color:#50564f; font-size:.77rem; line-height:1.5;}
 footer .en {font-size:.73rem; color:inherit;}
 .offline {margin:.45rem 0 0;}
 .offline[data-state=ready] {color:#17563b;}
-#install {margin-block-start:8px; background:#eaf1eb; color:#174434;}
-#install .en {color:inherit;}
 </style>
-
-
-
-
-
-
-
-
 </head>
 <body>
 <main>
@@ -62,7 +57,12 @@ footer .en {font-size:.73rem; color:inherit;}
  </div>
  <div class="readout" id="readout" role="status" data-state="off"><span class="icon" id="symbol" aria-hidden="true">○</span><div><strong id="stateHe">המצלמה כבויה</strong><span class="en" id="stateEn" lang="en">Camera off</span></div></div>
  <button id="camera" type="button" aria-pressed="false"><strong id="buttonHe">הפעל מצלמה</strong><span class="en" id="buttonEn" lang="en">Start camera</span></button>
- <button id="install" type="button" hidden><strong>התקן אפליקציה</strong><span class="en" lang="en">Install app</span></button>
+ <div class="actions">
+  <button id="install" type="button" hidden><strong>התקן אפליקציה</strong><span class="en" lang="en">Install app</span></button>
+  <a id="share" target="_blank" rel="noopener noreferrer">
+   <strong>שיתוף בוואטסאפ</strong><span class="en" lang="en">Share on WhatsApp</span>
+  </a>
+ </div>
  <footer>
   הבדיקה היא למרכוז ימינה ושמאלה בלבד. הווידאו נשאר במכשיר.<span class="en" lang="en">Left/right centering only. Video stays on your device.</span>
   <div id="offline" class="offline" role="status" data-state="pending"><span id="offlineHe">מכין שימוש ללא אינטרנט…</span><span class="en" id="offlineEn" lang="en">Preparing offline use…</span></div>
@@ -254,6 +254,12 @@ async function start() {
 }
 button.addEventListener('click',start);
 window.addEventListener('pagehide',()=>finish());
+
+// Share the public address even in a local preview or when opened with tracking parameters.
+const invitation = 'נסו את האפליקציה למרכוז תפילין של ראש בעזרת מצלמת הטלפון.\nhttps://orenda.github.io/tefillin-alignment/';
+const share = $('share');
+share.href = 'https://wa.me/?text=' + encodeURIComponent(invitation);
+share.addEventListener('click', () => { if (active) finish(); });
 
 const install = $('install');
 let installPrompt;

@@ -2,6 +2,20 @@
 
 A mirrored front-camera tool for left/right alignment. It uses the midpoint between the eyes and looks for the dark box high on the forehead. It does not check height or religious placement. Keep your face straight, keep the box and eyes in frame, and use even front lighting. Dark hair, shadows, or other dark objects can confuse it. Video stays on the device.
 
+## Share the app
+
+Tap **שיתוף בוואטסאפ / Share on WhatsApp** to open a Hebrew invitation in WhatsApp. Choose a chat, review the draft and tap Send. The app stops the camera before opening WhatsApp. The draft contains only the invitation and the public app link. Opening the WhatsApp link requires a connection.
+
+The `invitation` constant in `index.html` points to https://orenda.github.io/tefillin-alignment/ even when testing locally. Change it if you move the site.
+
+## How the detector works
+
+1. `start()` requests video only. `getModel()` loads the bundled MediaPipe face model on demand. `finish()` stops camera tracks and invalidates any pending start.
+2. `run()` processes at most one frame every 80 ms. `track()` uses the eyes to define the center, scale and angle of the search area.
+3. `boxRegion()` samples a 192 × 144 crop above the eyes. It groups neighboring dark pixels and checks size, shape, position and density. This is why dark hair or shadows can fool it.
+4. `run()` smooths the horizontal offset and reports alignment when the offset is less than 5% of the eye separation. `draw()` overlays the guide on the mirrored preview. This threshold is a visual aid.
+5. `sw.js` caches the app files and the model for offline use. Camera frames stay in memory and are never added to this cache.
+
 ## Local coding agent: publish to GitHub Pages
 
 1. Unzip into a fresh directory outside any existing Git repository. Enter `tefillin-pwa/`. Keep the invisible `.nojekyll` file.
