@@ -34,6 +34,9 @@ export function eyeFrame(face, width, height) {
   const m = middle(a, b);
   const u = { x: (b.x - a.x) / d, y: (b.y - a.y) / d };
   const v = { x: -u.y, y: u.x };
+  // Strong yaw moves the projected midpoint away from the head's midline.
+  const nose = point(1);
+  if (nose && Math.abs((nose.x - m.x) * u.x + (nose.y - m.y) * u.y) > 0.35 * d) return null;
   const forehead = point(10);
   const foreheadY = forehead ? ((forehead.x - m.x) * v.x + (forehead.y - m.y) * v.y) / d : -0.85;
   return {
@@ -123,9 +126,150 @@ function candidate(patch, pixels, limit) {
   return { x, y, width: width / EYES, height: height / EYES };
 }
 
+// A strap can connect the box to hair. Look for a dark rectangle even when
+// those pixels form one large component. Four table reads give a strip mean.
+const STRIDE = WIDTH + 1;
+const sums = new Int32Array(STRIDE * (HEIGHT + 1));
+const contrast = new Float32Array(WIDTH);
+
+function mean(x, y, w, h) {
+  const a = y * STRIDE + x;
+  const b = a + h * STRIDE;
+  return (sums[b + w] - sums[b] - sums[a + w] + sums[a]) / (w * h);
+}
+
+// Compare four-pixel strips. Positive contrast enters the dark face on the
+// left and negative contrast exits on the right. Keep only local peaks.
+function verticalEdges(mid) {
+  const left = [],
+    right = [];
+  for (let x = 16; x < WIDTH - 16; x++) {
+    contrast[x] = mean(x - 4, mid - 10, 4, 20) - mean(x, mid - 10, 4, 20);
+  }
+  for (let x = 17; x < WIDTH - 17; x++) {
+    const c = contrast[x];
+    if (c > 12 && c >= contrast[x - 1] && c > contrast[x + 1]) left.push(x);
+    if (c < -12 && c <= contrast[x - 1] && c < contrast[x + 1]) right.push(x);
+  }
+  return { left, right };
+}
+
+function supportedRectangle(pixels, x0, x1, mid, maxY, maxGray) {
+  const w = x1 - x0,
+    center = (x0 + x1) / 2;
+  if (w < 22 || w > 62 || Math.abs(center - CENTER) > 38) return null;
+  if (mean(x0, mid - 9, w, 18) > 68) return null;
+
+  // The lid and base may be narrower than the full silhouette.
+  const inset = Math.round(w * 0.14);
+  const strip = (y) => mean(x0 + inset, y, w - 2 * inset, 4);
+  let bottom = 0,
+    lower = 0,
+    top = 0,
+    upper = 0;
+  for (let y = mid + 9; y <= Math.min(HEIGHT - 5, mid + w); y++) {
+    const edge = strip(y) - strip(y - 4);
+    if (edge > lower) {
+      bottom = y;
+      lower = edge;
+    }
+  }
+  if (lower < 14) return null;
+  const last = Math.min(mid - 8, bottom - Math.ceil(w * 0.7));
+  for (let y = Math.max(5, bottom - Math.floor(w * 1.65)); y <= last; y++) {
+    const edge = strip(y - 4) - strip(y);
+    if (edge > upper) {
+      top = y;
+      upper = edge;
+    }
+  }
+  if (upper < 8) return null;
+  const h = bottom - top,
+    cy = (bottom + top) / 2;
+  if (cy > maxY || Math.abs(cy - mid) > h * 0.34 || mean(x0, top, w, h) > maxGray) return null;
+  const leftContrast = mean(x0 - 4, top, 4, h) - mean(x0, top, 4, h);
+  const rightContrast = mean(x1, top, 4, h) - mean(x1 - 4, top, 4, h);
+  if (Math.min(leftContrast, rightContrast) < 6) return null;
+
+  // Cap each contribution so a single bright edge cannot dominate.
+  const score = [leftContrast, rightContrast, lower, upper].reduce((s, v) => s + Math.min(50, v), 0);
+  if (score < 78) return null;
+  // Include an adjacent dark lid or base when a highlight split it off.
+  const extra = Math.round(w * 0.35);
+  const end = Math.min(HEIGHT - 5, bottom + extra);
+  const start = Math.max(5, top - extra);
+  while (top >= start + 4 && strip(top - 4) < 74) top -= 4;
+  while (bottom <= end - 4 && strip(bottom) < 74) bottom += 4;
+  if ((top + bottom) / 2 > maxY) return null;
+  for (const x of [x0 - 4, x1 + 3]) {
+    for (const y of [top - 4, bottom + 3]) {
+      if (pixels[(y * WIDTH + x) * 4 + 3] < 220) return null;
+    }
+  }
+  return { score, center, w, top, bottom };
+}
+
+function rectangle(pixels, limit, median) {
+  for (let y = 0; y < HEIGHT; y++) {
+    let row = 0;
+    for (let x = 0; x < WIDTH; x++) {
+      row += gray[y * WIDTH + x];
+      const at = (y + 1) * STRIDE + x + 1;
+      sums[at] = sums[at - STRIDE] + row;
+    }
+  }
+  const maxY = Math.min(HEIGHT - 11, EYE_Y + limit * EYES);
+  const maxGray = Math.max(36, Math.min(68, median * 0.78));
+  const proposals = [];
+  for (let mid = 16; mid <= maxY; mid += 6) {
+    const { left, right } = verticalEdges(mid);
+    for (const x0 of left) {
+      for (const x1 of right) {
+        const box = supportedRectangle(pixels, x0, x1, mid, maxY, maxGray);
+        if (box) proposals.push(box);
+      }
+    }
+  }
+  if (!proposals.length) return null;
+  const best = proposals.reduce((a, b) => (a.score > b.score ? a : b));
+  const { score, center, w, top, bottom } = best;
+  // Tiny rectangles in textured hair and head coverings can have four edges.
+  // Require at least the area of a square half an eye separation across.
+  if (w * (bottom - top) < (EYES / 2) ** 2) return null;
+  // A bright corner on a cap can resemble a vertical edge. Check that
+  // the entire box is also darker than a wider strip on each side.
+  const x = center - w / 2;
+  const h = bottom - top;
+  const inside = mean(x, top, w, h);
+  const outside = Math.min(mean(x - 8, top, 8, h), mean(x + w, top, 8, h));
+  if (outside - inside < Math.max(8, inside * 0.25)) return null;
+  // Curved silhouettes create strong gradients at the corners alone.
+  // Require the sides to remain visible through the middle half.
+  const inset = Math.floor(h / 4);
+  const middle = (left) => mean(left, top + inset, 4, h - 2 * inset);
+  if (middle(x - 4) - middle(x) < 6 || middle(x + w) - middle(x + w - 4) < 6) return null;
+  // Adjacent scans often find the same box. Reject a distant runner-up.
+  const cy = (top + bottom) / 2;
+  const competing = proposals.some(
+    (p) =>
+      p.score >= score * 0.8 && Math.hypot(p.center - center, (p.top + p.bottom) / 2 - cy) > w * 0.48
+  );
+  if (competing) return null;
+  return {
+    box: {
+      x: (center - CENTER) / EYES,
+      y: (cy - EYE_Y) / EYES,
+      width: w / EYES,
+      height: (bottom - top) / EYES,
+    },
+  };
+}
+
 export function findBox(pixels, limit) {
   const median = brightness(pixels);
-  if (median < 32) return { state: 'uncertain' };
+  // A dark background can hide the box in a threshold mask. In that case
+  // require four supported edges instead of accepting a connected component.
+  if (median < 32) return rectangle(pixels, limit, median) ?? { state: 'uncertain' };
   const strict = Math.min(54, Math.round(median * 0.45));
   const relaxed = Math.min(76, Math.round(median * 0.53));
   let box = null,
@@ -145,7 +289,7 @@ export function findBox(pixels, limit) {
     }
   }
   if (box) return { box };
-  return { state: suspicious ? 'uncertain' : 'nobox' };
+  return rectangle(pixels, limit, median) ?? { state: suspicious ? 'uncertain' : 'nobox' };
 }
 
 export function decision(history, result, now) {

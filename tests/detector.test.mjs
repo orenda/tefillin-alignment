@@ -136,3 +136,45 @@ test('eye frame compensates for roll and ignores changes in gaze', () => {
   assert.equal(eyeFrame([], 100, 100), null);
   assert.equal(eyeFrame(face, 20, 20), null);
 });
+
+test('opposing edges recover the box where it touches the strap', () => {
+  for (const offset of [-16, 0, 16]) {
+    const pixels = scene([
+      [0, 52, 192, 8, 21],
+      [76 + offset, 30, 40, 48, 20],
+      [82 + offset, 44, 28, 3, 130], // reflected light across the front
+      [70 + offset, 74, 52, 8, 20], // wider base
+    ]);
+    const { box } = findBox(pixels, -0.71);
+    assert.ok(box);
+    assert.ok(Math.abs(box.x * 64 - offset) <= 1);
+    assert.ok(box.width * 64 >= 39 && box.height * 64 >= 46);
+  }
+});
+
+test('edge fallback declines competing rectangles and an image boundary', () => {
+  const strap = [0, 53, 192, 8, 21];
+  const box = [76, 30, 40, 48, 20];
+  for (const patches of [
+    [strap, [47, 30, 40, 48, 20], [105, 30, 40, 48, 20]],
+    [strap, [84, 34, 24, 30, 20]], // small pattern joined to a dark band
+    // A highlight creates a local edge inside a wider dark region.
+    [strap, [0, 30, 116, 48, 32], [72, 30, 4, 48, 46]],
+    [strap, box, [0, 0, 192, 30, 0, 0]],
+    [strap, [72, 40, 48, 10, 20]],
+  ]) {
+    assert.equal(findBox(scene(patches), -0.71).state, 'uncertain');
+  }
+});
+
+test('strongly turned faces do not receive centering advice', () => {
+  const face = [];
+  face[468] = { x: 0.3, y: 0.6 };
+  face[473] = { x: 0.7, y: 0.6 };
+  face[1] = { x: 0.5, y: 0.7 };
+  assert.ok(eyeFrame(face, 200, 200));
+  for (const x of [0.3, 0.7]) {
+    face[1].x = x;
+    assert.equal(eyeFrame(face, 200, 200), null);
+  }
+});

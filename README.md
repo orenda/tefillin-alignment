@@ -18,7 +18,8 @@ The `invitation` constant in `app.js` points to https://orenda.github.io/tefilli
 
 - `index.html` and `style.css` define the bilingual screen. `app.js` draws the mirrored guide and handles installation, sharing and offline status. The content policy allows local scripts and WebAssembly without inline scripts or styles.
 - `camera.js` requests video only and loads the bundled MediaPipe face model on demand. Hiding the page, stopping or sharing releases the stream. If permission arrives after cancellation, the obsolete session releases that stream immediately. Returning to the app requires a fresh tap.
-- `detector.js` uses the eye corners, with iris centers as a fallback, to rotate and scale a 192 × 144 crop above the eyes. The distance between the eyes spans 64 crop pixels. Two brightness thresholds find dark patches. Geometry, density, visible edges and side contrast help reject shadows and clipped boxes.
+- `detector.js` uses the eye corners, with iris centers as a fallback, to rotate and scale a 192 × 144 crop above the eyes. The distance between the eyes spans 64 crop pixels. Two brightness thresholds find dark patches. Geometry, density, visible edges and side contrast help reject shadows and clipped boxes. A strong sideways turn, estimated from the nose relative to the eye midpoint, pauses guidance.
+- When a strap or dark hair merges with the box, a second pass searches for opposing vertical edges. A summed-area table makes the strip brightness tests inexpensive. The detector checks the top and bottom, proportions and size, then checks contrast across both sides and through their middle. Competing rectangles with similar scores suppress guidance. The second pass runs locally and adds no model or runtime dependency.
 - The outline follows the detected edges and head tilt. White means the app is still checking. Yellow shows which way to move with an arrow beside the box. Green means the box is approximately centered.
 - Three consecutive samples within 7.5% of the eye separation turn the outline green. Once green, the outline stays green until the offset reaches 9% or tracking is lost. This small margin reduces flicker. These thresholds are visual aids. Losing the face or box clears the history. A half-second gap in camera frames clears stale guidance. Competing candidates or unstable positions withhold guidance. This may miss a real box in very dim light or against dark hair.
 - `sw.js` caches static files, the face model and one engine pair. The SIMD feature probe matches the pinned MediaPipe resolver. Keep both variants on the server. Test both paths whenever updating MediaPipe. Camera frames never enter the offline cache.
@@ -31,11 +32,19 @@ Run from this directory. Tests are development tools and are excluded from the o
 - `python3 tests/browser.py` with Python Playwright and Google Chrome checks offline model startup, rotated synthetic frames, camera denial and cancellation, background shutdown and sharing. It runs a local server in a temporary directory, uses a simulated camera, intercepts WhatsApp navigation and forces the fallback engine in the second run.
 - For a field check, try centered and offset boxes in even light, then check ambiguous cases with hair and shadows. Synthetic cases do not measure real-world accuracy.
 
-## Real photo check and next steps
+## Real photo comparison
 
-In a development check using 40 selected public photos from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:People_wearing_Tefillin), each still was replayed five times in VIDEO mode with a fresh model for each image. On the fifth frame, 1 of 40 full scenes and 3 of 40 manually framed close-ups received horizontal guidance. The close-ups included side views, covered faces and difficult lighting. Of the other 37 close-ups, 7 lacked usable eye geometry and 30 were uncertain. This measures how often the app responds, not accuracy. No placement labels were available. Repeated frames cannot test hand motion. Photos are excluded from the release.
+Compared with version 5 (`74c481a`), using the same 40 [Wikimedia Commons photos](https://commons.wikimedia.org/wiki/Category:People_wearing_Tefillin) and identical crops, 30 additional photographs with tefillin, and 64 controls without a visible head box. Each photo ran as a full scene (640 px longest side) and a manually framed close-up (480 px square). Each view started with a fresh MediaPipe model in VIDEO mode and five repeats 100 ms apart. Guidance means a green result or an arrow on frame five. Counts below run from version 5 to version 6.
 
-A small patch briefly produced a wrong arrow. Requiring at least 10 × 10 pixels in the normalized crop removed it on replay. This may miss small or partially obscured boxes. More importantly, straps and hair can merge into the box and fail the shape checks. The next detector experiment should compare edge-based box proposals against the current method on separate, labeled examples. Include bare heads, hats, dark hair and straps as controls. Count missed detections, incorrect outlines, incorrect direction, false green and time to stable guidance separately.
+| Photo set | Close-up guidance | Full scene guidance | Close-up box match |
+| --- | --- | --- | --- |
+| Original 40 | 3 → 15 | 1 → 9 | 2 → 14 of 28 |
+| Additional 30 | 1 → 6 | 1 → 2 | 0 → 2 of 18 |
+| Controls 64 | 0 → 0 | 0 → 0 | No box expected |
+
+A box match requires at least 50% intersection over union between the raw rectangle and an approximate hand-marked box in the normalized crop. This includes tentative white rectangles and excludes display padding. Only 46 close-ups had usable geometry and enough visible box to mark. Of 21 close-ups with guidance, 15 cleared this overlap threshold. Some outlines cover only the dark front panel, especially with glare on the lid. Direction and religious placement have no independent ground truth.
+
+The 40 originals were development cases. Earlier prototypes gave false arrows on patterned head coverings, hair and a helmet, and false green on hair. Those failures informed the size and edge checks. On the final replay, one control showed a brief arrow before returning to uncertain. No control showed green. The last 20 controls were reserved for a separate check after tuning and had no guidance on any frame. These selected stills include related scenes and cannot establish accuracy on new users or stability during phone movement. Photos and local diagnostics are excluded from the release.
 
 ### Optional hairline aid — design only
 

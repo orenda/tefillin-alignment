@@ -70,7 +70,7 @@ def exercise(browser, url, fallback):
         const ctx = frame.getContext('2d');
         const results = [];
         for (const angle of [-0.35, 0, 0.35]) {
-          for (const distance of [60, 112]) {
+          for (const [distance, strap] of [[60, false], [112, false], [92, true]]) {
             for (const offset of [-0.17, 0, 0.17]) {
               ctx.resetTransform();
               ctx.fillStyle = '#bbb';
@@ -79,7 +79,9 @@ def exercise(browser, url, fallback):
               ctx.rotate(angle);
               ctx.scale(distance, distance);
               ctx.fillStyle = '#191919';
-              ctx.fillRect(offset-0.18, -1.55, 0.36, 0.36);
+              if (strap) ctx.fillRect(-1.5, -1.44, 3, 0.08);
+              const side = strap ? 0.65 : 0.36;
+              ctx.fillRect(offset-side/2, -1.37-side/2, side, side);
               const face = [];
               for (const [index, x] of [[468, -0.5], [473, 0.5]]) {
                 const point = ctx.getTransform().transformPoint({x, y:0});
@@ -113,7 +115,7 @@ def exercise(browser, url, fallback):
         }
         return results;
     }""")
-    assert directions == ["left", "aligned", "right"] * 6, directions
+    assert directions == ["left", "aligned", "right"] * 9, directions
 
     camera = page.locator("#camera")
     camera.click()
