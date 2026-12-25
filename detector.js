@@ -4,7 +4,10 @@ const WIDTH = 192,
   EYES = 64;
 const CENTER = WIDTH / 2;
 const EYE_Y = HEIGHT + 0.27 * EYES;
-const TOLERANCE = 0.05;
+// Offsets are fractions of the distance between the eyes. A small release
+// margin keeps normal hand motion from toggling a confirmed green result.
+const ALIGN_BELOW = 0.075;
+const RELEASE_AT = 0.09;
 const SIZE = WIDTH * HEIGHT;
 const gray = new Uint8Array(SIZE);
 const histogram = new Uint16Array(256);
@@ -115,7 +118,7 @@ function candidate(patch, pixels, limit) {
   }
   const above = (top - 2) * WIDTH + Math.floor((left + right) / 2);
   if (pixels[above * 4 + 3] < 220 || Math.min(before, after) / height - mean < 18) return null;
-  return { x, y };
+  return { x, y, width: width / EYES, height: height / EYES };
 }
 
 export function findBox(pixels, limit) {
@@ -151,13 +154,17 @@ export function decision(history, result, now) {
   const { x, y } = result.box;
   const last = history.at(-1);
   if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12)) history.length = 0;
-  history.push({ x, y, time: now });
+  const sample = { x, y, time: now };
+  history.push(sample);
   if (history.length > 3) history.shift();
   if (history.length < 3) return 'uncertain';
-  if (history.every((p) => Math.abs(p.x) < TOLERANCE)) return 'aligned';
+  sample.aligned = last.aligned
+    ? Math.abs(x) < RELEASE_AT
+    : history.every((p) => Math.abs(p.x) < ALIGN_BELOW);
+  if (sample.aligned) return 'aligned';
   // The camera preview is mirrored.
-  if (history.every((p) => p.x >= TOLERANCE)) return 'right';
-  if (history.every((p) => p.x <= -TOLERANCE)) return 'left';
+  if (history.every((p) => p.x >= ALIGN_BELOW)) return 'right';
+  if (history.every((p) => p.x <= -ALIGN_BELOW)) return 'left';
   return 'uncertain';
 }
 
@@ -183,7 +190,10 @@ export function createDetector() {
     );
     ctx.drawImage(video, 0, 0);
     const result = findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
-    if (result.box) tracking.box = { x: result.box.x * d, y: result.box.y * d };
+    if (result.box) {
+      const { x, y, width, height } = result.box;
+      tracking.box = { x: x * d, y: y * d, width: width * d, height: height * d };
+    }
     return { tracking, state: decision(history, result, now) };
   };
 }

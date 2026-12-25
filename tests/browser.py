@@ -48,6 +48,11 @@ def exercise(browser, url, fallback):
     # Feed the real crop transform rotated frames with known landmark positions.
     directions = page.evaluate("""async () => {
         const {createDetector} = await import('./detector.js');
+        const {draw} = await import('./app.js');
+        const guide = document.querySelector('#guide');
+        guide.width = 640;
+        guide.height = 480;
+        const overlay = guide.getContext('2d');
         const detect = createDetector();
         const frame = document.createElement('canvas');
         frame.width = frame.videoWidth = 640;
@@ -72,7 +77,27 @@ def exercise(browser, url, fallback):
               }
               const history = [];
               const frames = [0,100,200].map(t => detect(frame,face,history,t));
-              results.push(frames[2].state);
+              const {tracking, state} = frames[2];
+              results.push(state);
+              draw(tracking, state);
+              // Check all four edges in the tilted coordinate system, including
+              // that neither the arrow nor the eye guide obscures the box.
+              const box = tracking.box;
+              const pixel = (x,y) => {
+                const p = overlay.getTransform().transformPoint({x:box.x+x, y:box.y+y});
+                return overlay.getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data;
+              };
+              const radius = Math.max(2.5, Math.min(6, distance * 0.032));
+              const padding = Math.max(radius, Math.min(box.width, box.height)*0.17);
+              const w = box.width/2 + padding, h = box.height/2 + padding;
+              for (const [x,y] of [[w,0],[-w,0],[0,h],[0,-h]]) {
+                const [r,g,b,a] = pixel(x,y);
+                if (a < 95 || (state === 'aligned' ? g <= r : r <= g)) throw Error('Missing outline');
+              }
+              for (const x of [-0.3, 0, 0.3]) {
+                if (pixel(x * box.width, 0)[3]) throw Error('Obscured box');
+              }
+              if (offset && !pixel(-Math.sign(offset)*(w+3*radius),0)[3]) throw Error('Wrong arrow');
             }
           }
         }

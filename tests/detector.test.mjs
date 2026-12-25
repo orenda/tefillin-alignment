@@ -88,7 +88,32 @@ test('no transient green during movement, missing detections or a long pause', (
   assert.equal(decision(history, { state: 'face' }, 1400), 'face');
   assert.equal(step(0, 1500), 'uncertain');
   assert.equal(step(0, 1600), 'uncertain');
-  assert.equal(step(0.05, 1700), 'uncertain');
+  assert.equal(step(0.075, 1700), 'uncertain');
+});
+
+test('green is easier to acquire from either side and has a small release margin', () => {
+  for (const sign of [-1, 1]) {
+    const history = [];
+    let time = 0;
+    const step = (x) => decision(history, { box: { x: sign * x, y: -1.4 } }, (time += 100));
+    const direction = sign === 1 ? 'right' : 'left';
+    assert.deepEqual([step(0.08), step(0.08), step(0.08)], ['uncertain', 'uncertain', direction]);
+    assert.deepEqual([step(0.07), step(0.06), step(0.074)], ['uncertain', 'uncertain', 'aligned']);
+    for (const offset of [0.076, 0.069, 0.081, 0.089]) assert.equal(step(offset), 'aligned');
+    assert.equal(step(0.09), direction);
+    assert.equal(step(0.08), direction);
+    assert.equal(step(0.08), direction);
+    for (const offset of [0, 0, 0]) step(offset);
+    assert.equal(decision(history, { state: 'nobox' }, (time += 100)), 'nobox');
+    assert.equal(step(0.08), 'uncertain');
+  }
+});
+
+test('reports the full extent of a non-square box in eye coordinates', () => {
+  const { box } = findBox(scene([[84, 50, 24, 18, 20]]), -0.71);
+  assert.equal(box.x, 0);
+  assert.equal(box.width, 24 / 64);
+  assert.equal(box.height, 18 / 64);
 });
 
 test('eye frame compensates for roll and ignores changes in gaze', () => {

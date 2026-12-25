@@ -68,7 +68,7 @@ function render(state, tracking) {
   show(state);
 }
 
-function draw(t, state) {
+export function draw(t, state) {
   ctx.resetTransform();
   ctx.clearRect(0, 0, guide.width, guide.height);
   if (!t) return;
@@ -80,7 +80,11 @@ function draw(t, state) {
   ctx.lineWidth = Math.max(1.5, radius * 0.53);
   ctx.setLineDash([radius * 1.35, radius]);
   ctx.beginPath();
-  ctx.moveTo(0, top - 0.1 * d);
+  const gap = radius * 1.5;
+  // Leave room for the lighter base, which can extend beyond the darkest patch.
+  const padding = box ? Math.max(radius, Math.min(box.width, box.height) * 0.17) : 0;
+  const guideTop = box ? Math.max(top - 0.1 * d, box.y + box.height / 2 + padding + gap) : top - 0.1 * d;
+  ctx.moveTo(0, guideTop);
   ctx.lineTo(0, 0.58 * d);
   ctx.stroke();
   ctx.setLineDash([]);
@@ -88,23 +92,30 @@ function draw(t, state) {
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, 2 * Math.PI);
   ctx.fill();
-  if (!box || state === 'uncertain') return;
-  ctx.strokeStyle = ctx.fillStyle = state === 'aligned' ? '#76ffae' : '#ffdf71';
+  if (!box) return;
+
+  // Leave the detected patch visible. The box and arrow follow the head tilt.
+  const color = { aligned: '#76ffae', left: '#ffdf71', right: '#ffdf71' }[state] ?? '#f4fff7';
+  const halfWidth = box.width / 2 + padding;
+  const halfHeight = box.height / 2 + padding;
+  ctx.strokeStyle = ctx.fillStyle = color;
   ctx.lineWidth = Math.max(2, radius * 0.63);
+  ctx.strokeRect(box.x - halfWidth, box.y - halfHeight, 2 * halfWidth, 2 * halfHeight);
+  if (state !== 'left' && state !== 'right') return;
+
+  // Point toward the midline in camera coordinates. CSS mirrors the whole guide.
+  const direction = -Math.sign(box.x);
+  const start = box.x + direction * (halfWidth + gap);
+  const tip = start + direction * 5 * radius;
+  const tail = tip - direction * 2 * radius;
   ctx.beginPath();
-  ctx.arc(box.x, box.y, radius * 1.6, 0, 2 * Math.PI);
+  ctx.moveTo(start, box.y);
+  ctx.lineTo(tip, box.y);
   ctx.stroke();
-  if (state === 'aligned') return;
-  const wing = Math.min(d * 0.09, Math.abs(box.x) * 0.5);
-  const tail = Math.sign(box.x) * wing;
   ctx.beginPath();
-  ctx.moveTo(box.x, box.y);
-  ctx.lineTo(0, box.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(0, box.y);
-  ctx.lineTo(tail, box.y - wing * 0.6);
-  ctx.lineTo(tail, box.y + wing * 0.6);
+  ctx.moveTo(tip, box.y);
+  ctx.lineTo(tail, box.y - radius * 1.4);
+  ctx.lineTo(tail, box.y + radius * 1.4);
   ctx.closePath();
   ctx.fill();
 }
