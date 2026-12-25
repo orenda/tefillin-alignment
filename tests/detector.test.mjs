@@ -60,6 +60,7 @@ test('no guidance for ambiguous or incomplete patches', () => {
     ],
     eyebrow: [[86, 121, 20, 12, 20]],
     tiny: [[93, 65, 6, 6, 18]],
+    strapDetail: [[72, 23, 9, 8, 18]],
     wideShadow: [[75, 54, 42, 20, 18]],
     temple: [[146, 58, 18, 18, 18]],
     lowContrast: [

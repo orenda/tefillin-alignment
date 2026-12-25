@@ -2,6 +2,12 @@
 
 A mirrored front-camera tool for left/right alignment. It uses the midpoint between the eyes and looks for the dark box high on the forehead. It does not check height or religious placement. Keep your face straight, keep the box and eyes in frame, and use even front lighting. Dark hair, shadows, or other dark objects can confuse it. Video stays on the device.
 
+## Placement guide
+
+Open **איך מניחים תפילין של ראש? / Head tefillin placement guide**. The original inline diagrams and Hebrew and English instructions work offline. Only the reference links require a connection. Green is a horizontal estimate. Check that the outline follows the actual box, and verify the height and rear knot separately.
+
+The illustrations summarize [Peninei Halakha, 3:9](https://ph.yhb.org.il/21-03-09/), [Chabad’s placement instructions](https://www.chabad.org/library/article_cdo/aid/102426/jewish/Laws-for-Donning-Tefillin.htm) and [guidance on the original hairline and base](https://anash.org/is-it-straight-tefillin-on-the-head/). They are schematic and do not establish personal measurements.
+
 ## Share the app
 
 Tap **שיתוף בוואטסאפ / Share on WhatsApp** to open a Hebrew invitation in WhatsApp. Choose a chat, review the draft and tap Send. The app stops the camera before opening WhatsApp. The draft contains only the invitation and the public app link. Opening the WhatsApp link requires a connection.
@@ -24,6 +30,19 @@ Run from this directory. Tests are development tools and are excluded from the o
 - `node --test tests/detector.test.mjs` with Node 22.18+ checks synthetic crops, competing objects, motion, eye geometry and missing observations.
 - `python3 tests/browser.py` with Python Playwright and Google Chrome checks offline model startup, rotated synthetic frames, camera denial and cancellation, background shutdown and sharing. It runs a local server in a temporary directory, uses a simulated camera, intercepts WhatsApp navigation and forces the fallback engine in the second run.
 - For a field check, try centered and offset boxes in even light, then check ambiguous cases with hair and shadows. Synthetic cases do not measure real-world accuracy.
+
+## Real photo check and next steps
+
+In a development check using 40 selected public photos from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:People_wearing_Tefillin), each still was replayed five times in VIDEO mode with a fresh model for each image. On the fifth frame, 1 of 40 full scenes and 3 of 40 manually framed close-ups received horizontal guidance. The close-ups included side views, covered faces and difficult lighting. Of the other 37 close-ups, 7 lacked usable eye geometry and 30 were uncertain. This measures how often the app responds, not accuracy. No placement labels were available. Repeated frames cannot test hand motion. Photos are excluded from the release.
+
+A small patch briefly produced a wrong arrow. Requiring at least 10 × 10 pixels in the normalized crop removed it on replay. This may miss small or partially obscured boxes. More importantly, straps and hair can merge into the box and fail the shape checks. The next detector experiment should compare edge-based box proposals against the current method on separate, labeled examples. Include bare heads, hats, dark hair and straps as controls. Count missed detections, incorrect outlines, incorrect direction, false green and time to stable guidance separately.
+
+### Optional hairline aid — design only
+
+1. Start with the manual check in the illustrated guide. Ask users whether a second camera step would help before building it. Keep it optional and outside the normal centering flow.
+2. Prototype a local still view with a user-placed reference line for the original hairline. Ask the wearer to identify the front edge of the base separately. Never infer a receded hairline from skin color or the model’s upper forehead landmark. Never use the padded green outline as the base. The projected box can hide the contact edge.
+3. If either boundary is hidden, the original line is unknown, or pitch and perspective make comparison ambiguous, show manual instructions. An oblique view may help a person see the contact edge. Do not project a line between different camera angles without validating that geometry. Discard stills and marks when leaving the screen.
+4. Before automated feedback, compare with independent in-person checks by a knowledgeable reviewer. Use consenting participants with varied hairlines, lighting, head angles and box sizes. Split by person, measure missed low placements and false reassurance separately, and keep automatic height approval disabled until independently validated. The rear knot remains a manual check.
 
 ## Local coding agent: publish to GitHub Pages
 

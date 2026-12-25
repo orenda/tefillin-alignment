@@ -45,6 +45,16 @@ def exercise(browser, url, fallback):
 
     context.set_offline(True)
     assert page.goto(url+"?private=1#ignore").from_service_worker
+    guide = page.locator("#placement")
+    guide.locator("summary").click()
+    assert guide.locator("svg").count() == 2
+    assert guide.locator("svg use").evaluate_all(
+        "(nodes) => nodes.every(node => node.getBBox().width > 0)"
+    )
+    for width in (320, 390, 430):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    guide.locator("summary").click()
     # Feed the real crop transform rotated frames with known landmark positions.
     directions = page.evaluate("""async () => {
         const {createDetector} = await import('./detector.js');

@@ -101,7 +101,9 @@ function candidate(patch, pixels, limit) {
   const x = ((left + right + 1) / 2 - CENTER) / EYES;
   const y = ((top + bottom + 1) / 2 - EYE_Y) / EYES;
   if (Math.abs(x) > 0.75 || y > limit || y < -2.35) return null;
-  if (width < 8 || height < 8 || width > 64 || height > 72) return null;
+  // A small strap detail can pass the contrast test while the actual box blends into hair.
+  // At 64 pixels per eye separation, require at least 10 pixels on each side.
+  if (width < 10 || height < 10 || width > 64 || height > 72) return null;
   if (width / height < 0.55 || width / height > 1.9 || count / (width * height) < 0.62) return null;
   if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return null;
 
