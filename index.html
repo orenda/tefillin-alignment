@@ -1,314 +1,74 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#f6f4ee">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<title>מרכוז תפילין של ראש</title>
-<style>
-:root { color-scheme:light; font-family:system-ui,Arial,sans-serif; color:#222320; background:#f6f4ee; font-size:16px; }
-* {box-sizing:border-box}
-body {margin:0; padding:clamp(14px,4vw,32px);}
-main {max-inline-size:510px; margin-inline:auto; background:#fff; border:1px solid #e5e4db; border-radius:24px; padding:clamp(14px,5vw,26px); box-shadow:0 8px 30px #28251b0b;}
-header {margin-block-end:15px;}
-h1 {font-size:clamp(1.35rem,6vw,1.8rem); margin:0 0 1px; line-height:1.22; font-weight:720;}
-.en {display:block; direction:ltr; text-align:right; color:#535750; font-size:.81rem; font-weight:440;}
-.instructions {font-size:.93rem; margin:.65rem 0 0;}
-.stage {position:relative; aspect-ratio:4 / 3; max-block-size:min(56svh,440px); overflow:hidden; background:#1d2723; border-radius:15px; isolation:isolate;}
-video,canvas,.placeholder {position:absolute; inset:0; inline-size:100%; block-size:100%;}
-video,canvas {object-fit:contain; transform:scaleX(-1); pointer-events:none;}
-.placeholder {display:grid; place-items:center; color:#aabbb2;}
-.placeholder svg {inline-size:100%; block-size:100%;}
-.placeholder[hidden] {display:none;}
-.readout {display:flex; align-items:center; gap:10px; background:#f0f2ef; color:#303b32; min-block-size:58px; padding:9px 12px; margin-block:10px; border-radius:12px;}
-.readout[data-state=aligned] {background:#e3f4e9; color:#0f5b36;}
-.readout[data-state=left],.readout[data-state=right] {background:#fff0cd; color:#684504;}
-.readout[data-state=denied],.readout[data-state=host],.readout[data-state=error],.readout[data-state=model],.readout[data-state=webgl] {background:#fbece6; color:#812a1d;}
-.icon {font:700 1.35rem/1 system-ui; min-inline-size:1.9rem; text-align:center; direction:ltr;}
-.readout strong {display:block; line-height:1.3;}
-.readout .en {color:inherit;}
-button, #share {min-height:52px; border:0; border-radius:12px; background:#eaf1eb; color:#174434; cursor:pointer; font:inherit; padding:6px 10px; text-align:center;}
-button:hover, #share:hover {background:#dceee4;}
-button:focus-visible, #share:focus-visible {outline:3px solid #17563b; outline-offset:3px;}
-button .en, #share .en {color:inherit; text-align:center; font-size:.75rem;}
-#camera {width:100%; background:#174434; color:#fff;}
-#camera:hover {background:#205843;}
-#camera .en {color:#dceee4;}
-.actions {display:flex; flex-wrap:wrap; gap:8px; margin-block-start:8px;}
-.actions > * {flex:1 1 9rem;}
-#share {display:grid; align-content:center; text-decoration:none;}
-footer {padding-block-start:11px; margin-block-start:13px; border-block-start:1px solid #e7e8e2; color:#50564f; font-size:.77rem; line-height:1.5;}
-footer .en {font-size:.73rem; color:inherit;}
-.offline {margin:.45rem 0 0;}
-.offline[data-state=ready] {color:#17563b;}
-</style>
-</head>
-<body>
-<main>
- <header><h1>מרכוז תפילין של ראש</h1><span class="en" lang="en">Tefillin alignment</span><p class="instructions">הבט ישר למצלמה והאר את הפנים מלפנים.</p></header>
- <div class="stage" id="stage" dir="ltr">
-  <video id="video" autoplay muted playsinline></video><canvas id="guide" aria-hidden="true"></canvas>
-  <div class="placeholder" id="placeholder" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><circle cx="200" cy="150" r="62" stroke="currentColor" opacity=".33" stroke-width="1.5"/><path d="M200 75v150M125 150h150" stroke="currentColor" opacity=".45" stroke-width="1.5" stroke-dasharray="4 6"/><circle cx="200" cy="150" r="4" fill="currentColor"/></svg></div>
- </div>
- <div class="readout" id="readout" role="status" data-state="off"><span class="icon" id="symbol" aria-hidden="true">○</span><div><strong id="stateHe">המצלמה כבויה</strong><span class="en" id="stateEn" lang="en">Camera off</span></div></div>
- <button id="camera" type="button" aria-pressed="false"><strong id="buttonHe">הפעל מצלמה</strong><span class="en" id="buttonEn" lang="en">Start camera</span></button>
- <div class="actions">
-  <button id="install" type="button" hidden><strong>התקן אפליקציה</strong><span class="en" lang="en">Install app</span></button>
-  <a id="share" target="_blank" rel="noopener noreferrer">
-   <strong>שיתוף בוואטסאפ</strong><span class="en" lang="en">Share on WhatsApp</span>
-  </a>
- </div>
- <footer>
-  הבדיקה היא למרכוז ימינה ושמאלה בלבד. הווידאו נשאר במכשיר.<span class="en" lang="en">Left/right centering only. Video stays on your device.</span>
-  <div id="offline" class="offline" role="status" data-state="pending"><span id="offlineHe">מכין שימוש ללא אינטרנט…</span><span class="en" id="offlineEn" lang="en">Preparing offline use…</span></div>
- </footer>
-</main>
-<script type="module">
-const VISION = new URL('./vendor/', location.href);
-const MODEL = new URL('face_landmarker.task', VISION).href;
-const R = 192, H = 144;
-const $ = id => document.getElementById(id);
-const video = $('video'), guide = $('guide'), stage = $('stage'), button = $('camera');
-const ctx = guide.getContext('2d');
-const crop = document.createElement('canvas'); crop.width = R; crop.height = H;
-const sample = crop.getContext('2d', {willReadFrequently:true});
-const luminance = new Uint8Array(R*H), histogram = new Uint16Array(256), dark = new Uint8Array(R*H), queue = new Int32Array(R*H);
-const copy = {
- off:['○','המצלמה כבויה','Camera off'],
- permission:['⋯','ממתין לגישה למצלמה','Waiting for camera permission'],
- modelwait:['⋯','טוען את המודל','Loading the model'],
- face:['◎','הבט ישר למצלמה','Look straight at the camera'],
- nobox:['?','לא זוהתה תפילין','No tefillin box detected'],
- aligned:['✓','מיושר','Aligned'],
- left:['←','הזז שמאלה','Move left (as shown in the mirror)'],
- right:['→','הזז ימינה','Move right (as shown in the mirror)'],
- denied:['!','הגישה למצלמה לא אושרה','Camera permission denied. Check Chrome’s site permissions.'],
- host:['!','הדף הזה לא יכול להפעיל מצלמה','Camera blocked here. Use a top-level HTTPS page in Chrome.'],
- error:['!','לא ניתן להפעיל את המצלמה','Camera unavailable. Check that it isn’t in use.'],
- webgl:['!','הדפדפן לא תומך בעיבוד הווידאו כאן','Video processing needs WebGL. Try Chrome with graphics acceleration on.'],
- model:['!','לא ניתן לטעון את המודל','Could not load the model. Check your connection and try again.']
-};
-let stream = null, active = false, generation = 0, raf = 0, modelPromise, lastFrame = -1, lastTick = -Infinity, smooth = null;
-function show(key) {
- if ($('readout').dataset.state === key) return;
- $('readout').dataset.state = key;
- [$('symbol').textContent, $('stateHe').textContent, $('stateEn').textContent] = copy[key];
-}
-function mode(on) {
- active = on; button.setAttribute('aria-pressed', String(on));
- $('buttonHe').textContent = on ? 'כבה מצלמה' : 'הפעל מצלמה';
- $('buttonEn').textContent = on ? 'Stop camera' : 'Start camera';
-}
-function finish(state = 'off') {
- generation++; mode(false); cancelAnimationFrame(raf); smooth = null;
- if (stream) for (const track of stream.getTracks()) track.stop();
- stream = null; video.pause(); video.srcObject = null;
- ctx.clearRect(0,0,guide.width,guide.height); stage.style.removeProperty('aspect-ratio'); $('placeholder').hidden = false;
- show(state);
-}
-function getModel() {
- if (!modelPromise) modelPromise = (async () => {
-  const {FaceLandmarker, FilesetResolver} = await import(new URL('vision_bundle.mjs', VISION).href);
-  const files = await FilesetResolver.forVisionTasks(new URL('wasm', VISION).href);
-  return FaceLandmarker.createFromOptions(files, {
-   baseOptions:{modelAssetPath:MODEL,delegate:'CPU'}, runningMode:'VIDEO', numFaces:1,
-   minFaceDetectionConfidence:.5,minFacePresenceConfidence:.5,minTrackingConfidence:.5
-  });
- })().catch(error => { modelPromise = null; throw error; });
- return modelPromise;
-}
-function boxRegion(m, u, v, d, span, top, bottom, boxCenterLimit) {
- // Search above the forehead and hairline in eye coordinates, even when the head tilts.
- const sx = R / (2*span), sy = H / (bottom-top);
- sample.setTransform(1,0,0,1,0,0); sample.clearRect(0,0,R,H);
- sample.setTransform(sx*u.x,sy*v.x,sx*u.y,sy*v.y,
-  sx*(span-m.x*u.x-m.y*u.y),sy*(-top-m.x*v.x-m.y*v.y));
- sample.drawImage(video,0,0);
- const pixels = sample.getImageData(0,0,R,H).data;
- histogram.fill(0);
- let valid=0;
- for (let i=0;i<luminance.length;i++) {
-  const p=4*i, lum=(54*pixels[p]+183*pixels[p+1]+19*pixels[p+2])>>8;
-  luminance[i]=lum;
-  if (pixels[p+3]>220) { histogram[lum]++; valid++; }
- }
- let count=0, median=0;
- if (!valid) return null;
- while (median<255 && (count+=histogram[median])<valid/2) median++;
- // A broad threshold can join a black box to hair. Start with the darkest pixels
- // to separate the box from that background, then allow lighter matte boxes.
- const strict=Math.min(54,Math.round(median*.45));
- for (const threshold of new Set([strict,Math.min(76,Math.round(median*.53))])) {
-  const minFill=threshold===strict?.53:.62;
-  for (let i=0;i<dark.length;i++) dark[i] = pixels[4*i+3] > 220 && luminance[i] <= threshold ? 1 : 0;
-  let best=null;
-  for (let i=0;i<dark.length;i++) {
-   if (!dark[i]) continue;
-   let head=0,tail=1,sumX=0,sumY=0,x0=R,x1=0,y0=H,y1=0; queue[0]=i; dark[i]=0;
-   while (head<tail) {
-    const at=queue[head++], x=at%R, y=(at/R)|0;
-    sumX+=x;sumY+=y;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
-    if(x>0 && dark[at-1]) {dark[at-1]=0; queue[tail++]=at-1;}
-    if(x<R-1 && dark[at+1]) {dark[at+1]=0; queue[tail++]=at+1;}
-    if(y>0 && dark[at-R]) {dark[at-R]=0; queue[tail++]=at-R;}
-    if(y<H-1 && dark[at+R]) {dark[at+R]=0; queue[tail++]=at+R;}
-   }
-   const bw=(x1-x0+1)/sx,bh=(y1-y0+1)/sy, aspect=bw/bh;
-   const x=(sumX/tail+.5)/sx-span, y=(sumY/tail+.5)/sy+top;
-   // Reject partial background blobs at the sides and dark features down near the brows.
-   if (y>boxCenterLimit || tail<.003*d*d*sx*sy || bw<.070*d || bh<.070*d || bw>1.02*d || bh>1.25*d || aspect<.38 || aspect>2.35 || tail/((x1-x0+1)*(y1-y0+1))<minFill || x0===0 || x1===R-1) continue;
-   if (!best || tail>best.area) best={area:tail,x,y};
-  }
-  if (best) return best;
- }
- return null;
-}
-function track(landmarks,w,h) {
- const point = i => { const p = landmarks?.[i]; return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? {x:p.x*w,y:p.y*h} : null; };
- const middle = (a,b) => a && b && ({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
- let a=point(468) || middle(point(33),point(133)), b=point(473) || middle(point(362),point(263));
- if (!a || !b) return null;
- if (a.x>b.x) [a,b]=[b,a];
- const d=Math.hypot(b.x-a.x,b.y-a.y);
- if (d<Math.max(22,w*.055)) return null;
- const m=middle(a,b), u={x:(b.x-a.x)/d,y:(b.y-a.y)/d}, v={x:-u.y,y:u.x};
- const forehead=point(10);
- const top=forehead ? Math.max(-1.29*d,Math.min(-.92*d,(forehead.x-m.x)*v.x+(forehead.y-m.y)*v.y-.31*d)) : -1.12*d;
- const foreheadY=forehead ? (forehead.x-m.x)*v.x+(forehead.y-m.y)*v.y : -.85*d;
- const bottom=-.27*d, span=1.5*d;
- // At least twice the eye-to-upper-forehead distance (and at least 2.5 eye widths),
- // limited by the topmost frame pixel in this tilted search strip.
- const frameTop=(-m.y-Math.abs(u.y)*span)/v.y;
- const searchTop=Math.min(-.35*d,Math.max(frameTop,Math.min(-2.5*d,2*foreheadY)));
- const boxCenterLimit=Math.min(-.65*d,foreheadY+.14*d);
- return {m,u,v,d,top,box:boxRegion(m,u,v,d,span,searchTop,bottom,boxCenterLimit)};
-}
-function draw(t,state) {
- ctx.clearRect(0,0,guide.width,guide.height);
- if (!t) return;
- const {m,u,v,d,top,box}=t, radius=Math.max(2.5,Math.min(6,d*.032));
- const pos=(x,y)=>({x:m.x+x*u.x+y*v.x,y:m.y+x*u.y+y*v.y});
- const from=pos(0,top-.10*d), end=pos(0,.58*d);
- ctx.strokeStyle='#f4fff7';ctx.lineWidth=Math.max(1.5,radius*.53);
- ctx.setLineDash([radius*1.35,radius]);ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle='#fcfffd';ctx.beginPath();ctx.arc(m.x,m.y,radius,0,2*Math.PI);ctx.fill();
- if (!box) return;
- const p=pos(box.x,box.y);
- ctx.strokeStyle=ctx.fillStyle=state==='aligned' ? '#76ffae':'#ffdf71';
- ctx.lineWidth=Math.max(2,radius*.63);ctx.beginPath();ctx.arc(p.x,p.y,radius*1.6,0,2*Math.PI);ctx.stroke();
- if (state==='aligned') return;
- const q=pos(0,box.y), sign=Math.sign(box.x), wing=Math.min(d*.09,Math.abs(box.x)*.5);
- ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
- ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+sign*u.x*wing-v.x*wing*.6,q.y+sign*u.y*wing-v.y*wing*.6);
- ctx.lineTo(q.x+sign*u.x*wing+v.x*wing*.6,q.y+sign*u.y*wing+v.y*wing*.6);ctx.closePath();ctx.fill();
-}
-function run(model, id) {
- const frame=now=>{
-  if (id!==generation || !stream) return;
-  if (video.readyState>=2 && video.currentTime!==lastFrame && now-lastTick>=80) {
-   lastTick=now;lastFrame=video.currentTime;
-   try {
-    const w=video.videoWidth,h=video.videoHeight;
-    if (guide.width!==w || guide.height!==h) {guide.width=w;guide.height=h;stage.style.aspectRatio=`${w} / ${h}`;}
-    const t=track(model.detectForVideo(video,now).faceLandmarks[0],w,h);
-    let state='face';
-    if (!t?.box) {smooth=null;if (t) state='nobox';}
-    else {
-     const offset=t.box.x/t.d;
-     smooth=smooth===null||Math.abs(offset-smooth)>.24?offset:.50*offset+.50*smooth;
-     // Positive x in the unmirrored frame is screen-left. To center, move screen-right.
-     state=Math.abs(smooth)<.05?'aligned':smooth>0?'right':'left';
-    }
-    draw(t,state);show(state);
-   } catch (error) {
-    console.error(error);
-    try {model.close();} catch {}
-    modelPromise=null;
-    finish(/webgl|activeTexture/i.test(String(error))?'webgl':'model');return;
-   }
-  }
-  raf=requestAnimationFrame(frame);
- };
- lastFrame=-1;lastTick=-Infinity;raf=requestAnimationFrame(frame);
-}
-async function start() {
- if (active) {finish();return;}
- const policy=document.permissionsPolicy || document.featurePolicy;
- if (!window.isSecureContext || !navigator.mediaDevices || (policy && !policy.allowsFeature('camera'))) {finish('host');return;}
- const id=++generation;mode(true);show('permission');
- try {
-  const next=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}}});
-  if (id!==generation) {next.getTracks().forEach(t=>t.stop());return;}
-  stream=next;next.getVideoTracks()[0]?.addEventListener('ended',()=>{if(id===generation)finish('error');});
-  video.srcObject=stream; await video.play();
- } catch (error) { if(id===generation)finish(error.name==='NotAllowedError'?'denied':'error');return; }
- if (id!==generation) return;
- $('placeholder').hidden=true;show('modelwait');
- try {const model=await getModel();if(id===generation)run(model,id);}
- catch(error) {console.error(error);if(id===generation)finish('model');}
-}
-button.addEventListener('click',start);
-window.addEventListener('pagehide',()=>finish());
-
-// Share the public address even in a local preview or when opened with tracking parameters.
-const invitation = 'נסו את האפליקציה למרכוז תפילין של ראש בעזרת מצלמת הטלפון.\nhttps://orenda.github.io/tefillin-alignment/';
-const share = $('share');
-share.href = 'https://wa.me/?text=' + encodeURIComponent(invitation);
-share.addEventListener('click', () => { if (active) finish(); });
-
-const install = $('install');
-let installPrompt;
-window.addEventListener('beforeinstallprompt', event => {
- event.preventDefault();
- installPrompt = event;
- install.hidden = false;
-});
-install.addEventListener('click', async () => {
- const prompt = installPrompt;
- installPrompt = null;
- install.hidden = true;
- if (prompt) await prompt.prompt();
-});
-window.addEventListener('appinstalled', () => { installPrompt = null; install.hidden = true; });
-
-const offlineCopy = {
- ready: ['מוכן לשימוש ללא אינטרנט', 'Ready to use offline'],
- update: ['עדכון מוכן. סגור את כל הלשוניות של האפליקציה ופתח מחדש.', 'Update ready. Close all app tabs and reopen.'],
- failed: ['הכנה לשימוש ללא אינטרנט לא הושלמה. פתח שוב עם חיבור לאינטרנט.', 'Offline setup incomplete. Reopen this page while online.'],
- unsupported: ['שימוש ללא אינטרנט אינו זמין בדפדפן הזה.', 'Offline use is not available in this browser.']
-};
-function offlineState(state) {
- $('offline').dataset.state = state;
- [$('offlineHe').textContent, $('offlineEn').textContent] = offlineCopy[state];
-}
-async function setupOffline() {
- if (!('serviceWorker' in navigator) || !window.isSecureContext) { offlineState('unsupported'); return; }
- const workers = navigator.serviceWorker;
- try {
-  const reg = await workers.register('./sw.js', {scope:'./', updateViaCache:'none'});
-  const updateStatus = () => {
-   if (reg.waiting && workers.controller) offlineState('update');
-   else if (workers.controller && reg.active) offlineState('ready');
-  };
-  const watch = worker => worker?.addEventListener('statechange', () => {
-   if (worker.state === 'redundant' && !reg.active) offlineState('failed');
-   else updateStatus();
-  });
-  watch(reg.installing);
-  reg.addEventListener('updatefound', () => watch(reg.installing));
-  workers.addEventListener('controllerchange', updateStatus);
-  updateStatus();
- } catch (error) {
-  console.error(error);
-  offlineState('failed');
- }
-}
-setupOffline();
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#f6f4ee" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>מרכוז תפילין של ראש</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>מרכוז תפילין של ראש</h1>
+        <span class="en" lang="en">Tefillin alignment</span>
+        <p class="instructions">הבט ישר למצלמה והאר את הפנים מלפנים.</p>
+      </header>
+      <div class="stage" id="stage" dir="ltr">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="guide" aria-hidden="true"></canvas>
+        <div class="placeholder" id="placeholder" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none">
+            <circle cx="200" cy="150" r="62" stroke="currentColor" opacity=".33" stroke-width="1.5" />
+            <path
+              d="M200 75v150M125 150h150"
+              stroke="currentColor"
+              opacity=".45"
+              stroke-width="1.5"
+              stroke-dasharray="4 6"
+            />
+            <circle cx="200" cy="150" r="4" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+      <div class="readout" id="readout" role="status" data-state="off">
+        <span class="icon" id="symbol" aria-hidden="true">○</span>
+        <div>
+          <strong id="stateHe">המצלמה כבויה</strong>
+          <span class="en" id="stateEn" lang="en">Camera off</span>
+        </div>
+      </div>
+      <button id="camera" type="button" aria-pressed="false">
+        <strong id="buttonHe">הפעל מצלמה</strong>
+        <span class="en" id="buttonEn" lang="en">Start camera</span>
+      </button>
+      <div class="actions">
+        <button id="install" type="button" hidden>
+          <strong>התקן אפליקציה</strong>
+          <span class="en" lang="en">Install app</span>
+        </button>
+        <a id="share" target="_blank" rel="noopener noreferrer">
+          <strong>שיתוף בוואטסאפ</strong>
+          <span class="en" lang="en">Share on WhatsApp</span>
+        </a>
+      </div>
+      <footer>
+        הבדיקה היא למרכוז ימינה ושמאלה בלבד. הווידאו נשאר במכשיר.
+        <span class="en" lang="en">Left/right centering only. Video stays on your device.</span>
+        <div id="offline" class="offline" role="status" data-state="pending">
+          <span id="offlineHe">מכין שימוש ללא אינטרנט…</span>
+          <span class="en" id="offlineEn" lang="en">Preparing offline use…</span>
+        </div>
+      </footer>
+    </main>
+  </body>
 </html>

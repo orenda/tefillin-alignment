@@ -6,15 +6,23 @@ A mirrored front-camera tool for left/right alignment. It uses the midpoint betw
 
 Tap **שיתוף בוואטסאפ / Share on WhatsApp** to open a Hebrew invitation in WhatsApp. Choose a chat, review the draft and tap Send. The app stops the camera before opening WhatsApp. The draft contains only the invitation and the public app link. Opening the WhatsApp link requires a connection.
 
-The `invitation` constant in `index.html` points to https://orenda.github.io/tefillin-alignment/ even when testing locally. Change it if you move the site.
+The `invitation` constant in `app.js` points to https://orenda.github.io/tefillin-alignment/ even when testing locally. Change it if you move the site.
 
-## How the detector works
+## How it works
 
-1. `start()` requests video only. `getModel()` loads the bundled MediaPipe face model on demand. `finish()` stops camera tracks and invalidates any pending start.
-2. `run()` processes at most one frame every 80 ms. `track()` uses the eyes to define the center, scale and angle of the search area.
-3. `boxRegion()` samples a 192 × 144 crop above the eyes. It groups neighboring dark pixels and checks size, shape, position and density. This is why dark hair or shadows can fool it.
-4. `run()` smooths the horizontal offset and reports alignment when the offset is less than 5% of the eye separation. `draw()` overlays the guide on the mirrored preview. This threshold is a visual aid.
-5. `sw.js` caches the app files and the model for offline use. Camera frames stay in memory and are never added to this cache.
+- `index.html` and `style.css` define the bilingual screen. `app.js` draws the mirrored guide and handles installation, sharing and offline status. The content policy allows local scripts and WebAssembly without inline scripts or styles.
+- `camera.js` requests video only and loads the bundled MediaPipe face model on demand. Hiding the page, stopping or sharing releases the stream. If permission arrives after cancellation, the obsolete session releases that stream immediately. Returning to the app requires a fresh tap.
+- `detector.js` uses the eye corners, with iris centers as a fallback, to rotate and scale a 192 × 144 crop above the eyes. The distance between the eyes spans 64 crop pixels. Two brightness thresholds find dark patches. Geometry, density, visible edges and side contrast help reject shadows and clipped boxes.
+- Three consecutive samples must agree before a direction or green result appears. The green tolerance is 5% of the distance between the eyes. Losing the face or box clears the history. A half-second gap in camera frames clears stale guidance. Competing candidates or unstable positions withhold guidance. This may miss a real box in very dim light or against dark hair.
+- `sw.js` caches static files, the face model and one engine pair. The SIMD feature probe matches the pinned MediaPipe resolver. Keep both variants on the server. Test both paths whenever updating MediaPipe. Camera frames never enter the offline cache.
+
+## Tests
+
+Run from this directory. Tests are development tools and are excluded from the offline download.
+
+- `node --test tests/detector.test.mjs` with Node 22.18+ checks synthetic crops, competing objects, motion, eye geometry and missing observations.
+- `python3 tests/browser.py` with Python Playwright and Google Chrome checks offline model startup, rotated synthetic frames, camera denial and cancellation, background shutdown and sharing. It runs a local server in a temporary directory, uses a simulated camera, intercepts WhatsApp navigation and forces the fallback engine in the second run.
+- For a field check, try centered and offset boxes in even light, then check ambiguous cases with hair and shadows. Synthetic cases do not measure real-world accuracy.
 
 ## Local coding agent: publish to GitHub Pages
 
@@ -32,7 +40,7 @@ The `invitation` constant in `index.html` points to https://orenda.github.io/tef
 
 ## Install and use offline
 
-- On the phone, open the HTTPS link once while online. Wait until the app says **Ready to use offline**. First setup saves roughly 25 MB (before transport compression). No first tap on Start camera is required for offline setup.
+- On the phone, open the HTTPS link once while online. Wait until the app says **Ready to use offline**. First setup saves roughly 15–16 MB before transport compression. No first tap on Start camera is required for offline setup.
 - In Android Chrome, tap **Install app** if shown, or open Chrome's menu and use **Add to Home screen** / **Install app**. Open the installed app, tap **Start camera**, and allow camera access. On iPhone, Safari's **Share > Add to Home Screen** is the usual install route; camera operation in that mode was not tested for this package.
 - To verify, turn on airplane mode, reopen the app, and tap **Start camera**. Offline files are saved per browser/profile. After clearing site data or if the browser removes stored files, open the link online again.
 - If the camera is blocked, use the top-level HTTPS URL rather than an embedded preview. Check the browser's camera permission. Offline processing still needs the device's camera and WebGL support.

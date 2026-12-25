@@ -1,19 +1,26 @@
 'use strict';
 // Bump VERSION whenever any precached file changes. Scope separates caches for
 // different project sites sharing a single username.github.io origin.
-const VERSION = '2';
+const VERSION = '3';
 const scope = self.registration.scope;
 const prefix = `tefillin-pwa:${scope}:`;
 const cacheName = prefix + VERSION;
 const url = path => new URL(path, scope).href;
 const index = url('index.html');
+// Same SIMD feature probe as the pinned MediaPipe FilesetResolver. Classic
+// workers cannot dynamically import the ES module during installation.
+const simdProbe = new Uint8Array([
+  0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
+]);
+const simd = typeof WebAssembly !== 'undefined' && WebAssembly.validate(simdProbe);
+const engine = simd ? 'vendor/wasm/vision_wasm_internal' : 'vendor/wasm/vision_wasm_nosimd_internal';
 const precache = [
+  'app.js', 'camera.js', 'detector.js', 'style.css',
   'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'vendor/vision_bundle.mjs', 'vendor/face_landmarker.task',
-  'vendor/wasm/vision_wasm_internal.js', 'vendor/wasm/vision_wasm_internal.wasm',
-  'vendor/wasm/vision_wasm_nosimd_internal.js', 'vendor/wasm/vision_wasm_nosimd_internal.wasm'
+  engine + '.js', engine + '.wasm'
 ].map(url);
 const files = new Set(precache);
 

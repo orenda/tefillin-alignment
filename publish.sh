@@ -30,7 +30,7 @@ owner=$(gh api user --jq .login) || fail 'Sign in first with gh auth login --hos
 target="$owner/$repo"
 remote_url="https://github.com/$target.git"
 
-files=(.nojekyll index.html manifest.webmanifest sw.js icons/icon-192.png icons/icon-512.png
+files=(.nojekyll index.html app.js camera.js detector.js style.css tests/detector.test.mjs tests/browser.py manifest.webmanifest sw.js icons/icon-192.png icons/icon-512.png
   icons/icon-maskable-512.png icons/apple-touch-icon.png publish.sh README.md vendor/NOTICE.md
   vendor/LICENSE-MediaPipe.txt vendor/vision_bundle.mjs vendor/face_landmarker.task
   vendor/wasm/vision_wasm_internal.js vendor/wasm/vision_wasm_internal.wasm
