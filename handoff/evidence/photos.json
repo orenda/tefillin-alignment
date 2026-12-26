@@ -1,0 +1,13566 @@
+[
+ {
+  "id": "5",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Jewish_man_walks_from_the_Western_Wall_with_the_typical_tefillin_on_his_forehead.jpg",
+  "crop": [
+   0.46,
+   0.39,
+   0.34
+  ],
+  "reference": [
+   55,
+   19,
+   110,
+   89
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      56,
+      32,
+      104,
+      99
+     ],
+     [
+      54,
+      32,
+      102,
+      99
+     ],
+     [
+      53,
+      31,
+      102,
+      99
+     ],
+     [
+      53,
+      32,
+      101,
+      99
+     ],
+     [
+      53,
+      32,
+      101,
+      100
+     ]
+    ],
+    "iou": 0.58,
+    "err": 5.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "6",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Berland.jpg",
+  "crop": [
+   0.28,
+   0.25,
+   0.92
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "7",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_093_(4261630806).jpg",
+  "crop": [
+   0.6,
+   0.43,
+   0.8
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "8",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_098_(4260878651).jpg",
+  "crop": [
+   0.5,
+   0.31,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "12",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Israel_60_Years_(2546780280).jpg",
+  "crop": [
+   0.45,
+   0.3,
+   0.305
+  ],
+  "reference": [
+   34,
+   60,
+   99,
+   119
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     [
+      42,
+      37,
+      104,
+      119
+     ],
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "39",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%91%D7%A2%D7%AA_%D7%94%D7%A0%D7%97%D7%AA_%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F_%D7%A2%D7%9D_%D7%9E%D7%A8_%D7%A9%D7%9C%D7%9E%D7%94_%D7%91%D7%95%D7%97%D7%91%D7%95%D7%98_%D7%A8%D7%90%D7%A9_%D7%A2%D7%99%D7%A8%D7%99%D7%99%D7%AA_%D7%9E%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9E%D7%99%D7%AA%D7%95%D7%9C%D7%95%D7%92%D7%99.jpg",
+  "crop": [
+   0.58,
+   0.44,
+   0.42
+  ],
+  "reference": [
+   78,
+   0,
+   145,
+   82
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      78,
+      33,
+      140,
+      82
+     ],
+     [
+      79,
+      33,
+      140,
+      81
+     ],
+     null,
+     [
+      78,
+      33,
+      140,
+      82
+     ],
+     [
+      78,
+      33,
+      140,
+      82
+     ]
+    ],
+    "iou": 0.55,
+    "err": 2.5,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "40",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%90%D7%A8%D7%99%D7%90%D7%9C_%D7%A4%D7%A8%D7%92%27%D7%95%D7%9F_%D7%91%D7%A9%D7%99%D7%97%D7%94_%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA_%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%97%D7%99%D7%99%D7%9D.jpg",
+  "crop": [
+   0.51,
+   0.32,
+   0.4
+  ],
+  "reference": [
+   78,
+   21,
+   111,
+   69
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "left"
+    ],
+    "boxes": [
+     null,
+     [
+      82,
+      34,
+      105,
+      53
+     ],
+     [
+      77,
+      33,
+      104,
+      53
+     ],
+     [
+      77,
+      33,
+      104,
+      52
+     ],
+     [
+      77,
+      33,
+      105,
+      52
+     ]
+    ],
+    "iou": 0.32,
+    "err": 3.5,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "left"
+    ],
+    "boxes": [
+     null,
+     [
+      82,
+      34,
+      105,
+      53
+     ],
+     [
+      77,
+      33,
+      104,
+      53
+     ],
+     [
+      77,
+      33,
+      104,
+      52
+     ],
+     [
+      77,
+      33,
+      105,
+      52
+     ]
+    ],
+    "iou": 0.32,
+    "err": 3.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      82,
+      37,
+      103,
+      54
+     ],
+     null,
+     null,
+     [
+      77,
+      34,
+      104,
+      53
+     ],
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      82,
+      37,
+      103,
+      54
+     ],
+     [
+      81,
+      27,
+      106,
+      75
+     ],
+     null,
+     [
+      77,
+      34,
+      104,
+      53
+     ],
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "41",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%97%D7%99%D7%99%D7%9D.jpg",
+  "crop": [
+   0.48,
+   0.48,
+   0.32
+  ],
+  "reference": [
+   69,
+   16,
+   121,
+   82
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      79,
+      33,
+      121,
+      85
+     ],
+     [
+      78,
+      35,
+      120,
+      87
+     ],
+     [
+      79,
+      33,
+      120,
+      87
+     ],
+     [
+      78,
+      37,
+      120,
+      88
+     ],
+     [
+      78,
+      34,
+      120,
+      88
+     ]
+    ],
+    "iou": 0.55,
+    "err": 4,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "43",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%99%D7%95%D7%A1%D7%A3_%D7%96%D7%99%D7%9C%D7%91%D7%A8%D7%9E%D7%9F.JPG",
+  "crop": [
+   0.3,
+   0.36,
+   0.44
+  ],
+  "reference": [
+   72,
+   28,
+   113,
+   78
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      76,
+      35,
+      113,
+      78
+     ],
+     [
+      76,
+      36,
+      112,
+      78
+     ],
+     [
+      76,
+      36,
+      112,
+      78
+     ],
+     [
+      75,
+      36,
+      112,
+      78
+     ],
+     [
+      75,
+      35,
+      112,
+      77
+     ]
+    ],
+    "iou": 0.76,
+    "err": 1,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      76,
+      35,
+      113,
+      78
+     ],
+     [
+      76,
+      36,
+      112,
+      78
+     ],
+     [
+      76,
+      36,
+      112,
+      78
+     ],
+     [
+      75,
+      36,
+      112,
+      78
+     ],
+     [
+      75,
+      35,
+      112,
+      77
+     ]
+    ],
+    "iou": 0.76,
+    "err": 1,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     [
+      78,
+      38,
+      114,
+      79
+     ],
+     [
+      78,
+      35,
+      115,
+      78
+     ],
+     [
+      77,
+      35,
+      114,
+      78
+     ],
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "uncertain",
+     "uncertain",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     [
+      78,
+      35,
+      115,
+      78
+     ],
+     [
+      77,
+      35,
+      114,
+      78
+     ],
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "51",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:99642_shefaram_-_the_tomb_of_yehuda_ben_babbata_PikiWiki_Israel.jpg",
+  "crop": [
+   0.45,
+   0.37,
+   0.83
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "59",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Asi_tzobel_parying.jpg",
+  "crop": [
+   0.4,
+   0.2,
+   0.64
+  ],
+  "reference": [
+   67,
+   14,
+   130,
+   80
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      70,
+      31,
+      123,
+      85
+     ],
+     [
+      70,
+      31,
+      123,
+      85
+     ],
+     [
+      69,
+      31,
+      123,
+      85
+     ],
+     [
+      69,
+      31,
+      123,
+      85
+     ],
+     [
+      70,
+      31,
+      123,
+      85
+     ]
+    ],
+    "iou": 0.59,
+    "err": 2,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      70,
+      31,
+      123,
+      85
+     ],
+     [
+      70,
+      31,
+      123,
+      85
+     ],
+     [
+      69,
+      31,
+      123,
+      85
+     ],
+     [
+      69,
+      31,
+      123,
+      85
+     ],
+     [
+      69,
+      31,
+      123,
+      85
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "60",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Asman.jpg",
+  "crop": [
+   0.48,
+   0.3,
+   0.4
+  ],
+  "reference": [
+   61,
+   19,
+   118,
+   84
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      60,
+      14,
+      109,
+      86
+     ],
+     [
+      62,
+      14,
+      110,
+      86
+     ],
+     [
+      62,
+      14,
+      111,
+      86
+     ],
+     [
+      63,
+      14,
+      111,
+      86
+     ],
+     [
+      64,
+      14,
+      111,
+      86
+     ]
+    ],
+    "iou": 0.76,
+    "err": 2,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      64,
+      11,
+      113,
+      83
+     ],
+     [
+      64,
+      11,
+      113,
+      83
+     ],
+     [
+      64,
+      12,
+      112,
+      85
+     ],
+     [
+      64,
+      12,
+      112,
+      85
+     ],
+     [
+      64,
+      13,
+      112,
+      85
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "64",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_094_(4261631148).jpg",
+  "crop": [
+   0.5,
+   0.445,
+   1
+  ],
+  "reference": [
+   0,
+   79,
+   80,
+   143
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "65",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_100_(4261633684).jpg",
+  "crop": [
+   0.7,
+   0.305,
+   0.47
+  ],
+  "reference": [
+   77,
+   10,
+   124,
+   68
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      87,
+      13,
+      118,
+      58
+     ],
+     [
+      86,
+      13,
+      117,
+      59
+     ],
+     [
+      86,
+      14,
+      117,
+      59
+     ],
+     [
+      86,
+      14,
+      117,
+      59
+     ],
+     [
+      86,
+      14,
+      117,
+      59
+     ]
+    ],
+    "iou": 0.51,
+    "err": 1,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     null,
+     [
+      86,
+      12,
+      117,
+      57
+     ],
+     [
+      86,
+      12,
+      117,
+      58
+     ],
+     [
+      86,
+      13,
+      117,
+      58
+     ],
+     [
+      86,
+      13,
+      117,
+      59
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "70",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_%22Slichot%22.jpg",
+  "crop": [
+   0.55,
+   0.39,
+   0.55
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "71",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_%E2%80%9CSlichot%E2%80%9D_Prayer_(1).jpg",
+  "crop": [
+   0.53,
+   0.303,
+   0.44
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "80",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_The_Evacuation_of_Neve_Dekalim_(70).jpg",
+  "crop": [
+   0.61,
+   0.237,
+   0.34
+  ],
+  "reference": [
+   66,
+   0,
+   120,
+   63
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      69,
+      19,
+      129,
+      66
+     ],
+     [
+      68,
+      20,
+      127,
+      67
+     ],
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      69,
+      19,
+      129,
+      66
+     ],
+     [
+      68,
+      20,
+      127,
+      67
+     ],
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "81",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Gershon_Edelshtein.jpg",
+  "crop": [
+   0.47,
+   0.29,
+   0.94
+  ],
+  "reference": [
+   59,
+   8,
+   119,
+   77
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      69,
+      26,
+      112,
+      83
+     ],
+     [
+      68,
+      25,
+      112,
+      82
+     ],
+     [
+      68,
+      24,
+      112,
+      81
+     ],
+     [
+      68,
+      24,
+      112,
+      82
+     ],
+     [
+      69,
+      25,
+      112,
+      82
+     ]
+    ],
+    "iou": 0.51,
+    "err": 1.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      70,
+      24,
+      113,
+      82
+     ],
+     [
+      69,
+      25,
+      112,
+      82
+     ],
+     [
+      69,
+      25,
+      112,
+      82
+     ],
+     [
+      70,
+      25,
+      113,
+      83
+     ],
+     [
+      69,
+      25,
+      113,
+      82
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "85",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Harav_shalom_nagar2.JPG",
+  "crop": [
+   0.68,
+   0.37,
+   0.46
+  ],
+  "reference": [
+   91,
+   17,
+   172,
+   92
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      95,
+      6,
+      157,
+      101
+     ],
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "86",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Harav_shalom_nagar4.JPG",
+  "crop": [
+   0.57,
+   0.33,
+   0.45
+  ],
+  "reference": [
+   63,
+   0,
+   132,
+   82
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "right"
+    ],
+    "boxes": [
+     null,
+     [
+      73,
+      19,
+      127,
+      89
+     ],
+     [
+      74,
+      19,
+      128,
+      89
+     ],
+     [
+      74,
+      19,
+      128,
+      89
+     ],
+     [
+      74,
+      19,
+      128,
+      89
+     ]
+    ],
+    "iou": 0.56,
+    "err": 3.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     null,
+     [
+      75,
+      17,
+      128,
+      90
+     ],
+     [
+      75,
+      16,
+      129,
+      89
+     ],
+     [
+      75,
+      19,
+      129,
+      89
+     ],
+     [
+      75,
+      16,
+      129,
+      89
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "88",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Image%D7%AA%D7%9E%D7%95%D7%A0%D7%94.jpeg",
+  "crop": [
+   0.531,
+   0.46,
+   0.56
+  ],
+  "reference": [
+   75,
+   22,
+   130,
+   97
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "93",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_097_(4260878243).jpg",
+  "crop": [
+   0.52,
+   0.324,
+   0.99
+  ],
+  "reference": [
+   65,
+   0,
+   122,
+   69
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      79,
+      7,
+      114,
+      60
+     ],
+     [
+      78,
+      5,
+      114,
+      59
+     ],
+     [
+      78,
+      6,
+      119,
+      58
+     ],
+     null,
+     [
+      78,
+      6,
+      114,
+      58
+     ]
+    ],
+    "iou": 0.48,
+    "err": 2.5,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      77,
+      6,
+      113,
+      59
+     ],
+     [
+      78,
+      6,
+      113,
+      60
+     ],
+     [
+      78,
+      7,
+      113,
+      60
+     ],
+     [
+      78,
+      7,
+      113,
+      60
+     ],
+     [
+      78,
+      7,
+      114,
+      60
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "112",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Orthodox_jewish.jpg",
+  "crop": [
+   0.76,
+   0.236,
+   0.35
+  ],
+  "reference": [
+   83,
+   26,
+   143,
+   93
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      86,
+      37,
+      139,
+      104
+     ],
+     [
+      85,
+      28,
+      142,
+      103
+     ],
+     [
+      85,
+      24,
+      144,
+      101
+     ],
+     [
+      85,
+      24,
+      144,
+      101
+     ],
+     [
+      85,
+      23,
+      145,
+      101
+     ]
+    ],
+    "iou": 0.81,
+    "err": 2,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      84,
+      11,
+      141,
+      101
+     ],
+     [
+      87,
+      27,
+      144,
+      103
+     ],
+     [
+      86,
+      24,
+      145,
+      98
+     ],
+     [
+      86,
+      24,
+      145,
+      102
+     ],
+     [
+      86,
+      24,
+      145,
+      98
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "113",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Ovadia_Yosef,_2007.jpg",
+  "crop": [
+   0.55,
+   0.255,
+   0.66
+  ],
+  "reference": [
+   45,
+   1,
+   104,
+   55
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "face",
+     "uncertain",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "116",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_28012_Purim_at_Bnei_Brak.jpg",
+  "crop": [
+   0.45,
+   0.233,
+   0.31
+  ],
+  "reference": [
+   62,
+   7,
+   125,
+   79
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "117",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_36019_Religion_in_Israel.jpg",
+  "crop": [
+   0.47,
+   0.25,
+   0.326
+  ],
+  "reference": [
+   66,
+   21,
+   124,
+   96
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      68,
+      12,
+      122,
+      97
+     ],
+     [
+      68,
+      9,
+      123,
+      96
+     ],
+     [
+      68,
+      8,
+      123,
+      96
+     ],
+     [
+      67,
+      5,
+      123,
+      96
+     ],
+     [
+      67,
+      5,
+      123,
+      96
+     ]
+    ],
+    "iou": 0.8,
+    "err": 0,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "122",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Rabbi_Scheinberg_at_a_Bris_Mila_edit.jpg",
+  "crop": [
+   0.5,
+   0.288,
+   0.53
+  ],
+  "reference": [
+   75,
+   19,
+   122,
+   88
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      75,
+      39,
+      120,
+      88
+     ],
+     [
+      75,
+      39,
+      120,
+      88
+     ],
+     [
+      75,
+      42,
+      121,
+      88
+     ],
+     [
+      75,
+      38,
+      120,
+      87
+     ],
+     [
+      75,
+      38,
+      120,
+      87
+     ]
+    ],
+    "iou": 0.68,
+    "err": 1,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      75,
+      37,
+      121,
+      87
+     ],
+     [
+      75,
+      41,
+      121,
+      87
+     ],
+     [
+      75,
+      38,
+      121,
+      87
+     ],
+     [
+      75,
+      38,
+      121,
+      87
+     ],
+     [
+      75,
+      38,
+      121,
+      87
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "125",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Tachnun-pray.jpg",
+  "crop": [
+   0.31,
+   0.393,
+   0.4
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "126",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:TAY_Rebbe_prayer.JPG",
+  "crop": [
+   0.66,
+   0.383,
+   0.36
+  ],
+  "reference": [
+   51,
+   0,
+   117,
+   89
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "132",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Tisha_Be%27Av_with_the_Jewish_Community_of_Ahmedabad,_India_(August_2008)_(2793835384).jpg",
+  "crop": [
+   0.53,
+   0.245,
+   0.41
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     [
+      22,
+      2,
+      81,
+      42
+     ],
+     null,
+     [
+      23,
+      4,
+      79,
+      43
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     [
+      23,
+      4,
+      79,
+      43
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "145",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%9C%D7%99%D7%94%D7%95_%D7%96%D7%99%D7%9C%D7%91%D7%A8%D7%9E%D7%9F.jpg",
+  "crop": [
+   0.5,
+   0.34,
+   0.58
+  ],
+  "reference": [
+   76,
+   12,
+   121,
+   72
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      80,
+      8,
+      119,
+      72
+     ],
+     [
+      80,
+      8,
+      119,
+      72
+     ],
+     [
+      80,
+      8,
+      119,
+      72
+     ],
+     [
+      79,
+      10,
+      118,
+      73
+     ],
+     [
+      80,
+      14,
+      117,
+      75
+     ]
+    ],
+    "iou": 0.76,
+    "err": 0,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      80,
+      8,
+      119,
+      72
+     ],
+     [
+      79,
+      10,
+      118,
+      73
+     ],
+     [
+      80,
+      14,
+      117,
+      75
+     ],
+     [
+      80,
+      14,
+      117,
+      75
+     ],
+     [
+      80,
+      15,
+      117,
+      76
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "152",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%A0%D7%99%D7%A1%D7%99%D7%9D_%D7%98%D7%A8%D7%91%D7%9C%D7%A1%D7%99.jpg",
+  "crop": [
+   0.5,
+   0.305,
+   0.93
+  ],
+  "reference": [
+   65,
+   9,
+   120,
+   90
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "aligned"
+    ],
+    "boxes": [
+     null,
+     null,
+     [
+      76,
+      32,
+      115,
+      85
+     ],
+     [
+      76,
+      31,
+      116,
+      86
+     ],
+     [
+      76,
+      31,
+      115,
+      85
+     ]
+    ],
+    "iou": 0.47,
+    "err": 3,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     [
+      77,
+      32,
+      116,
+      85
+     ],
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "157",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%95%D7%90%D7%93_3.jpg",
+  "crop": [
+   0.54,
+   0.255,
+   0.98
+  ],
+  "reference": [
+   65,
+   29,
+   118,
+   103
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      66,
+      45,
+      118,
+      103
+     ],
+     [
+      66,
+      45,
+      118,
+      103
+     ],
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      47,
+      118,
+      104
+     ]
+    ],
+    "iou": 0.72,
+    "err": 1,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      66,
+      45,
+      118,
+      103
+     ],
+     [
+      66,
+      45,
+      118,
+      103
+     ],
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      47,
+      118,
+      104
+     ]
+    ],
+    "iou": 0.72,
+    "err": 1,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      47,
+      118,
+      104
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      66,
+      46,
+      118,
+      103
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      46,
+      118,
+      104
+     ],
+     [
+      67,
+      47,
+      118,
+      104
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "162",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_%E2%80%9CSlichot%E2%80%9D_Prayer_(3).jpg",
+  "crop": [
+   0.48,
+   0.35,
+   0.98
+  ],
+  "reference": [
+   73,
+   14,
+   134,
+   71
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     [
+      86,
+      15,
+      120,
+      60
+     ],
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "163",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Guys_with_tefillin.jpg",
+  "crop": [
+   0.35,
+   0.42,
+   0.56
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "169",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_44792_Tisha_BAv_at_the_Western_Wall.JPG",
+  "crop": [
+   0.4,
+   0.42,
+   0.6
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "194",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_The_Evacuation_of_Bedolach_(26).jpg",
+  "crop": [
+   0.36,
+   0.272,
+   0.71
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "face",
+     "uncertain",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "face",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "195",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:IDF_soldier_kippah_put_on_tefillin-small.jpg",
+  "crop": [
+   0.436,
+   0.5,
+   0.71
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "198",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:Swords_of_iron_gdud_97_(7).jpg",
+  "crop": [
+   0.48,
+   0.207,
+   0.48
+  ],
+  "reference": [
+   62,
+   0,
+   131,
+   74
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "200",
+  "group": "development",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%97%D7%98_%D7%A2%D7%A6%D7%99%D7%95%D7%9F_%D7%9C%D7%A9%D7%A2%D7%91%D7%A8_%D7%90%D7%9C%D7%9E_%D7%A2%D7%A8%D7%9F_%D7%9E%D7%A7%D7%95%D7%91_(cropped).jpg",
+  "crop": [
+   0.41,
+   0.26,
+   0.65
+  ],
+  "reference": [
+   26,
+   0,
+   99,
+   81
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "44",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%A9%D7%99.jpg",
+  "crop": [
+   0.53,
+   0.42,
+   0.67
+  ],
+  "reference": [
+   46,
+   0,
+   140,
+   53
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      66,
+      12,
+      101,
+      55
+     ],
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "52",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:A_BAR_MITZVA_BOY_FROM_MAOZ_ZION.jpg",
+  "crop": [
+   0.44,
+   0.26,
+   0.6
+  ],
+  "reference": [
+   59,
+   0,
+   116,
+   80
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "84",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Haftara2131.JPG",
+  "crop": [
+   0.45,
+   0.28,
+   0.32
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "100",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Jewish_prayer_on_a_mountain.png",
+  "crop": [
+   0.56,
+   0.116,
+   0.245
+  ],
+  "reference": [
+   71,
+   41,
+   122,
+   111
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      71,
+      42,
+      123,
+      117
+     ],
+     [
+      71,
+      42,
+      123,
+      116
+     ],
+     [
+      71,
+      41,
+      123,
+      116
+     ],
+     [
+      71,
+      41,
+      123,
+      116
+     ],
+     [
+      71,
+      41,
+      123,
+      116
+     ]
+    ],
+    "iou": 0.92,
+    "err": 0.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "101",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Jewish_Woman_Praying.jpg",
+  "crop": [
+   0.49,
+   0.2,
+   0.65
+  ],
+  "reference": [
+   73,
+   31,
+   113,
+   73
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "102",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Joodse_jongen_met_een_keppeltje_op_en_een_gebedsmantel_om_legt_de_voorhoofdband_,_Bestanddeelnr_255-4698.jpg",
+  "crop": [
+   0.5,
+   0.415,
+   0.53
+  ],
+  "reference": [
+   22,
+   27,
+   102,
+   110
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "108",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:J%C3%BCdischer_Soldatengottesdienst.jpg",
+  "crop": [
+   0.49,
+   0.405,
+   0.68
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "110",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Muro_de_los_Lamentos_-_16.JPG",
+  "crop": [
+   0.27,
+   0.295,
+   0.315
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "face",
+     "uncertain",
+     "face",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "121",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Rabbi_Gordon_Tucker_participates_in_an_early_morning_minyan,_2003.jpg",
+  "crop": [
+   0.49,
+   0.2,
+   0.5
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "143",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Yido_and_Mario.jpg",
+  "crop": [
+   0.735,
+   0.45,
+   0.365
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "144",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%95%D7%A8%D7%99_%D7%9C%D7%91%D7%95%D7%91%D7%99%D7%A5_%D7%91%D7%97%D7%92%D7%99%D7%92%D7%AA_%D7%91%D7%A8_%D7%9E%D7%A6%D7%95%D7%95%D7%94.jpg",
+  "crop": [
+   0.47,
+   0.155,
+   0.5
+  ],
+  "reference": [
+   58,
+   19,
+   116,
+   80
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      74,
+      35,
+      106,
+      84
+     ],
+     [
+      74,
+      35,
+      106,
+      84
+     ],
+     [
+      74,
+      35,
+      105,
+      84
+     ],
+     [
+      74,
+      35,
+      105,
+      84
+     ],
+     [
+      74,
+      35,
+      105,
+      84
+     ]
+    ],
+    "iou": 0.38,
+    "err": 2.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     null,
+     [
+      71,
+      36,
+      102,
+      85
+     ],
+     [
+      73,
+      36,
+      104,
+      84
+     ],
+     [
+      73,
+      36,
+      104,
+      85
+     ],
+     [
+      74,
+      36,
+      105,
+      84
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "149",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F_(cropped).jpg",
+  "crop": [
+   0.57,
+   0.313,
+   0.47
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "151",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%99%D7%93%D7%99%D7%93_%D7%A2%D7%9D_%D7%94%D7%A8%D7%91_%D7%A2%D7%9E%D7%90%D7%A8.jpg",
+  "crop": [
+   0.185,
+   0.39,
+   0.44
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "153",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%95%D7%94%D7%A8%D7%91_%D7%93%D7%91%D7%99%D7%A8_%D7%98%D7%9C.jpg",
+  "crop": [
+   0.545,
+   0.28,
+   0.25
+  ],
+  "reference": [
+   109,
+   32,
+   156,
+   91
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "face",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "face",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "219",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:A_women_praying.jpg",
+  "crop": [
+   0.53,
+   0.3,
+   0.42
+  ],
+  "reference": [
+   64,
+   17,
+   132,
+   94
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     [
+      70,
+      32,
+      118,
+      90
+     ],
+     [
+      71,
+      28,
+      104,
+      91
+     ],
+     null,
+     [
+      73,
+      41,
+      119,
+      96
+     ]
+    ],
+    "iou": 0.46,
+    "err": 2,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "221",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Floriane_Chinsky_5.jpg",
+  "crop": [
+   0.52,
+   0.33,
+   0.57
+  ],
+  "reference": [
+   67,
+   42,
+   130,
+   121
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ]
+    ],
+    "iou": 0.3,
+    "err": 5.5,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ],
+     [
+      82,
+      74,
+      126,
+      108
+     ]
+    ],
+    "iou": 0.3,
+    "err": 5.5,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      82,
+      74,
+      124,
+      106
+     ],
+     [
+      82,
+      75,
+      124,
+      106
+     ],
+     [
+      82,
+      75,
+      124,
+      106
+     ],
+     [
+      82,
+      77,
+      124,
+      106
+     ],
+     [
+      82,
+      77,
+      124,
+      106
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      82,
+      74,
+      124,
+      106
+     ],
+     [
+      82,
+      75,
+      124,
+      106
+     ],
+     [
+      82,
+      75,
+      124,
+      106
+     ],
+     [
+      82,
+      77,
+      124,
+      106
+     ],
+     [
+      82,
+      77,
+      124,
+      106
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": true
+   }
+  }
+ },
+ {
+  "id": "223",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Rabot_-_Torah.JPG",
+  "crop": [
+   0.49,
+   0.145,
+   0.39
+  ],
+  "reference": [
+   31,
+   15,
+   99,
+   95
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "297",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%A8%D7%A5_%D7%94%D7%9B%D7%94%D7%9F_%D7%91%D7%98%D7%9C%D7%99%D7%AA_%D7%95%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F.jpg",
+  "crop": [
+   0.473,
+   0.515,
+   0.5
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "45",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%99%D7%A8%D7%A7%D7%95%D7%A0%D7%99%D7%A8%D7%9C%D7%94.jpg",
+  "crop": [
+   0.34,
+   0.51,
+   0.3
+  ],
+  "reference": [
+   78,
+   0,
+   131,
+   66
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "179",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Torah_Reading.jpg",
+  "crop": [
+   0.52,
+   0.3,
+   0.37
+  ],
+  "reference": [
+   83,
+   14,
+   134,
+   61
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "15",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:LefthandTefilin280.jpg",
+  "crop": [
+   0.41,
+   0.167,
+   0.275
+  ],
+  "reference": [
+   55,
+   11,
+   114,
+   94
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "left",
+     "left",
+     "left"
+    ],
+    "boxes": [
+     [
+      63,
+      12,
+      97,
+      75
+     ],
+     [
+      63,
+      12,
+      97,
+      74
+     ],
+     [
+      63,
+      11,
+      98,
+      74
+     ],
+     [
+      63,
+      11,
+      98,
+      74
+     ],
+     [
+      63,
+      11,
+      98,
+      74
+     ]
+    ],
+    "iou": 0.45,
+    "err": 4,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "30",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Tefilin_Lecture_for_the_Jewish_Community_of_Ahmedabad,_India_(August_2008)_(2793820544).jpg",
+  "crop": [
+   0.55,
+   0.22,
+   0.24
+  ],
+  "reference": [
+   65,
+   3,
+   128,
+   81
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "31",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Tefilin_Lecture_for_the_Jewish_Community_of_Ahmedabad,_India_(August_2008)_(2793826000).jpg",
+  "crop": [
+   0.53,
+   0.245,
+   0.297
+  ],
+  "reference": [
+   79,
+   29,
+   149,
+   110
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "right",
+     "right"
+    ],
+    "boxes": [
+     [
+      87,
+      32,
+      141,
+      103
+     ],
+     [
+      86,
+      34,
+      140,
+      104
+     ],
+     [
+      86,
+      34,
+      140,
+      104
+     ],
+     [
+      86,
+      34,
+      140,
+      105
+     ],
+     [
+      86,
+      34,
+      140,
+      105
+     ]
+    ],
+    "iou": 0.68,
+    "err": 1,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "56",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Abram_blowing_the_shofar_LOC_matpc.19302.jpg",
+  "crop": [
+   0.54,
+   0.235,
+   0.61
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "83",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Glila278.jpg",
+  "crop": [
+   0.8,
+   0.12,
+   0.39
+  ],
+  "reference": [
+   58,
+   18,
+   139,
+   96
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "111",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Muro_de_los_Lamentos_-_4.JPG",
+  "crop": [
+   0.38,
+   0.244,
+   0.29
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "174",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Taking_time_to_answer_questions_1846_(499799081).jpg",
+  "crop": [
+   0.69,
+   0.36,
+   0.395
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "220",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Floriane_Chinsky_4.jpg",
+  "crop": [
+   0.49,
+   0.336,
+   0.331
+  ],
+  "reference": [
+   67,
+   41,
+   129,
+   122
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "aligned",
+     "aligned",
+     "aligned"
+    ],
+    "boxes": [
+     [
+      67,
+      80,
+      122,
+      127
+     ],
+     [
+      67,
+      80,
+      124,
+      127
+     ],
+     [
+      67,
+      79,
+      123,
+      127
+     ],
+     [
+      67,
+      79,
+      123,
+      127
+     ],
+     [
+      67,
+      79,
+      123,
+      127
+     ]
+    ],
+    "iou": 0.45,
+    "err": 3,
+    "guidance": true
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "224",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Women_Praying_at_Robinson%27s_Arch.jpg",
+  "crop": [
+   0.676,
+   0.28,
+   0.305
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "275",
+  "group": "additional",
+  "source": "https://commons.wikimedia.org/wiki/File:Tefillin_IMG_5955.jpg",
+  "crop": [
+   0.736,
+   0.25,
+   0.45
+  ],
+  "reference": [
+   50,
+   0,
+   132,
+   81
+  ],
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "78",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_The_Evacuation_of_Neve_Dekalim_(14).jpg",
+  "crop": [
+   0.282,
+   0.311,
+   0.41
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "204",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2023.11.14_March_for_Israel,_Washington,_DC_USA_318_201155.jpg",
+  "crop": [
+   0.34,
+   0.35,
+   0.44
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "207",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Joodse_jongen_met_een_keppeltje_op_en_een_gebedsmantel_om_treft_voorbereidingen_,_Bestanddeelnr_255-4696.jpg",
+  "crop": [
+   0.52,
+   0.315,
+   0.46
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "210",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Joodse_jongen_met_keppeltje_op_een_gebedsmantel_om_treft_voorbereidingen_voor_he,_Bestanddeelnr_255-4695.jpg",
+  "crop": [
+   0.45,
+   0.305,
+   0.42
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "212",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Joodse_man_met_een_hoedje_op_en_een_gebedsmantel_om_bezig_met_het_aanleggen_van_,_Bestanddeelnr_255-4701.jpg",
+  "crop": [
+   0.44,
+   0.28,
+   0.385
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "213",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Joodse_man_met_een_hoedje_op_en_een_gebedsmantel_om_bezig_met_het_aanleggen_van_,_Bestanddeelnr_255-4702.jpg",
+  "crop": [
+   0.49,
+   0.323,
+   0.36
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "228",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Selichot_in_Beit_HaNassi_synagogue,_September_2017_(7785).jpg",
+  "crop": [
+   0.74,
+   0.31,
+   0.36
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "nobox",
+     "nobox",
+     "nobox",
+     "nobox",
+     "nobox"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "340",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:01_Xos%C3%A9_de_Cea.jpg",
+  "crop": [
+   0.685,
+   0.21,
+   0.85
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "342",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:02062017_ComicCon_008.JPG",
+  "crop": [
+   0.51,
+   0.435,
+   0.61
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "343",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:03_StefanoCorso_191221.jpg",
+  "crop": [
+   0.57,
+   0.435,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "347",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:0d3a3ed526c1dd4f61fc66793d7a2034~2.jpg",
+  "crop": [
+   0.56,
+   0.32,
+   0.95
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "348",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:0natha_(120916479).jpg",
+  "crop": [
+   0.554,
+   0.35,
+   0.43
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "350",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:1_aaron_ramsey_2015_(cropped).jpg",
+  "crop": [
+   0.54,
+   0.36,
+   0.85
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "353",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:10.18.09MikeMcKoneByLuigiNovi.jpg",
+  "crop": [
+   0.48,
+   0.3,
+   0.89
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "356",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:180808-Rouge-CMR-993_(43253847625).jpg",
+  "crop": [
+   0.56,
+   0.436,
+   0.65
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "358",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:19-07-17_Bilcik_portraits_STR1.jpg",
+  "crop": [
+   0.45,
+   0.31,
+   0.56
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "361",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:191105_rodriguez_baena_ferdinando_medical_robotics_020-2-scaled.jpg",
+  "crop": [
+   0.38,
+   0.29,
+   0.425
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "364",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:1996_HH_EE_Urdiain_Elkarrizketatua_AbelAiestaran_563.jpg",
+  "crop": [
+   0.56,
+   0.384,
+   0.516
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "367",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:1U4A2668_copy.jpg",
+  "crop": [
+   0.387,
+   0.26,
+   0.835
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "372",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2014-06-27_Ildar_Sagdejev_on_railroad_in_Durham.jpg",
+  "crop": [
+   0.32,
+   0.416,
+   0.55
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "373",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2015-05-21,_Luciano_C%C3%A1ceres_en_la_inauguraci%C3%B3n_del_Centro_Cultural_Kirchner_(Buenos_Aires)_detalle.jpg",
+  "crop": [
+   0.55,
+   0.465,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "374",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:20150129-OSEC-DCK-0201_(16219244950).jpg",
+  "crop": [
+   0.374,
+   0.37,
+   0.67
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "390",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_UCI_Juniors_Track_World_Championships_009.jpg",
+  "crop": [
+   0.54,
+   0.345,
+   0.97
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "393",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_UEC_Track_Jun_%26_U23_European_Championships_087.jpg",
+  "crop": [
+   0.53,
+   0.39,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "400",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2022-08-21_European_Championships_2022_%E2%80%93_Men%27s_4_x_100_Metres_by_Sandro_Halank%E2%80%93029.jpg",
+  "crop": [
+   0.59,
+   0.16,
+   0.57
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "402",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_01_24_Sundance_Film_Festival-46_Full.jpg",
+  "crop": [
+   0.4,
+   0.34,
+   0.37
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "407",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:26th_Tokyo_International_Film_Festival_Yakusho_Koji.jpg",
+  "crop": [
+   0.46,
+   0.26,
+   0.91
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "right",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     [
+      89,
+      16,
+      123,
+      72
+     ],
+     [
+      89,
+      29,
+      120,
+      72
+     ],
+     [
+      89,
+      16,
+      123,
+      72
+     ],
+     null,
+     [
+      89,
+      29,
+      120,
+      72
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     [
+      86,
+      12,
+      120,
+      68
+     ],
+     [
+      89,
+      15,
+      123,
+      71
+     ]
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "411",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:3947320_n_imgg.jpg",
+  "crop": [
+   0.484,
+   0.363,
+   0.56
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "412",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:4.20.08MikeMcKoneByLuigiNovi.JPG",
+  "crop": [
+   0.412,
+   0.36,
+   0.855
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "418",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:505A7457.jpg",
+  "crop": [
+   0.48,
+   0.19,
+   0.66
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "419",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:51,_Theren_Churchill,_Nov_16,_2021.jpg",
+  "crop": [
+   0.5,
+   0.222,
+   0.703
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "423",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:5x5_2018.jpg",
+  "crop": [
+   0.5,
+   0.386,
+   0.88
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "424",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:6uadis.jpg",
+  "crop": [
+   0.5,
+   0.29,
+   0.814
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "426",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:7OaZi8K4_400x400.jpg",
+  "crop": [
+   0.52,
+   0.35,
+   0.99
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "429",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:9.13.09AlibaderBanksByLuigiNovi.jpg",
+  "crop": [
+   0.46,
+   0.387,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "433",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:A_young_man_with_beard.jpg",
+  "crop": [
+   0.56,
+   0.37,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "434",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Aaron_D%C3%ADas.jpg",
+  "crop": [
+   0.45,
+   0.31,
+   0.53
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "438",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Abdolreza_halali.jpg",
+  "crop": [
+   0.435,
+   0.313,
+   0.96
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     [
+      124,
+      64,
+      137,
+      75
+     ],
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     [
+      124,
+      64,
+      137,
+      75
+     ],
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "440",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Abdul_Qader_Saleh.png",
+  "crop": [
+   0.55,
+   0.328,
+   0.786
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "444",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Abraham_Kefeli.png",
+  "crop": [
+   0.5,
+   0.384,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "451",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Abuzar_Ghaffari.jpg",
+  "crop": [
+   0.45,
+   0.327,
+   0.848
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "453",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Acharya_Prashant.jpg",
+  "crop": [
+   0.46,
+   0.402,
+   0.49
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "454",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Achmed_Abdel-Salam.jpg",
+  "crop": [
+   0.55,
+   0.26,
+   0.862
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "456",
+  "group": "controls",
+  "source": "https://commons.wikimedia.org/wiki/File:Actor_Karthikeya.png",
+  "crop": [
+   0.45,
+   0.31,
+   0.605
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "462",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adam_Oudjani.jpg",
+  "crop": [
+   0.54,
+   0.17,
+   0.71
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "463",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adelino_Gomes.jpg",
+  "crop": [
+   0.529,
+   0.339,
+   0.98
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "467",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Hong.png",
+  "crop": [
+   0.5,
+   0.438,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "468",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Paci_-_2017.jpg",
+  "crop": [
+   0.526,
+   0.324,
+   0.82
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "469",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Thorpe_MBE_2023.jpg",
+  "crop": [
+   0.466,
+   0.224,
+   0.61
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "470",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Adri%C3%A1n_Cuevas,_Game_Developers_Choice_Awards_2019_(cropped).jpg",
+  "crop": [
+   0.49,
+   0.31,
+   0.9
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "473",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Ad%C3%A1n_Pablo_Mart%C3%ADn_Menis.jpg",
+  "crop": [
+   0.48,
+   0.25,
+   0.71
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "474",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Afdal_V.K.jpg",
+  "crop": [
+   0.47,
+   0.251,
+   0.9
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "476",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Afshin_azizi_2.jpg",
+  "crop": [
+   0.67,
+   0.333,
+   0.71
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "478",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahmad_Al_Akhras_-_Poet.jpg",
+  "crop": [
+   0.534,
+   0.333,
+   0.91
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "479",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahmad_Rastine.jpg",
+  "crop": [
+   0.5,
+   0.34,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "480",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahmed_Nagi_HiRes.jpg",
+  "crop": [
+   0.5,
+   0.36,
+   0.98
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "481",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:AhmedAliAkbar2.jpg",
+  "crop": [
+   0.53,
+   0.22,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "482",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Air_Force_flies_Supercross_racer_Heath_Voss_091008-F-4815Y-015_(cropped).jpg",
+  "crop": [
+   0.48,
+   0.32,
+   0.95
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "484",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Akash_Shah_-_East_Midnapore_2015-05-01_8677.JPG",
+  "crop": [
+   0.44,
+   0.345,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "487",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Akop_Szostak.jpg",
+  "crop": [
+   0.51,
+   0.2,
+   0.5
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "489",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Aktiivimallin_vastainen_mielenilmaus_Senaatintorilla_(cropped).jpg",
+  "crop": [
+   0.5,
+   0.306,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "face",
+     "face",
+     "face",
+     "face",
+     "face"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "496",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Alberto_lara.jpg",
+  "crop": [
+   0.46,
+   0.33,
+   0.82
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "513",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Alex_Tapscott,_Co-founder,_Blockchain_Research_Institute,_Canada_(49008169382).jpg",
+  "crop": [
+   0.48,
+   0.29,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ },
+ {
+  "id": "518",
+  "group": "reserved",
+  "source": "https://commons.wikimedia.org/wiki/File:Alexandr_Tretyakov_(RUS)_2019.jpg",
+  "crop": [
+   0.5,
+   0.33,
+   1
+  ],
+  "reference": null,
+  "closeup": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  },
+  "full": {
+   "before": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   },
+   "after": {
+    "states": [
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain",
+     "uncertain"
+    ],
+    "boxes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "iou": 0,
+    "err": null,
+    "guidance": false
+   }
+  }
+ }
+]

@@ -66,7 +66,39 @@ if [[ -z "$top" ]]; then git init -b main; fi
 [[ "$(git branch --show-current)" == main ]] || fail 'The package must be on local branch main.'
 # Don't commit staged work from anything other than this package, or expose
 # unrelated files from a preexisting history. New local untracked files aren't staged.
-known() { local f; for f in "${files[@]}"; do [[ "$f" != "$1" ]] || return 0; done; return 1; }
+# These reviewed documentation paths may already exist in a checkout or its
+# history. They are optional in an app-only package and never auto-staged.
+handoff=(
+  handoff/01-product.md
+  handoff/02-engineering.md
+  handoff/03-evidence.md
+  handoff/04-qa.md
+  handoff/05-agents.md
+  handoff/README.md
+  handoff/SHA256SUMS
+  handoff/evidence/baseline.txt
+  handoff/evidence/clips.csv
+  handoff/evidence/frames.csv
+  handoff/evidence/photos.json
+  handoff/handoff.html
+  handoff/queue.csv
+  handoff/tefillin-agent-brief.md
+  handoff/tefillin-handoff-v6.zip
+  handoff/templates/device-runs.csv
+  handoff/templates/frame-review.csv
+  handoff/templates/issue.md
+  handoff/templates/release.md
+  handoff/templates/result.md
+  handoff/tools/clips.py
+  handoff/tools/replay.js
+  handoff/tools/replay.py
+  handoff/tools/score.py
+  handoff/tools/v5.js
+)
+if ! git diff --cached --quiet -- handoff/; then
+  fail "Commit or unstage handoff changes separately before publishing the app."
+fi
+known() { local f; for f in "${files[@]}" "${handoff[@]}"; do [[ "$f" != "$1" ]] || return 0; done; return 1; }
 while IFS= read -r -d '' f; do known "$f" || fail "Unexpected tracked file: $f"; done < <(git ls-files --cached -z)
 if git rev-parse --verify -q HEAD; then
   while IFS= read -r -d '' f; do known "$f" || fail "Unexpected file in Git history: $f"; done < <(git log --format= --name-only --no-renames -z HEAD --)

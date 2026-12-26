@@ -1,0 +1,12 @@
+id,priority,owner,status,depends_on,task,done_when
+T01,P0,QA,ready,,Reproduce V6 and verify baseline counts,Report both engines plus C0 and B1 with evidence
+T02,P0,Product,ready,,Define acceptable warning delay and green scope,Two alternatives and a measurable recommendation
+T03,P0,Vision,ready,,Trace early false green and premature arrows,Identify winning branches and provide falsifiable repros
+T04,P0,Privacy and PWA,ready,,Audit camera release and cold offline update,Attach Q01–03 and Q08–13 outcomes
+T05,P1,UX and language,ready,,Evaluate mirrored instructions and confidence states,Provide Hebrew and English text plus usability protocol
+T06,P1,Field QA,ready,,Design unseen device and wearer checks,Declare sample split and consent process before collection
+T07,P1,Integration,waiting,T01 T02 T03 T04,Select one experiment and resolve open gates,Owner approves scope and trade-offs
+T08,P1,Vision,proposed,T07,Compare acquisition and stabilization independently,Paired V6 evidence and focused diff
+T09,P1,QA,proposed,T05 T06 T08,Review frozen candidate on reserved tests,Failure register and signed-off evidence gaps
+T10,P1,Integration,proposed,T09,Summarize go or hold,Owner decision with rollback plan
+T11,Deferred,Product,deferred,,Automatic hairline checking,Revisit only on explicit product request

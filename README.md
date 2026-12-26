@@ -2,6 +2,12 @@
 
 A mirrored front-camera tool for left/right alignment. It uses the midpoint between the eyes and looks for the dark box high on the forehead. It does not check height or religious placement. Keep your face straight, keep the box and eyes in frame, and use even front lighting. Dark hair, shadows, or other dark objects can confuse it. Video stays on the device.
 
+## Product and engineering handoff
+
+[Start here](handoff/README.md) · [Product specification](handoff/01-product.md) · [QA plan](handoff/04-qa.md) · [Agent assignments](handoff/05-agents.md) · [Interactive handoff](https://orenda.github.io/tefillin-alignment/handoff/handoff.html)
+
+For a new agent, use the [single Markdown brief](handoff/tefillin-agent-brief.md) or [download the complete V6 handoff](https://orenda.github.io/tefillin-alignment/handoff/tefillin-handoff-v6.zip) with frozen source, model, test tools and results. The [evidence](handoff/03-evidence.md) documents known tracking failures. Run `python3 handoff/tools/score.py` from a clone to recalculate the recorded counts. The handoff is public and excluded from the offline app cache.
+
 ## Placement guide
 
 Open **איך מניחים תפילין של ראש? / Head tefillin placement guide**. The original inline diagrams and Hebrew and English instructions work offline. Only the reference links require a connection. Green is a horizontal estimate. Check that the outline follows the actual box, and verify the height and rear knot separately.
@@ -77,6 +83,7 @@ The 40 originals were development cases. Earlier prototypes gave false arrows on
 ## Local preview and updates
 
 - Preview on the Mac with `python3 -m http.server 8080 --bind 127.0.0.1` from the package and open `http://127.0.0.1:8080/`. Do not open `index.html` as a `file://` URL. A regular HTTP LAN IP is not an equivalent phone camera test.
+- Commit reviewed changes to `handoff/` separately. The publisher accepts only listed handoff paths and never stages them. Keep test media and new run outputs outside the repository.
 - For updates, edit the files in the same publishing folder. Bump `VERSION` in `sw.js` whenever a precached file changes. Use a unique new version, including for rollbacks. Keep the shipped filenames in the precache list, and update the list and the script's `files` array if adding or renaming files. Rerun the same publish command. Existing users complete the update when they close all app tabs/windows and reopen after the new release has been cached.
 - `vendor/` contains pinned runtime files, including the model. No CDN, build step, npm install, account login in the app, or remote inference is needed. See `vendor/NOTICE.md` for licenses and sources. `icons/` contains the manifest and Apple touch icons.
 
