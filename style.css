@@ -65,6 +65,30 @@ canvas {
   transform: scaleX(-1);
   pointer-events: none;
 }
+.tap-target {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  touch-action: manipulation;
+}
+.tap-target[hidden],
+#reselect[hidden] {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
 .placeholder {
   display: grid;
   place-items: center;
@@ -93,6 +117,9 @@ canvas {
   color: #0f5b36;
 }
 .readout[data-state='uncertain'],
+.readout[data-state='tap'],
+.readout[data-state='tapmiss'],
+.readout[data-state='retap'],
 .readout[data-state='left'],
 .readout[data-state='right'] {
   background: #fff0cd;
@@ -146,10 +173,16 @@ button .en,
   text-align: center;
   font-size: 0.75rem;
 }
-#camera {
+#camera,
+#reselect {
   width: 100%;
+}
+#camera {
   background: #174434;
   color: #fff;
+}
+#reselect {
+  margin-block-start: 8px;
 }
 #camera:hover {
   background: #205843;

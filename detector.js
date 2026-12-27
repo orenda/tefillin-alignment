@@ -100,13 +100,14 @@ function component(start) {
 // Round hair, moles and other blobs can pass size, fill and side contrast.
 // Keep the corner cut below the surrounding brightness so dim backgrounds
 // cannot fill an oval's empty corners.
-function occupiedCorners(left, right, top, bottom, threshold) {
-  if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return false;
+function cornerMisses(left, right, top, bottom, threshold) {
+  if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return 4;
   const width = right - left + 1,
     height = bottom - top + 1;
-  if (width < 4 || height < 4) return false;
+  if (width < 4 || height < 4) return 4;
   const cornerW = Math.max(2, Math.round(width * 0.22));
   const cornerH = Math.max(2, Math.round(height * 0.22));
+  let misses = 0;
   for (const [x0, y0] of [
     [left, top],
     [right - cornerW + 1, top],
@@ -119,9 +120,13 @@ function occupiedCorners(left, right, top, bottom, threshold) {
         if (gray[y * WIDTH + x] <= threshold) darkCount++;
       }
     }
-    if (darkCount / (cornerW * cornerH) < 0.55) return false;
+    if (darkCount / (cornerW * cornerH) < 0.55) misses++;
   }
-  return true;
+  return misses;
+}
+
+function occupiedCorners(left, right, top, bottom, threshold) {
+  return cornerMisses(left, right, top, bottom, threshold) === 0;
 }
 
 function boxBounds(box) {
@@ -230,9 +235,23 @@ function shapeOk(left, right, top, bottom, threshold) {
   );
 }
 
-function acceptedBox(proposal, threshold) {
+// After an explicit tap, one missing corner is allowed only for that spatially
+// tied target. Ovals and domes stay rejected. A mildly rounded box may pass
+// the ellipse test only when fill is high and at most one corner is missing.
+function assistedShapeOk(left, right, top, bottom, threshold) {
+  const cut = darkCut(left, right, top, bottom, threshold);
+  const fill = patchFill(left, right, top, bottom, cut);
+  if (fill < 0.68 || flatDome(left, right, top, bottom, cut)) return false;
+  const misses = cornerMisses(left, right, top, bottom, cut);
+  if (misses > 1) return false;
+  if (elliptical(left, right, top, bottom, cut)) return fill >= 0.85 && misses <= 1;
+  return true;
+}
+
+function acceptedBox(proposal, threshold, assisted = false) {
   if (!proposal?.box) return null;
   const { left, right, top, bottom } = boxBounds(proposal.box);
+  if (assisted) return assistedShapeOk(left, right, top, bottom, threshold) ? proposal : null;
   const cut = darkCut(left, right, top, bottom, threshold);
   if (elliptical(left, right, top, bottom, cut) || flatDome(left, right, top, bottom, cut)) return null;
   // Rectangle-path boxes are axis-aligned. Empty corners reject an inner fit
@@ -240,7 +259,7 @@ function acceptedBox(proposal, threshold) {
   return occupiedCorners(left, right, top, bottom, cut) ? proposal : null;
 }
 
-function candidate(patch, pixels, limit, threshold) {
+function candidate(patch, pixels, limit, threshold, assisted = false) {
   const { left, right, top, bottom, count, mean } = patch;
   const width = right - left + 1,
     height = bottom - top + 1;
@@ -267,7 +286,10 @@ function candidate(patch, pixels, limit, threshold) {
   const above = (top - 2) * WIDTH + Math.floor((left + right) / 2);
   if (pixels[above * 4 + 3] < 220 || Math.min(before, after) / height - mean < 18) return null;
   const box = { x, y, width: width / EYES, height: height / EYES };
-  if (!shapeOk(left, right, top, bottom, threshold)) return { rejected: true, ...box };
+  const ok = assisted
+    ? assistedShapeOk(left, right, top, bottom, threshold)
+    : shapeOk(left, right, top, bottom, threshold);
+  if (!ok) return { rejected: true, ...box };
   return box;
 }
 
@@ -446,6 +468,239 @@ export function findBox(pixels, limit) {
   return fallback ?? { state: suspicious ? 'uncertain' : 'nobox' };
 }
 
+function cropPoint(point) {
+  if (Number.isFinite(point?.px) && Number.isFinite(point?.py)) {
+    return {
+      px: point.px,
+      py: point.py,
+      x: (point.px - CENTER) / EYES,
+      y: (point.py - EYE_Y) / EYES,
+    };
+  }
+  if (Number.isFinite(point?.x) && Number.isFinite(point?.y)) {
+    return {
+      x: point.x,
+      y: point.y,
+      px: CENTER + point.x * EYES,
+      py: EYE_Y + point.y * EYES,
+    };
+  }
+  return null;
+}
+
+function boxContains(box, point, pad) {
+  const { left, right, top, bottom } = boxBounds(box);
+  return (
+    point.px >= left - pad &&
+    point.px <= right + pad &&
+    point.py >= top - pad &&
+    point.py <= bottom + pad
+  );
+}
+
+function sameTarget(a, b) {
+  const dist = Math.hypot(a.x - b.x, a.y - b.y);
+  return dist <= 0.12 || dist <= Math.max(a.width, b.width, a.height, b.height) * 0.45;
+}
+
+function largerBox(a, b) {
+  return a.width * a.height >= b.width * b.height ? a : b;
+}
+
+function rectangleBox(proposal) {
+  const { center, w, top, bottom } = proposal;
+  return {
+    x: (center - CENTER) / EYES,
+    y: ((top + bottom) / 2 - EYE_Y) / EYES,
+    width: w / EYES,
+    height: (bottom - top) / EYES,
+  };
+}
+
+function rectanglePasses(proposal) {
+  const { score, center, w, top, bottom } = proposal;
+  if (w * (bottom - top) < (EYES / 2) ** 2) return false;
+  const x = center - w / 2;
+  const h = bottom - top;
+  const inside = mean(x, top, w, h);
+  const outside = Math.min(mean(x - 8, top, 8, h), mean(x + w, top, 8, h));
+  if (outside - inside < Math.max(8, inside * 0.25)) return false;
+  const inset = Math.floor(h / 4);
+  const middle = (left) => mean(left, top + inset, 4, h - 2 * inset);
+  return !(middle(x - 4) - middle(x) < 6 || middle(x + w) - middle(x + w - 4) < 6) && score >= 78;
+}
+
+function collectRectangleProposals(pixels, limit, median) {
+  for (let y = 0; y < HEIGHT; y++) {
+    let row = 0;
+    for (let x = 0; x < WIDTH; x++) {
+      row += gray[y * WIDTH + x];
+      const at = (y + 1) * STRIDE + x + 1;
+      sums[at] = sums[at - STRIDE] + row;
+    }
+  }
+  const maxY = Math.min(HEIGHT - 11, EYE_Y + limit * EYES);
+  const maxGray = Math.max(36, Math.min(68, median * 0.78));
+  const proposals = [];
+  for (let mid = 16; mid <= maxY; mid += 6) {
+    const { left, right } = verticalEdges(mid);
+    for (const x0 of left) {
+      for (const x1 of right) {
+        const box = supportedRectangle(pixels, x0, x1, mid, maxY, maxGray);
+        if (box) proposals.push(box);
+      }
+    }
+  }
+  return proposals;
+}
+
+// Search only near an explicit tap or a confirmed lock. A distant automatic
+// proposal cannot confirm the tap or steal the lock.
+export function findBoxNear(pixels, limit, rawPoint, mode = 'confirm') {
+  const point = cropPoint(rawPoint);
+  if (!point) return { state: 'uncertain' };
+  const median = brightness(pixels);
+  const relaxed = Math.min(76, Math.round(median * 0.53));
+  const pad = mode === 'track' ? 10 : 6;
+  const hits = [];
+  let tappedReject = false;
+
+  const consider = (box) => {
+    if (!box) return;
+    const near =
+      mode === 'track'
+        ? Math.hypot(box.x - point.x, box.y - point.y) <= 0.12 || boxContains(box, point, pad)
+        : boxContains(box, point, pad);
+    if (!near) return;
+    if (box.rejected) {
+      tappedReject = true;
+      return;
+    }
+    const index = hits.findIndex((hit) => sameTarget(hit, box));
+    if (index < 0) hits.push(box);
+    else hits[index] = largerBox(hits[index], box);
+  };
+
+  if (median >= 32) {
+    const strict = Math.min(54, Math.round(median * 0.45));
+    for (const threshold of [strict, relaxed]) {
+      for (let i = 0; i < SIZE; i++) dark[i] = pixels[4 * i + 3] > 220 && gray[i] <= threshold;
+      for (let i = 0; i < SIZE; i++) {
+        if (!dark[i]) continue;
+        const patch = component(i);
+        if (patch.count < 40) continue;
+        consider(candidate(patch, pixels, limit, threshold, true));
+      }
+    }
+  }
+
+  for (const proposal of collectRectangleProposals(pixels, limit, median)) {
+    if (!rectanglePasses(proposal)) continue;
+    consider(acceptedBox({ box: rectangleBox(proposal) }, relaxed, true)?.box);
+  }
+
+  if (hits.length > 1) return { state: 'uncertain' };
+  if (hits.length === 1) return { box: hits[0] };
+  return { state: tappedReject ? 'uncertain' : 'nobox' };
+}
+
+export function mapDisplayTap(clientX, clientY, view) {
+  const {
+    left,
+    top,
+    width,
+    height,
+    videoWidth,
+    videoHeight,
+    mirrored = true,
+    objectFit = 'contain',
+  } = view ?? {};
+  if (![clientX, clientY, left, top, width, height, videoWidth, videoHeight].every(Number.isFinite))
+    return null;
+  if (width <= 0 || height <= 0 || videoWidth <= 0 || videoHeight <= 0) return null;
+  let x = clientX - left;
+  let y = clientY - top;
+  if (x < 0 || y < 0 || x > width || y > height) return null;
+  if (mirrored) x = width - x;
+  const scale =
+    objectFit === 'cover'
+      ? Math.max(width / videoWidth, height / videoHeight)
+      : Math.min(width / videoWidth, height / videoHeight);
+  const drawnW = videoWidth * scale;
+  const drawnH = videoHeight * scale;
+  const originX = (width - drawnW) / 2;
+  const originY = (height - drawnH) / 2;
+  const videoX = (x - originX) / scale;
+  const videoY = (y - originY) / scale;
+  if (videoX < 0 || videoY < 0 || videoX >= videoWidth || videoY >= videoHeight) return null;
+  return { x: videoX, y: videoY };
+}
+
+export function videoPointToCrop(point, tracking) {
+  if (!point || !tracking) return null;
+  const { m, u, v, d } = tracking;
+  if (![point.x, point.y, m?.x, m?.y, d].every(Number.isFinite) || d <= 0) return null;
+  const dx = point.x - m.x;
+  const dy = point.y - m.y;
+  const along = dx * u.x + dy * u.y;
+  const across = dx * v.x + dy * v.y;
+  return {
+    x: along / d,
+    y: across / d,
+    px: CENTER + (EYES / d) * along,
+    py: EYE_Y + (EYES / d) * across,
+  };
+}
+
+export function createAssistedLock() {
+  let seed = null;
+  return {
+    get locked() {
+      return Boolean(seed);
+    },
+    get seed() {
+      return seed;
+    },
+    clear() {
+      seed = null;
+    },
+    confirm(pixels, limit, point) {
+      const found = findBoxNear(pixels, limit, point, 'confirm');
+      if (!found.box) {
+        seed = null;
+        return found;
+      }
+      seed = found.box;
+      return found;
+    },
+    track(pixels, limit) {
+      if (!seed) return { state: 'tap' };
+      const found = findBoxNear(
+        pixels,
+        limit,
+        { x: seed.x, y: seed.y, px: CENTER + seed.x * EYES, py: EYE_Y + seed.y * EYES },
+        'track',
+      );
+      if (!found.box) {
+        seed = null;
+        return { state: 'retap' };
+      }
+      const jump = Math.hypot(found.box.x - seed.x, found.box.y - seed.y) > 0.12;
+      const resized =
+        seed.width > 0 &&
+        found.box.width > 0 &&
+        (Math.abs(found.box.width - seed.width) / seed.width > 0.45 ||
+          Math.abs(found.box.height - seed.height) / seed.height > 0.45);
+      if (jump || resized) {
+        seed = null;
+        return { state: 'retap' };
+      }
+      seed = found.box;
+      return found;
+    },
+  };
+}
+
 export function decision(history, result, now) {
   if (!result.box) {
     history.length = 0;
@@ -483,9 +738,36 @@ export function createDetector() {
   crop.width = WIDTH;
   crop.height = HEIGHT;
   const ctx = crop.getContext('2d', { willReadFrequently: true });
-  return function detect(video, face, history, now) {
+  const lock = createAssistedLock();
+  let pendingTap = null;
+  let pendingClear = false;
+  let lastMiss = false;
+
+  function attachBox(tracking, box) {
+    tracking.box = {
+      x: box.x * tracking.d,
+      y: box.y * tracking.d,
+      width: box.width * tracking.d,
+      height: box.height * tracking.d,
+    };
+  }
+
+  function detect(video, face, history, now, assist) {
+    if (assist?.clear || pendingClear) {
+      lock.clear();
+      pendingTap = null;
+      pendingClear = false;
+      lastMiss = false;
+      history.length = 0;
+    }
+    if (assist?.tap) pendingTap = assist.tap;
+
     const tracking = eyeFrame(face, video.videoWidth, video.videoHeight);
-    if (!tracking) return { state: decision(history, { state: 'face' }, now) };
+    if (!tracking) {
+      lock.clear();
+      history.length = 0;
+      return { state: 'face' };
+    }
     const { m, u, v, d, limit } = tracking;
     const scale = EYES / d;
     ctx.resetTransform();
@@ -499,11 +781,40 @@ export function createDetector() {
       EYE_Y - scale * (m.x * v.x + m.y * v.y)
     );
     ctx.drawImage(video, 0, 0);
-    const result = findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
-    if (result.box) {
-      const { x, y, width, height } = result.box;
-      tracking.box = { x: x * d, y: y * d, width: width * d, height: height * d };
+    const pixels = ctx.getImageData(0, 0, WIDTH, HEIGHT).data;
+
+    if (pendingTap) {
+      const cropTap = videoPointToCrop(pendingTap, tracking);
+      pendingTap = null;
+      history.length = 0;
+      const found = cropTap ? lock.confirm(pixels, limit, cropTap) : { state: 'uncertain' };
+      if (!found.box) {
+        lastMiss = true;
+        return { tracking, state: 'tapmiss' };
+      }
+      lastMiss = false;
+      attachBox(tracking, found.box);
+      return { tracking, state: decision(history, found, now) };
     }
-    return { tracking, state: decision(history, result, now) };
+
+    if (!lock.locked) return { tracking, state: lastMiss ? 'tapmiss' : 'tap' };
+
+    const found = lock.track(pixels, limit);
+    if (!found.box) {
+      history.length = 0;
+      lastMiss = false;
+      return { tracking, state: 'retap' };
+    }
+    attachBox(tracking, found.box);
+    return { tracking, state: decision(history, found, now) };
+  }
+
+  detect.tap = (point) => {
+    pendingTap = point;
   };
+  detect.clear = () => {
+    pendingClear = true;
+  };
+  detect.locked = () => lock.locked;
+  return detect;
 }

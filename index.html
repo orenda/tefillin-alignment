@@ -26,6 +26,10 @@
           <span class="en" lang="en">Look straight at the camera and light the face from the front.</span>
         </p>
         <p class="instructions">
+          אחרי ההפעלה, הקש פעם אחת על בית התפילין. בלי הקשה אין חץ ואין ירוק.
+          <span class="en" lang="en">After starting, tap the tefillin box once. There is no arrow or green before that tap.</span>
+        </p>
+        <p class="instructions">
           ודא שהמסגרת מקיפה את בית התפילין.
           <span class="en" lang="en">Check that the outline surrounds the box.</span>
         </p>
@@ -33,6 +37,9 @@
       <div class="stage" id="stage" dir="ltr">
         <video id="video" autoplay muted playsinline></video>
         <canvas id="guide" aria-hidden="true"></canvas>
+        <button type="button" class="tap-target" id="tapTarget" hidden>
+          <span class="sr-only">הקש על בית התפילין. Tap the tefillin box.</span>
+        </button>
         <div class="placeholder" id="placeholder" aria-hidden="true">
           <svg viewBox="0 0 400 300" fill="none">
             <circle cx="200" cy="150" r="62" stroke="currentColor" opacity=".33" stroke-width="1.5" />
@@ -57,6 +64,10 @@
       <button id="camera" type="button" aria-pressed="false">
         <strong id="buttonHe">הפעל מצלמה</strong>
         <span class="en" id="buttonEn" lang="en">Start camera</span>
+      </button>
+      <button id="reselect" type="button" hidden>
+        <strong>בחר מחדש</strong>
+        <span class="en" lang="en">Reselect box</span>
       </button>
       <div class="actions">
         <button id="install" type="button" hidden>

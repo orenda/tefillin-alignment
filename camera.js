@@ -20,6 +20,7 @@ export function createCamera(video, detect, render) {
 
   function stop(state = 'off') {
     if (session) cancelAnimationFrame(session.frame);
+    detect.clear?.();
     session = null;
     release(video.srcObject);
     video.pause();
@@ -39,7 +40,9 @@ export function createCamera(video, detect, render) {
         lastFrame = video.currentTime;
         try {
           const [face] = model.detectForVideo(video, now).faceLandmarks;
-          const { state, tracking } = detect(video, face, current.history, now);
+          const assist = current.assist;
+          current.assist = null;
+          const { state, tracking } = detect(video, face, current.history, now, assist);
           render(state, tracking);
         } catch (error) {
           modelPromise = null;
@@ -55,6 +58,7 @@ export function createCamera(video, detect, render) {
         // Never leave a previous alignment visible on a frozen camera feed.
         stalled = true;
         current.history.length = 0;
+        detect.clear?.();
         render('stalled');
       }
       current.frame = requestAnimationFrame(frame);
@@ -73,7 +77,7 @@ export function createCamera(video, detect, render) {
       return stop('host');
     }
     // A late permission grant or model load belongs only to the session that requested it.
-    const current = { history: [], frame: 0 };
+    const current = { history: [], frame: 0, assist: null };
     session = current;
     render('permission');
     try {
@@ -108,9 +112,21 @@ export function createCamera(video, detect, render) {
       if (current === session) stop('model');
     }
   }
+  function tap(point) {
+    if (session) session.assist = { tap: point };
+  }
+
+  function clearLock() {
+    if (!session) return;
+    session.assist = { clear: true };
+    session.history.length = 0;
+  }
+
   return {
     start,
     stop,
+    tap,
+    clearLock,
     get active() {
       return session !== null;
     },

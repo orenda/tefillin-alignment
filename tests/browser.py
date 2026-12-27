@@ -42,6 +42,8 @@ def exercise(browser, url, fallback):
     engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
     assert sorted(a for a in assets if a.startswith("vision_wasm")) == [engine+".js", engine+".wasm"]
     assert "face_landmarker.task" in assets
+    cache_names = page.evaluate("caches.keys()")
+    assert any(name.endswith(":11") for name in cache_names), cache_names
 
     context.set_offline(True)
     assert page.goto(url+"?private=1#ignore").from_service_worker
@@ -63,7 +65,6 @@ def exercise(browser, url, fallback):
         guide.width = 640;
         guide.height = 480;
         const overlay = guide.getContext('2d');
-        const detect = createDetector();
         const frame = document.createElement('canvas');
         frame.width = frame.videoWidth = 640;
         frame.height = frame.videoHeight = 480;
@@ -87,7 +88,12 @@ def exercise(browser, url, fallback):
                 const point = ctx.getTransform().transformPoint({x, y:0});
                 face[index] = {x:point.x/640, y:point.y/480};
               }
+              const detect = createDetector();
               const history = [];
+              const before = [0,100,200].map(t => detect(frame,face,history,t).state);
+              if (before.some(state => state !== 'tap')) throw Error('Guidance before tap: '+before);
+              const center = ctx.getTransform().transformPoint({x:offset, y:-1.37});
+              detect.tap({x:center.x, y:center.y});
               const frames = [0,100,200].map(t => detect(frame,face,history,t));
               const {tracking, state} = frames[2];
               results.push(state);
@@ -116,6 +122,86 @@ def exercise(browser, url, fallback):
         return results;
     }""")
     assert directions == ["left", "aligned", "right"] * 9, directions
+
+    mapping = page.evaluate("""async () => {
+        const {mapDisplayTap} = await import('./detector.js');
+        const stage = document.querySelector('#stage');
+        const video = document.querySelector('#video');
+        video.style.objectFit = 'contain';
+        const rect = stage.getBoundingClientRect();
+        const contain = mapDisplayTap(rect.left + rect.width/2, rect.top + rect.height/2, {
+            left: rect.left, top: rect.top, width: rect.width, height: rect.height,
+            videoWidth: 640, videoHeight: 480, mirrored: true, objectFit: 'contain'
+        });
+        video.style.objectFit = 'cover';
+        const cover = mapDisplayTap(rect.left + 8, rect.top + rect.height/2, {
+            left: rect.left, top: rect.top, width: rect.width, height: rect.height,
+            videoWidth: 640, videoHeight: 200, mirrored: true, objectFit: 'cover'
+        });
+        video.style.objectFit = '';
+        return {contain, cover, width: rect.width, height: rect.height};
+    }""")
+    assert mapping["contain"] and abs(mapping["contain"]["x"] - 320) < 2, mapping
+    assert mapping["cover"] and mapping["cover"]["x"] > 320, mapping
+
+    assisted = page.evaluate("""async () => {
+        const {createDetector} = await import('./detector.js');
+        const detect = createDetector();
+        const frame = document.createElement('canvas');
+        frame.width = frame.videoWidth = 640;
+        frame.height = frame.videoHeight = 480;
+        const ctx = frame.getContext('2d');
+        const draw = (offset=0, missing=false) => {
+          ctx.setTransform(1,0,0,1,0,0);
+          ctx.fillStyle = '#bbb';
+          ctx.fillRect(0, 0, 640, 480);
+          ctx.translate(320, 300);
+          ctx.scale(92, 92);
+          ctx.fillStyle = '#191919';
+          ctx.fillRect(-1.5, -1.44, 3, 0.08);
+          ctx.fillRect(offset-0.325, -1.37-0.325, 0.65, 0.65);
+          if (missing) {
+            ctx.fillStyle = '#bbb';
+            ctx.fillRect(offset-0.325, -1.37+0.18, 0.14, 0.14);
+          }
+        };
+        const face = [];
+        for (const [index, x] of [[468, -0.5], [473, 0.5]]) {
+          face[index] = {x:(320+x*92)/640, y:300/480};
+        }
+        const history = [];
+        draw();
+        const silent = [0,100,200].map(t => detect(frame, face, history, t).state);
+        detect.tap({x: 320, y: 300-1.37*92});
+        const locked = [0,100,200].map(t => detect(frame, face, history, t).state);
+        detect.tap({x: 320, y: 250});
+        const miss = detect(frame, face, history, 300).state;
+        draw(0, true);
+        detect.clear();
+        detect(frame, face, history, 400);
+        detect.tap({x: 320, y: 300-1.37*92});
+        const imperfect = [500,600,700].map(t => detect(frame, face, history, t).state);
+        const lostFace = detect(frame, null, history, 800).state;
+        const afterFace = detect(frame, face, history, 900).state;
+        return {silent, locked, miss, imperfect, lostFace, afterFace, lockedFlag: detect.locked()};
+    }""")
+    assert assisted["silent"] == ["tap", "tap", "tap"], assisted
+    assert assisted["locked"] == ["uncertain", "uncertain", "aligned"], assisted
+    assert assisted["miss"] == "tapmiss", assisted
+    assert assisted["imperfect"][-1] == "aligned", assisted
+    assert assisted["lostFace"] == "face", assisted
+    assert assisted["afterFace"] == "tap", assisted
+    assert assisted["lockedFlag"] is False
+
+    for width in (360, 390):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    storage = page.evaluate("""async () => ({
+        local: localStorage.length,
+        session: sessionStorage.length,
+        idb: indexedDB.databases ? (await indexedDB.databases()).length : 0
+    })""")
+    assert storage == {"local": 0, "session": 0, "idb": 0}, storage
 
     camera = page.locator("#camera")
     camera.click()

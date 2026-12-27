@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { eyeFrame, findBox, decision } from '../detector.js';
+import {
+  eyeFrame,
+  findBox,
+  decision,
+  findBoxNear,
+  createAssistedLock,
+  mapDisplayTap,
+  videoPointToCrop,
+} from '../detector.js';
 
 function scene(rectangles, background = 170) {
   const pixels = new Uint8ClampedArray(192 * 144 * 4);
@@ -591,4 +599,155 @@ test('held-back box positives still acquire advice', () => {
   ]) {
     assert.equal(lockedState(scene([[84 + offset, 50, 24, 18, 20]])).last, expected);
   }
+});
+
+function strapScene(knock = null) {
+  const pixels = scene([]);
+  paintRect(pixels, 0, 52, 192, 8, 21);
+  paintRect(pixels, 76, 30, 40, 48, 20);
+  paintRect(pixels, 82, 44, 28, 3, 130);
+  paintRect(pixels, 70, 74, 52, 8, 20);
+  if (knock) paintRect(pixels, ...knock, 150);
+  return pixels;
+}
+
+function guidedLock(pixels, point) {
+  const lock = createAssistedLock();
+  const confirmed = lock.confirm(pixels, -0.71, point);
+  const history = [];
+  const states = [0, 100, 200].map((time) => {
+    const tracked = confirmed.box ? lock.track(pixels, -0.71) : confirmed;
+    return tracked.box ? decision(history, tracked, time) : tracked.state;
+  });
+  return { lock, confirmed, last: states[2], states };
+}
+
+test('assisted lock stays silent until a tap confirms fresh box evidence', () => {
+  const pixels = scene([[84, 50, 24, 18, 20]]);
+  const lock = createAssistedLock();
+  assert.equal(lock.locked, false);
+  assert.equal(lock.track(pixels, -0.71).state, 'tap');
+  assert.equal(findBox(pixels, -0.71).box.x, 0);
+
+  const miss = lock.confirm(pixels, -0.71, { px: 96, py: 110 });
+  assert.equal(Boolean(miss.box), false);
+  assert.equal(lock.locked, false);
+
+  const { confirmed, last, states } = guidedLock(pixels, { px: 96, py: 59 });
+  assert.ok(confirmed.box);
+  assert.deepEqual(states, ['uncertain', 'uncertain', 'aligned']);
+  assert.equal(last, 'aligned');
+});
+
+test('off-target, oval and dome taps never confirm a lock', () => {
+  const box = scene([[84, 50, 24, 18, 20]]);
+  assert.equal(Boolean(createAssistedLock().confirm(box, -0.71, { px: 40, py: 40 }).box), false);
+  assert.equal(Boolean(createAssistedLock().confirm(scene([]), -0.71, { px: 96, py: 62 }).box), false);
+
+  const oval = ellipseScene(96, 62, 13, 13);
+  assert.equal(Boolean(createAssistedLock().confirm(oval, -0.71, { px: 96, py: 62 }).box), false);
+  assert.equal(Boolean(findBoxNear(oval, -0.71, { px: 96, py: 62 }).box), false);
+
+  assert.equal(Boolean(createAssistedLock().confirm(flatDome(30, 24), -0.71, { px: 96, py: 62 }).box), false);
+});
+
+test('a tapped box with one missing corner can still acquire guidance', () => {
+  for (const knock of [
+    [76, 70, 10, 12],
+    [76, 30, 10, 10],
+  ]) {
+    const pixels = strapScene(knock);
+    assert.equal(findBox(pixels, -0.71).state, 'uncertain');
+    const { confirmed, last } = guidedLock(pixels, { px: 96, py: 54 });
+    assert.ok(confirmed.box, knock.join(','));
+    assert.equal(last, 'aligned', knock.join(','));
+  }
+});
+
+test('a confirmed lock ignores a competing distractor and clears on loss', () => {
+  const pixels = competingCubeAndSquare();
+  const lock = createAssistedLock();
+  const confirmed = lock.confirm(pixels, -0.71, { px: 73, py: 57 });
+  assert.ok(confirmed.box);
+  assert.ok(confirmed.box.x < -0.2);
+  const history = [];
+  let last = 'uncertain';
+  for (const time of [0, 100, 200]) {
+    const tracked = lock.track(pixels, -0.71);
+    assert.ok(tracked.box);
+    assert.ok(tracked.box.x < -0.2);
+    last = decision(history, tracked, time);
+  }
+  assert.equal(last, 'left');
+
+  const moved = scene([]);
+  paintRect(moved, 110, 42, 30, 30, 20);
+  paintRect(moved, 103, 72, 44, 8, 20);
+  assert.equal(lock.track(moved, -0.71).state, 'retap');
+  assert.equal(lock.locked, false);
+
+  const again = createAssistedLock();
+  again.confirm(pixels, -0.71, { px: 73, py: 57 });
+  assert.equal(again.track(scene([]), -0.71).state, 'retap');
+});
+
+test('reselect clears a lock and a new tap can confirm again', () => {
+  const pixels = scene([[84, 50, 24, 18, 20]]);
+  const lock = createAssistedLock();
+  assert.ok(lock.confirm(pixels, -0.71, { px: 96, py: 59 }).box);
+  lock.clear();
+  assert.equal(lock.locked, false);
+  assert.equal(lock.track(pixels, -0.71).state, 'tap');
+  assert.ok(lock.confirm(pixels, -0.71, { px: 96, py: 59 }).box);
+});
+
+test('tap mapping handles mirror, letterboxing and cover crop', () => {
+  const contain = mapDisplayTap(50, 120, {
+    left: 10,
+    top: 20,
+    width: 200,
+    height: 200,
+    videoWidth: 640,
+    videoHeight: 480,
+    mirrored: true,
+    objectFit: 'contain',
+  });
+  // 200x200 view of 640x480 contain: scale 200/640, letterbox 25px top and bottom.
+  // Mirrored x: visual 40px from view left → unmirrored 160 → video x = 512.
+  // Visual y 100 is 75px into the drawn video → video y = 240.
+  assert.ok(contain);
+  assert.equal(Math.round(contain.x), 512);
+  assert.equal(Math.round(contain.y), 240);
+
+  const letterbox = mapDisplayTap(110, 25, {
+    left: 10,
+    top: 20,
+    width: 200,
+    height: 200,
+    videoWidth: 640,
+    videoHeight: 480,
+    mirrored: true,
+    objectFit: 'contain',
+  });
+  assert.equal(letterbox, null);
+
+  const cover = mapDisplayTap(110, 120, {
+    left: 10,
+    top: 20,
+    width: 200,
+    height: 200,
+    videoWidth: 640,
+    videoHeight: 480,
+    mirrored: false,
+    objectFit: 'cover',
+  });
+  // cover scale 200/480, drawn width > view, crop sides.
+  assert.ok(cover);
+  assert.ok(cover.x > 0 && cover.x < 640);
+  assert.equal(Math.round(cover.y), 240);
+
+  const tracking = { m: { x: 320, y: 300 }, u: { x: 1, y: 0 }, v: { x: 0, y: 1 }, d: 64 };
+  const crop = videoPointToCrop({ x: 320, y: 210 }, tracking);
+  assert.equal(Math.round(crop.px), 96);
+  assert.equal(Math.round(crop.py), 71);
 });
