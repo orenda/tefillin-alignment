@@ -98,7 +98,8 @@ function component(start) {
 }
 
 // Round hair, moles and other blobs can pass size, fill and side contrast.
-// A head box occupies its bounding-box corners and keeps a flat top edge.
+// Keep the corner cut below the surrounding brightness so dim backgrounds
+// cannot fill an oval's empty corners.
 function occupiedCorners(left, right, top, bottom, threshold) {
   if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return false;
   const width = right - left + 1,
@@ -123,20 +124,6 @@ function occupiedCorners(left, right, top, bottom, threshold) {
   return true;
 }
 
-function boxLike(left, right, top, bottom, threshold, mean) {
-  if (!occupiedCorners(left, right, top, bottom, threshold)) return false;
-  const width = right - left + 1;
-  let above = 0,
-    topRow = 0;
-  for (let x = left; x <= right; x++) {
-    above += gray[(top - 2) * WIDTH + x];
-    topRow += gray[top * WIDTH + x];
-  }
-  // Keep the existing side-contrast floor. The top must be similarly distinct.
-  // The bottom stays unchecked because a strap can sit against the base.
-  return above / width - topRow / width >= 18 && above / width - mean >= 18;
-}
-
 function boxBounds(box) {
   const width = box.width * EYES,
     height = box.height * EYES;
@@ -153,8 +140,8 @@ function boxBounds(box) {
 function regionMean(left, right, top, bottom) {
   let total = 0,
     count = 0;
-  for (let y = top; y <= bottom; y++) {
-    for (let x = left; x <= right; x++) {
+  for (let y = Math.max(0, top); y <= Math.min(HEIGHT - 1, bottom); y++) {
+    for (let x = Math.max(0, left); x <= Math.min(WIDTH - 1, right); x++) {
       total += gray[y * WIDTH + x];
       count++;
     }
@@ -162,12 +149,76 @@ function regionMean(left, right, top, bottom) {
   return count ? total / count : 255;
 }
 
+function surroundMean(left, right, top, bottom) {
+  let total = 0,
+    count = 0;
+  for (let y = top; y <= bottom; y++) {
+    if (left >= 2) {
+      total += gray[y * WIDTH + left - 2];
+      count++;
+    }
+    if (right <= WIDTH - 3) {
+      total += gray[y * WIDTH + right + 2];
+      count++;
+    }
+  }
+  return count ? total / count : 255;
+}
+
+function darkCut(left, right, top, bottom, threshold) {
+  const inside = regionMean(left, right, top, bottom);
+  const surround = surroundMean(left, right, top, bottom);
+  const mid = (inside + surround) / 2;
+  return Math.min(Math.max(threshold, mid), surround - 1);
+}
+
+function rowWidth(left, right, y, cut) {
+  let first = -1,
+    last = -1;
+  for (let x = left; x <= right; x++) {
+    if (gray[y * WIDTH + x] > cut) continue;
+    if (first < 0) first = x;
+    last = x;
+  }
+  return first < 0 ? 0 : last - first + 1;
+}
+
+// Ovals narrow toward both ends. A wider base, taper, glare or modest tilt
+// does not shrink both the upper and lower quartiles relative to the middle.
+function elliptical(left, right, top, bottom, cut) {
+  const height = bottom - top + 1;
+  if (height < 8) return false;
+  const mid = rowWidth(left, right, top + Math.round((height - 1) * 0.5), cut);
+  if (mid < 4) return false;
+  const upper = rowWidth(left, right, top + Math.round((height - 1) * 0.2), cut);
+  const lower = rowWidth(left, right, top + Math.round((height - 1) * 0.8), cut);
+  return upper / mid < 0.9 && lower / mid < 0.9;
+}
+
+function patchFill(left, right, top, bottom, cut) {
+  let darkCount = 0;
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
+      if (gray[y * WIDTH + x] <= cut) darkCount++;
+    }
+  }
+  return darkCount / ((right - left + 1) * (bottom - top + 1));
+}
+
+function shapeOk(left, right, top, bottom, threshold) {
+  const cut = darkCut(left, right, top, bottom, threshold);
+  // Irregular hair can pass the V6 fill floor of 0.62. Required real-box
+  // positives stay at or above 0.70, including a wider base and 8° tilt.
+  return patchFill(left, right, top, bottom, cut) >= 0.68 && !elliptical(left, right, top, bottom, cut);
+}
+
 function acceptedBox(proposal, threshold) {
   if (!proposal?.box) return null;
   const { left, right, top, bottom } = boxBounds(proposal.box);
-  // Edge-based boxes on a dark field may sit above the component threshold.
-  // Keep a margin above the interior so rounded corners still count as filled.
-  const cut = Math.max(threshold, Math.round(regionMean(left, right, top, bottom) + 28));
+  const cut = darkCut(left, right, top, bottom, threshold);
+  if (elliptical(left, right, top, bottom, cut)) return null;
+  // Rectangle-path boxes are axis-aligned. Empty corners reject an inner fit
+  // inside an oval after the component path has already declined that oval.
   return occupiedCorners(left, right, top, bottom, cut) ? proposal : null;
 }
 
@@ -197,8 +248,9 @@ function candidate(patch, pixels, limit, threshold) {
   }
   const above = (top - 2) * WIDTH + Math.floor((left + right) / 2);
   if (pixels[above * 4 + 3] < 220 || Math.min(before, after) / height - mean < 18) return null;
-  if (!boxLike(left, right, top, bottom, threshold, mean)) return null;
-  return { x, y, width: width / EYES, height: height / EYES };
+  const box = { x, y, width: width / EYES, height: height / EYES };
+  if (!shapeOk(left, right, top, bottom, threshold)) return { rejected: true, ...box };
+  return box;
 }
 
 // A strap can connect the box to hair. Look for a dark rectangle even when
@@ -349,7 +401,8 @@ export function findBox(pixels, limit) {
   if (median < 32)
     return acceptedBox(rectangle(pixels, limit, median), relaxed) ?? { state: 'uncertain' };
   let box = null,
-    suspicious = false;
+    suspicious = false,
+    blocked = false;
   for (const threshold of [strict, relaxed]) {
     for (let i = 0; i < SIZE; i++) dark[i] = pixels[4 * i + 3] > 220 && gray[i] <= threshold;
     for (let i = 0; i < SIZE; i++) {
@@ -359,15 +412,20 @@ export function findBox(pixels, limit) {
       suspicious = true;
       const next = candidate(patch, pixels, limit, threshold);
       if (!next) continue;
+      // A V6-valid patch that fails the shape check is still a competing object.
+      if (next.rejected) {
+        blocked = true;
+        continue;
+      }
       // The same box can appear at both thresholds. Never guess between two boxes.
       if (box && Math.hypot(box.x - next.x, box.y - next.y) > 0.08) return { state: 'uncertain' };
       box ??= next;
     }
   }
-  const accepted = acceptedBox(box && { box }, relaxed);
-  if (accepted) return accepted;
+  if (blocked) return { state: 'uncertain' };
+  if (box) return { box };
   const fallback = acceptedBox(rectangle(pixels, limit, median), relaxed);
-  return fallback ?? { state: suspicious || box ? 'uncertain' : 'nobox' };
+  return fallback ?? { state: suspicious ? 'uncertain' : 'nobox' };
 }
 
 export function decision(history, result, now) {

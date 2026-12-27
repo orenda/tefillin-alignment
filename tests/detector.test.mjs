@@ -50,6 +50,68 @@ function guided(result) {
   return Boolean(result.box);
 }
 
+function paintRect(pixels, x, y, width, height, shade) {
+  for (let row = y; row < y + height; row++) {
+    for (let col = x; col < x + width; col++) {
+      if (row < 0 || col < 0 || row >= 144 || col >= 192) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      const value = Math.max(0, Math.min(255, shade + noise));
+      pixels.set([value, value, value, 255], (row * 192 + col) * 4);
+    }
+  }
+}
+
+function paintTilted(pixels, cx, cy, width, height, degrees, shade) {
+  const rad = (degrees * Math.PI) / 180,
+    c = Math.cos(rad),
+    s = Math.sin(rad);
+  for (let row = 0; row < 144; row++) {
+    for (let col = 0; col < 192; col++) {
+      const dx = col - cx,
+        dy = row - cy;
+      const lx = dx * c + dy * s,
+        ly = -dx * s + dy * c;
+      if (Math.abs(lx) <= width / 2 && Math.abs(ly) <= height / 2) paintRect(pixels, col, row, 1, 1, shade);
+    }
+  }
+}
+
+function lockedState(pixels) {
+  const result = findBox(pixels, -0.71);
+  const history = [];
+  const states = [0, 100, 200].map((time) => decision(history, result, time));
+  return { result, states, last: states[2] };
+}
+
+function ovalSweepGreens(background) {
+  const shade = Math.max(8, Math.round(background * 0.12));
+  let greens = 0;
+  for (let width = 16; width <= 60; width += 2) {
+    for (let height = 16; height <= 60; height += 2) {
+      const pixels = scene([], background);
+      paintEllipse(pixels, 96, 62, width / 2, height / 2, shade);
+      if (['aligned', 'left', 'right'].includes(lockedState(pixels).last)) greens++;
+    }
+  }
+  return greens;
+}
+
+function cubeOnWiderBase(extra) {
+  const pixels = scene([]);
+  paintRect(pixels, 83, 40, 26, 26, 20);
+  paintRect(pixels, 83 - extra, 66, 26 + 2 * extra, 8, 20);
+  return pixels;
+}
+
+function competingCubeAndSquare(mirror = false) {
+  const pixels = scene([]);
+  const cubeX = mirror ? 104 : 58;
+  paintRect(pixels, cubeX, 42, 30, 30, 20);
+  paintRect(pixels, cubeX - 7, 72, 44, 8, 20);
+  paintRect(pixels, mirror ? 72 : 104, 50, 16, 16, 18);
+  return pixels;
+}
+
 test('direction stays correct across 36 combinations of position, size, exposure and shade', () => {
   for (const [offset, expected] of [
     [-12, 'left'],
@@ -317,4 +379,75 @@ test('missing box or face clears advice immediately', () => {
   assert.equal(decision(history, box, 400), 'uncertain');
   assert.equal(decision(history, { state: 'face' }, 500), 'face');
   assert.equal(history.length, 0);
+});
+
+test('dim-background ovals never acquire guidance', () => {
+  for (const background of [70, 55, 48]) {
+    assert.equal(ovalSweepGreens(background), 0, `bg ${background}`);
+    for (const size of [30, 36]) {
+      const pixels = scene([], background);
+      paintEllipse(pixels, 96, 62, size / 2, size / 2, 8);
+      const { result, states } = lockedState(pixels);
+      assert.equal(guided(result), false, `bg ${background} circle ${size}`);
+      assert.deepEqual(states, ['uncertain', 'uncertain', 'uncertain']);
+    }
+  }
+  assert.equal(ovalSweepGreens(170), 0);
+});
+
+test('a rejected real box beside a distractor stays uncertain in both directions', () => {
+  for (const mirror of [false, true]) {
+    const { result, last } = lockedState(competingCubeAndSquare(mirror));
+    assert.equal(guided(result), false, mirror ? 'mirrored' : 'left box');
+    assert.equal(last, 'uncertain', mirror ? 'mirrored' : 'left box');
+  }
+  const leftOnly = scene([]);
+  paintRect(leftOnly, 58, 42, 30, 30, 20);
+  paintRect(leftOnly, 51, 72, 44, 8, 20);
+  assert.equal(lockedState(leftOnly).last, 'left');
+});
+
+test('component-path shape guard rejects a V6-acceptable round patch', () => {
+  // A 26 px circle is large enough for the component path and was accepted by
+  // V6. Rectangle fallback already declined this size of blob. If the
+  // component-path shape guard is removed, this patch becomes a box again.
+  const pixels = ellipseScene(96, 62, 13, 13);
+  const result = findBox(pixels, -0.71);
+  assert.equal(guided(result), false);
+  assert.equal(lockedState(pixels).last, 'uncertain');
+});
+
+test('real-box geometry still acquires advice', () => {
+  for (const extra of [4, 6, 8]) {
+    const { result, last } = lockedState(cubeOnWiderBase(extra));
+    assert.ok(result.box, `wide base ${extra}`);
+    assert.equal(last, 'aligned', `wide base ${extra}`);
+  }
+
+  const glare = scene([]);
+  paintRect(glare, 83, 48, 26, 26, 20);
+  paintRect(glare, 83, 48, 9, 9, 140);
+  assert.equal(lockedState(glare).last, 'aligned');
+
+  const taper = scene([]);
+  for (let row = 0; row < 28; row++) {
+    const width = Math.round(22 + (14 * row) / 27);
+    paintRect(taper, Math.round(96 - width / 2), 46 + row, width, 1, 20);
+  }
+  assert.equal(lockedState(taper).last, 'aligned');
+
+  for (const background of [170, 110]) {
+    const tilted = scene([], background);
+    paintTilted(tilted, 96, 60, 28, 28, 8, 20);
+    assert.equal(lockedState(tilted).last, 'aligned', `tilt bg ${background}`);
+  }
+
+  assert.equal(lockedState(scene([[84, 50, 24, 18, 20]])).last, 'aligned');
+  const strap = scene([
+    [0, 52, 192, 8, 21],
+    [76, 30, 40, 48, 20],
+    [82, 44, 28, 3, 130],
+    [70, 74, 52, 8, 20],
+  ]);
+  assert.equal(lockedState(strap).last, 'aligned');
 });
