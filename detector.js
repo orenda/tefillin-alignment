@@ -185,6 +185,8 @@ function rowWidth(left, right, y, cut) {
 
 // Ovals narrow toward both ends. A wider base, taper, glare or modest tilt
 // does not shrink both the upper and lower quartiles relative to the middle.
+// 0.92 covers small half-pixel ellipses whose quartile ratio sits at 0.90–0.91;
+// measured tilt through 15° stays at or above 0.96.
 function elliptical(left, right, top, bottom, cut) {
   const height = bottom - top + 1;
   if (height < 8) return false;
@@ -192,7 +194,19 @@ function elliptical(left, right, top, bottom, cut) {
   if (mid < 4) return false;
   const upper = rowWidth(left, right, top + Math.round((height - 1) * 0.2), cut);
   const lower = rowWidth(left, right, top + Math.round((height - 1) * 0.8), cut);
-  return upper / mid < 0.9 && lower / mid < 0.9;
+  return upper / mid < 0.92 && lower / mid < 0.92;
+}
+
+// A flat-bottom dome keeps a wide base and a narrow cap. Tilt narrows both
+// ends, and a tapered box keeps a substantially wider top than a dome cap.
+function flatDome(left, right, top, bottom, cut) {
+  const height = bottom - top + 1;
+  if (height < 8) return false;
+  const mid = rowWidth(left, right, top + Math.round((height - 1) * 0.5), cut);
+  if (mid < 4) return false;
+  const cap = rowWidth(left, right, top, cut);
+  const base = rowWidth(left, right, bottom, cut);
+  return cap / mid < 0.35 && base / mid > 0.9;
 }
 
 function patchFill(left, right, top, bottom, cut) {
@@ -209,14 +223,18 @@ function shapeOk(left, right, top, bottom, threshold) {
   const cut = darkCut(left, right, top, bottom, threshold);
   // Irregular hair can pass the V6 fill floor of 0.62. Required real-box
   // positives stay at or above 0.70, including a wider base and 8° tilt.
-  return patchFill(left, right, top, bottom, cut) >= 0.68 && !elliptical(left, right, top, bottom, cut);
+  return (
+    patchFill(left, right, top, bottom, cut) >= 0.68 &&
+    !elliptical(left, right, top, bottom, cut) &&
+    !flatDome(left, right, top, bottom, cut)
+  );
 }
 
 function acceptedBox(proposal, threshold) {
   if (!proposal?.box) return null;
   const { left, right, top, bottom } = boxBounds(proposal.box);
   const cut = darkCut(left, right, top, bottom, threshold);
-  if (elliptical(left, right, top, bottom, cut)) return null;
+  if (elliptical(left, right, top, bottom, cut) || flatDome(left, right, top, bottom, cut)) return null;
   // Rectangle-path boxes are axis-aligned. Empty corners reject an inner fit
   // inside an oval after the component path has already declined that oval.
   return occupiedCorners(left, right, top, bottom, cut) ? proposal : null;

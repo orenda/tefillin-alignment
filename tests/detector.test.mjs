@@ -83,6 +83,35 @@ function lockedState(pixels) {
   return { result, states, last: states[2] };
 }
 
+function hardRaster(draw, shade = 20, background = 170) {
+  const pixels = new Uint8ClampedArray(192 * 144 * 4);
+  for (let y = 0; y < 144; y++) {
+    for (let x = 0; x < 192; x++) {
+      const value = draw(x, y) ? shade : background;
+      pixels.set([value, value, value, 255], 4 * (192 * y + x));
+    }
+  }
+  return pixels;
+}
+
+function fractionalOval(rx, ry, dx = 0, shade = 20, background = 170) {
+  return hardRaster(
+    (x, y) => ((x - 95.5 - dx) / rx) ** 2 + ((y - 61.5) / ry) ** 2 <= 1,
+    shade,
+    background,
+  );
+}
+
+function flatDome(width, height, shade = 20, background = 170) {
+  const rx = width / 2,
+    baseY = 74;
+  return hardRaster(
+    (x, y) => y <= baseY && ((x - 96) / rx) ** 2 + ((baseY - y) / height) ** 2 <= 1,
+    shade,
+    background,
+  );
+}
+
 function ovalSweepGreens(background) {
   const shade = Math.max(8, Math.round(background * 0.12));
   let greens = 0;
@@ -464,4 +493,102 @@ test('real-box geometry still acquires advice', () => {
     [70, 74, 52, 8, 20],
   ]);
   assert.equal(lockedState(strap).last, 'aligned');
+});
+
+test('fractional-center small ovals never acquire guidance', () => {
+  for (const [rx, ry] of [
+    [10, 7],
+    [11, 7],
+  ]) {
+    for (const dx of [0, -12, 12]) {
+      const { result, last } = lockedState(fractionalOval(rx, ry, dx));
+      assert.equal(guided(result), false, `r=${rx}x${ry} dx=${dx}`);
+      assert.equal(last, 'uncertain', `r=${rx}x${ry} dx=${dx}`);
+    }
+  }
+});
+
+test('integer-radius oval sweeps stay silent at both centers and dim backgrounds', () => {
+  for (const background of [170, 70, 55, 48]) {
+    const shade = background === 170 ? 20 : 8;
+    for (const [cx, cy] of [
+      [96, 62],
+      [95.5, 61.5],
+    ]) {
+      let guidedCount = 0;
+      for (let rx = 5; rx <= 30; rx++) {
+        for (let ry = 5; ry <= 30; ry++) {
+          const pixels = hardRaster(
+            (x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1,
+            shade,
+            background,
+          );
+          if (['aligned', 'left', 'right'].includes(lockedState(pixels).last)) guidedCount++;
+        }
+      }
+      assert.equal(guidedCount, 0, `bg ${background} center ${cx},${cy}`);
+    }
+  }
+});
+
+test('flat-bottom domes never acquire guidance', () => {
+  for (const [width, height] of [
+    [30, 24],
+    [40, 30],
+  ]) {
+    const { result, last } = lockedState(flatDome(width, height));
+    assert.equal(guided(result), false, `dome ${width}x${height}`);
+    assert.equal(last, 'uncertain', `dome ${width}x${height}`);
+  }
+  let guidedCount = 0;
+  for (let width = 16; width <= 34; width += 2) {
+    for (let height = 12; height <= 30; height += 2) {
+      if (['aligned', 'left', 'right'].includes(lockedState(flatDome(width, height)).last)) guidedCount++;
+    }
+  }
+  assert.equal(guidedCount, 0);
+});
+
+test('held-back box positives still acquire advice', () => {
+  for (const extra of [4, 5, 6, 7, 8]) {
+    assert.equal(lockedState(cubeOnWiderBase(extra)).last, 'aligned', `wide base ${extra}`);
+  }
+  for (const glare of [6, 9, 12]) {
+    for (const [gx, gy] of [
+      [83, 48],
+      [83 + 26 - glare, 48],
+      [83, 48 + 26 - glare],
+      [83 + 26 - glare, 48 + 26 - glare],
+    ]) {
+      const pixels = scene([]);
+      paintRect(pixels, 83, 48, 26, 26, 20);
+      paintRect(pixels, gx, gy, glare, glare, 140);
+      assert.equal(lockedState(pixels).last, 'aligned', `glare ${glare} at ${gx},${gy}`);
+    }
+  }
+  for (const [topW, botW] of [
+    [22, 36],
+    [36, 22],
+  ]) {
+    const pixels = scene([]);
+    for (let row = 0; row < 28; row++) {
+      const width = Math.round(topW + ((botW - topW) * row) / 27);
+      paintRect(pixels, Math.round(96 - width / 2), 46 + row, width, 1, 20);
+    }
+    assert.equal(lockedState(pixels).last, 'aligned', `taper ${topW}->${botW}`);
+  }
+  for (const background of [170, 110]) {
+    for (const degrees of [-15, -12, -8, -4, 4, 8, 12, 15]) {
+      const pixels = scene([], background);
+      paintTilted(pixels, 96, 60, 28, 28, degrees, 20);
+      assert.equal(lockedState(pixels).last, 'aligned', `tilt ${degrees} bg ${background}`);
+    }
+  }
+  for (const [offset, expected] of [
+    [-12, 'left'],
+    [0, 'aligned'],
+    [12, 'right'],
+  ]) {
+    assert.equal(lockedState(scene([[84 + offset, 50, 24, 18, 20]])).last, expected);
+  }
 });
