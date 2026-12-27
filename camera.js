@@ -19,7 +19,12 @@ export function createCamera(video, detect, render) {
   let modelPromise;
 
   function stop(state = 'off') {
-    if (session) cancelAnimationFrame(session.frame);
+    if (session) {
+      cancelAnimationFrame(session.frame);
+      session.assist = null;
+      session.stalled = true;
+    }
+    detect.clear?.();
     session = null;
     release(video.srcObject);
     video.pause();
@@ -31,15 +36,20 @@ export function createCamera(video, detect, render) {
     let lastTime = -Infinity;
     let stalled = false;
     let lastFrame = -1;
+    current.stalled = false;
     function frame(now) {
       if (current !== session) return;
       if (video.readyState >= 2 && video.currentTime !== lastFrame && now - lastTime >= 80) {
         stalled = false;
+        current.stalled = false;
         lastTime = now;
         lastFrame = video.currentTime;
         try {
           const [face] = model.detectForVideo(video, now).faceLandmarks;
-          const { state, tracking } = detect(video, face, current.history, now);
+          const assist = current.assist;
+          current.assist = null;
+          const { state, tracking } = detect(video, face, current.history, now, assist);
+          current.state = state;
           render(state, tracking);
         } catch (error) {
           modelPromise = null;
@@ -54,7 +64,11 @@ export function createCamera(video, detect, render) {
       } else if (!stalled && now - lastTime > 500) {
         // Never leave a previous alignment visible on a frozen camera feed.
         stalled = true;
+        current.stalled = true;
+        current.assist = null;
         current.history.length = 0;
+        detect.clear?.();
+        current.state = 'stalled';
         render('stalled');
       }
       current.frame = requestAnimationFrame(frame);
@@ -73,7 +87,7 @@ export function createCamera(video, detect, render) {
       return stop('host');
     }
     // A late permission grant or model load belongs only to the session that requested it.
-    const current = { history: [], frame: 0 };
+    const current = { history: [], frame: 0, assist: null, stalled: false, state: 'permission' };
     session = current;
     render('permission');
     try {
@@ -108,9 +122,25 @@ export function createCamera(video, detect, render) {
       if (current === session) stop('model');
     }
   }
+  function tap(point) {
+    if (!session || session.stalled) return;
+    // Accept a tap only while the current frame can still confirm a target.
+    if (!['tap', 'tapmiss', 'retap', 'uncertain', 'left', 'right', 'aligned'].includes(session.state))
+      return;
+    session.assist = { tap: point };
+  }
+
+  function clearLock() {
+    if (!session) return;
+    session.assist = { clear: true };
+    session.history.length = 0;
+  }
+
   return {
     start,
     stop,
+    tap,
+    clearLock,
     get active() {
       return session !== null;
     },

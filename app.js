@@ -1,11 +1,13 @@
 import { createCamera } from './camera.js';
-import { createDetector } from './detector.js';
+import { createDetector, mapDisplayTap } from './detector.js';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video'),
   guide = $('guide'),
   stage = $('stage'),
-  button = $('camera');
+  button = $('camera'),
+  tapTarget = $('tapTarget'),
+  reselect = $('reselect');
 const ctx = guide.getContext('2d');
 const copy = {
   off: ['○', 'המצלמה כבויה', 'Camera off'],
@@ -19,6 +21,9 @@ const copy = {
     'Unsure. Keep both eyes and the whole box in view.',
   ],
   nobox: ['?', 'לא זוהתה תפילין', 'No tefillin box detected'],
+  tap: ['☝', 'הקש על בית התפילין בתמונה', 'Tap the tefillin box in the picture'],
+  tapmiss: ['☝', 'לא זוהה בית במקום שהוקש. נסה שוב', 'No box found at that tap. Try again.'],
+  retap: ['☝', 'המעקב אבד. הקש שוב על הבית', 'Tracking lost. Tap the box again.'],
   aligned: ['✓', 'ממורכז לרוחב בלבד', 'Centered left to right only'],
   left: ['←', 'הזז שמאלה', 'Move left (as shown in the mirror)'],
   right: ['→', 'הזז ימינה', 'Move right (as shown in the mirror)'],
@@ -55,6 +60,9 @@ function render(state, tracking) {
   }
   const preview = video.readyState >= 2 && active;
   if ($('placeholder').hidden !== preview) $('placeholder').hidden = preview;
+  const canTap = preview && ['tap', 'tapmiss', 'retap', 'uncertain', 'left', 'right', 'aligned'].includes(state);
+  tapTarget.hidden = !canTap;
+  reselect.hidden = !active || !['left', 'right', 'aligned', 'uncertain', 'retap', 'tapmiss'].includes(state);
   if (!active) stage.style.removeProperty('aspect-ratio');
   if (
     preview &&
@@ -95,6 +103,7 @@ export function draw(t, state) {
   if (!box) return;
 
   // Leave the detected patch visible. The box and arrow follow the head tilt.
+  // Color appears only after a confirmed tap. White means the lock is still settling.
   const color = { aligned: '#76ffae', left: '#ffdf71', right: '#ffdf71' }[state] ?? '#f4fff7';
   const halfWidth = box.width / 2 + padding;
   const halfHeight = box.height / 2 + padding;
@@ -122,6 +131,32 @@ export function draw(t, state) {
 
 const camera = createCamera(video, createDetector(), render);
 button.addEventListener('click', () => (camera.active ? camera.stop() : camera.start()));
+
+function viewLayout() {
+  const rect = stage.getBoundingClientRect();
+  return {
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+    videoWidth: video.videoWidth,
+    videoHeight: video.videoHeight,
+    mirrored: true,
+    objectFit: getComputedStyle(video).objectFit || 'contain',
+  };
+}
+
+function handleTap(event) {
+  if (!camera.active || video.readyState < 2) return;
+  const state = $('readout').dataset.state;
+  if (!['tap', 'tapmiss', 'retap', 'uncertain', 'left', 'right', 'aligned'].includes(state)) return;
+  const point = mapDisplayTap(event.clientX, event.clientY, viewLayout());
+  if (!point) return;
+  camera.tap(point);
+}
+
+tapTarget.addEventListener('pointerup', handleTap);
+reselect.addEventListener('click', () => camera.clearLock());
 window.addEventListener('pagehide', () => camera.stop());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) camera.stop();
