@@ -65,7 +65,10 @@ canvas {
   transform: scaleX(-1);
   pointer-events: none;
 }
-.tap-target {
+.tap-target,
+.tap-target:hover,
+.tap-target:active,
+.tap-target:focus {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -161,6 +164,11 @@ button,
 button:hover,
 #share:hover {
   background: #dceee4;
+}
+.tap-target:hover,
+.tap-target:active,
+.tap-target:focus {
+  background: transparent;
 }
 button:focus-visible,
 #share:focus-visible {

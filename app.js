@@ -148,6 +148,8 @@ function viewLayout() {
 
 function handleTap(event) {
   if (!camera.active || video.readyState < 2) return;
+  const state = $('readout').dataset.state;
+  if (!['tap', 'tapmiss', 'retap', 'uncertain', 'left', 'right', 'aligned'].includes(state)) return;
   const point = mapDisplayTap(event.clientX, event.clientY, viewLayout());
   if (!point) return;
   camera.tap(point);

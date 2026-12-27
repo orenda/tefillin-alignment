@@ -8,6 +8,7 @@ import {
   createAssistedLock,
   mapDisplayTap,
   videoPointToCrop,
+  createDetector,
 } from '../detector.js';
 
 function scene(rectangles, background = 170) {
@@ -750,4 +751,70 @@ test('tap mapping handles mirror, letterboxing and cover crop', () => {
   const crop = videoPointToCrop({ x: 320, y: 210 }, tracking);
   assert.equal(Math.round(crop.px), 96);
   assert.equal(Math.round(crop.py), 71);
+});
+
+function mockDetectorCanvas() {
+  if (globalThis.document?.createElement) return;
+  globalThis.document = {
+    createElement() {
+      const canvas = {
+        width: 192,
+        height: 144,
+        getContext() {
+          return {
+            resetTransform() {},
+            clearRect() {},
+            setTransform() {},
+            drawImage(video) {
+              canvas.pixels = video.pixels;
+            },
+            getImageData() {
+              return { data: canvas.pixels };
+            },
+          };
+        },
+      };
+      return canvas;
+    },
+  };
+}
+
+function videoFrame(pixels) {
+  return { videoWidth: 640, videoHeight: 480, pixels };
+}
+
+function faceLandmarks() {
+  const face = [];
+  face[468] = { x: (320 - 46) / 640, y: 300 / 480 };
+  face[473] = { x: (320 + 46) / 640, y: 300 / 480 };
+  return face;
+}
+
+function cropPixels({ square = false, shift = 0 } = {}) {
+  const pixels = new Uint8ClampedArray(192 * 144 * 4);
+  for (let i = 0; i < 192 * 144; i++) pixels.set([187, 187, 187, 255], i * 4);
+  if (!square) return pixels;
+  const left = 83 + shift;
+  for (let y = 48; y < 74; y++) {
+    for (let x = left; x < left + 26; x++) pixels.set([20, 20, 20, 255], (y * 192 + x) * 4);
+  }
+  return pixels;
+}
+
+test('a pending tap does not survive face loss to authorize a later box', () => {
+  mockDetectorCanvas();
+  for (const shift of [0, 12]) {
+    const detect = createDetector();
+    const history = [];
+    const face = faceLandmarks();
+    const empty = videoFrame(cropPixels());
+    assert.equal(detect(empty, face, history, 0).state, 'tap');
+    detect.tap({ x: 320 + shift * (92 / 64), y: 156 });
+    assert.equal(detect(empty, null, history, 100).state, 'face');
+    const later = videoFrame(cropPixels({ square: true, shift }));
+    const states = [200, 300, 400].map((time) => detect(later, face, history, time).state);
+    assert.equal(states.includes('aligned') || states.includes('left') || states.includes('right'), false, states);
+    assert.equal(detect.locked(), false);
+    assert.ok(states.every((state) => state === 'tap' || state === 'tapmiss'), states);
+  }
 });

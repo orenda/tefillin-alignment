@@ -764,7 +764,10 @@ export function createDetector() {
 
     const tracking = eyeFrame(face, video.videoWidth, video.videoHeight);
     if (!tracking) {
+      // A tap may authorize only the fresh frame that is being processed now.
       lock.clear();
+      pendingTap = null;
+      lastMiss = false;
       history.length = 0;
       return { state: 'face' };
     }
@@ -814,6 +817,9 @@ export function createDetector() {
   };
   detect.clear = () => {
     pendingClear = true;
+    pendingTap = null;
+    lock.clear();
+    lastMiss = false;
   };
   detect.locked = () => lock.locked;
   return detect;

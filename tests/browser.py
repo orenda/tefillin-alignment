@@ -43,7 +43,7 @@ def exercise(browser, url, fallback):
     assert sorted(a for a in assets if a.startswith("vision_wasm")) == [engine+".js", engine+".wasm"]
     assert "face_landmarker.task" in assets
     cache_names = page.evaluate("caches.keys()")
-    assert any(name.endswith(":11") for name in cache_names), cache_names
+    assert any(name.endswith(":12") for name in cache_names), cache_names
 
     context.set_offline(True)
     assert page.goto(url+"?private=1#ignore").from_service_worker
@@ -192,6 +192,86 @@ def exercise(browser, url, fallback):
     assert assisted["lostFace"] == "face", assisted
     assert assisted["afterFace"] == "tap", assisted
     assert assisted["lockedFlag"] is False
+
+    races = page.evaluate("""async () => {
+        const {createDetector} = await import('./detector.js');
+        const {createCamera} = await import('./camera.js');
+        const face = [];
+        for (const [index, x] of [[468, -0.5], [473, 0.5]]) {
+          face[index] = {x:(320+x*92)/640, y:300/480};
+        }
+        const frame = document.createElement('canvas');
+        frame.width = frame.videoWidth = 640;
+        frame.height = frame.videoHeight = 480;
+        const ctx = frame.getContext('2d');
+        const paint = (square, shift=0) => {
+          ctx.setTransform(1,0,0,1,0,0);
+          ctx.fillStyle = '#bbb';
+          ctx.fillRect(0, 0, 640, 480);
+          if (!square) return;
+          ctx.fillStyle = '#191919';
+          ctx.fillRect(320+shift-30, 300-1.37*92-30, 60, 60);
+        };
+        const faceRace = [];
+        for (const shift of [0, 40]) {
+          const detect = createDetector();
+          const history = [];
+          paint(false);
+          detect(frame, face, history, 0);
+          detect.tap({x:320+shift, y:300-1.37*92});
+          const lost = detect(frame, null, history, 100).state;
+          paint(true, shift);
+          const restored = [200,300,400].map(t => detect(frame, face, history, t).state);
+          faceRace.push({lost, restored, locked: detect.locked()});
+        }
+
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        const seen = [];
+        const detect = (source, landmarks, history, now, assist) => {
+          seen.push(assist ?? null);
+          return {state: 'tap'};
+        };
+        detect.clear = () => {};
+        detect.tap = () => {};
+        const camera = createCamera(video, detect, () => {});
+        await camera.start();
+        const started = Date.now();
+        while (!seen.length && Date.now() - started < 8000) await new Promise(r => setTimeout(r, 50));
+        camera.tap({x:320, y:174});
+        video.pause();
+        await new Promise(r => setTimeout(r, 700));
+        camera.tap({x:320, y:174});
+        const queuedAfterStall = seen.length;
+        await video.play();
+        const resume = Date.now();
+        while (seen.length === queuedAfterStall && Date.now() - resume < 3000) await new Promise(r => setTimeout(r, 50));
+        camera.stop();
+        return {faceRace, stallAssist: seen.slice(queuedAfterStall)};
+    }""")
+    for race in races["faceRace"]:
+        assert race["lost"] == "face", races
+        assert race["locked"] is False, races
+        assert all(state in ("tap", "tapmiss") for state in race["restored"]), races
+    assert races["stallAssist"], races
+    assert all(assist is None or "tap" not in assist for assist in races["stallAssist"]), races
+
+    page.set_viewport_size({"width": 1100, "height": 800})
+    page.evaluate("document.querySelector('#tapTarget').hidden = false")
+    tap = page.locator("#tapTarget")
+    tap.hover()
+    hover_bg = page.evaluate("getComputedStyle(document.querySelector('#tapTarget')).backgroundColor")
+    tap.click()
+    click_bg = page.evaluate("getComputedStyle(document.querySelector('#tapTarget')).backgroundColor")
+    assert hover_bg in ("rgba(0, 0, 0, 0)", "transparent"), hover_bg
+    assert click_bg in ("rgba(0, 0, 0, 0)", "transparent"), click_bg
+    page.set_viewport_size({"width": 360, "height": 780})
+    page.evaluate("""() => {
+        const target = document.querySelector('#tapTarget');
+        target.hidden = false;
+        target.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, clientX: 180, clientY: 220}));
+    }""")
 
     for width in (360, 390):
         page.set_viewport_size({"width": width, "height": 820})
