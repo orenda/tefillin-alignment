@@ -407,6 +407,20 @@ test('a rejected real box beside a distractor stays uncertain in both directions
   assert.equal(lockedState(leftOnly).last, 'left');
 });
 
+test('blocked competition withholds a wrong-direction arrow', () => {
+  // Instinct review scene: a cube on a wider base fails the shape check, so a
+  // nearby square must not become guidance. Deleting
+  // `if (blocked) return { state: 'uncertain' };` lets the square return right.
+  const pixels = scene([
+    [70, 44, 30, 30, 20],
+    [60, 74, 50, 7, 20],
+    [120, 56, 16, 16, 20],
+  ]);
+  const { result, last } = lockedState(pixels);
+  assert.equal(guided(result), false);
+  assert.equal(last, 'uncertain');
+});
+
 test('component-path shape guard rejects a V6-acceptable round patch', () => {
   // A 26 px circle is large enough for the component path and was accepted by
   // V6. Rectangle fallback already declined this size of blob. If the
