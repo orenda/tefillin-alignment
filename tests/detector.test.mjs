@@ -18,6 +18,38 @@ function scene(rectangles, background = 170) {
   return pixels;
 }
 
+function ellipseScene(cx, cy, rx, ry, shade = 20, background = 170) {
+  const pixels = scene([], background);
+  for (let row = Math.floor(cy - ry); row <= Math.ceil(cy + ry); row++) {
+    for (let col = Math.floor(cx - rx); col <= Math.ceil(cx + rx); col++) {
+      const dx = (col - cx) / rx,
+        dy = (row - cy) / ry;
+      if (dx * dx + dy * dy > 1) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      const value = shade + noise;
+      pixels.set([value, value, value, 255], (row * 192 + col) * 4);
+    }
+  }
+  return pixels;
+}
+
+function paintEllipse(pixels, cx, cy, rx, ry, shade) {
+  for (let row = Math.floor(cy - ry); row <= Math.ceil(cy + ry); row++) {
+    for (let col = Math.floor(cx - rx); col <= Math.ceil(cx + rx); col++) {
+      const dx = (col - cx) / rx,
+        dy = (row - cy) / ry;
+      if (dx * dx + dy * dy > 1) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      const value = shade + noise;
+      pixels.set([value, value, value, 255], (row * 192 + col) * 4);
+    }
+  }
+}
+
+function guided(result) {
+  return Boolean(result.box);
+}
+
 test('direction stays correct across 36 combinations of position, size, exposure and shade', () => {
   for (const [offset, expected] of [
     [-12, 'left'],
@@ -177,4 +209,112 @@ test('strongly turned faces do not receive centering advice', () => {
     face[1].x = x;
     assert.equal(eyeFrame(face, 200, 200), null);
   }
+});
+
+test('round, oval and hair-like patches never become a box or green', () => {
+  const distractors = {
+    round: ellipseScene(96, 62, 13, 13),
+    oval: ellipseScene(96, 62, 15, 11),
+    largeOval: ellipseScene(93, 60, 29, 22),
+    hair: (() => {
+      const pixels = scene([]);
+      paintEllipse(pixels, 96, 58, 18, 10, 22);
+      paintEllipse(pixels, 90, 66, 10, 12, 18);
+      for (let row = 50; row < 70; row++) {
+        for (let col = 88; col < 96; col++) {
+          const noise = ((col * 7 + row * 13) % 9) - 4;
+          pixels.set([16 + noise, 16 + noise, 16 + noise, 255], (row * 192 + col) * 4);
+        }
+      }
+      return pixels;
+    })(),
+  };
+  for (const [name, pixels] of Object.entries(distractors)) {
+    const result = findBox(pixels, -0.71);
+    assert.equal(guided(result), false, name);
+    const history = [];
+    const states = [0, 100, 200].map((time) => decision(history, result, time));
+    assert.deepEqual(states, ['uncertain', 'uncertain', 'uncertain'], name);
+  }
+});
+
+test('on-target rectangles still acquire green, including a slightly rounded box', () => {
+  const pixels = scene([[84, 50, 24, 18, 20]]);
+  const result = findBox(pixels, -0.71);
+  assert.ok(result.box);
+  const history = [];
+  assert.equal(decision(history, result, 0), 'uncertain');
+  assert.equal(decision(history, result, 100), 'uncertain');
+  assert.equal(decision(history, result, 200), 'aligned');
+
+  const rounded = scene([]);
+  for (let row = 50; row < 68; row++) {
+    for (let col = 84; col < 108; col++) {
+      const dx = col < 87 ? 87 - col : col > 104 ? col - 104 : 0;
+      const dy = row < 53 ? 53 - row : row > 64 ? row - 64 : 0;
+      if (dx * dx + dy * dy > 9 && dx && dy) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      rounded.set([20 + noise, 20 + noise, 20 + noise, 255], (row * 192 + col) * 4);
+    }
+  }
+  const roundedBox = findBox(rounded, -0.71);
+  assert.ok(roundedBox.box);
+  const roundedHistory = [];
+  assert.equal(decision(roundedHistory, roundedBox, 0), 'uncertain');
+  assert.equal(decision(roundedHistory, roundedBox, 100), 'uncertain');
+  assert.equal(decision(roundedHistory, roundedBox, 200), 'aligned');
+
+  const large = findBox(scene([[67, 40, 58, 44, 20]]), -0.71);
+  assert.ok(large.box);
+  const largeHistory = [];
+  assert.equal(decision(largeHistory, large, 0), 'uncertain');
+  assert.equal(decision(largeHistory, large, 100), 'uncertain');
+  assert.equal(decision(largeHistory, large, 200), 'aligned');
+});
+
+test('C0-like oval detections and a lost lock never produce green', () => {
+  // Recorded C0 geometry spanned three centered samples, then the outline
+  // disappeared. Pixel replay is unavailable here, so this uses a synthetic
+  // oval of similar size and checks that loss clears advice immediately.
+  const oval = ellipseScene(93, 60, 29, 22);
+  const ovalResult = findBox(oval, -0.71);
+  assert.equal(guided(ovalResult), false);
+  const ovalHistory = [];
+  assert.equal(decision(ovalHistory, ovalResult, 0), 'uncertain');
+  assert.equal(decision(ovalHistory, ovalResult, 83), 'uncertain');
+  assert.equal(decision(ovalHistory, ovalResult, 167), 'uncertain');
+  assert.equal(decision(ovalHistory, { state: 'nobox' }, 250), 'nobox');
+
+  const history = [];
+  const box = { box: { x: -0.03, y: -1.4, width: 0.91, height: 0.69 } };
+  assert.equal(decision(history, box, 0), 'uncertain');
+  assert.equal(decision(history, box, 83), 'uncertain');
+  assert.equal(decision(history, box, 167), 'aligned');
+  assert.equal(decision(history, { state: 'uncertain' }, 250), 'uncertain');
+  assert.equal(history.length, 0);
+  assert.equal(decision(history, box, 333), 'uncertain');
+});
+
+test('a large size change starts a fresh sequence instead of holding green', () => {
+  const history = [];
+  const step = (width, height, time) =>
+    decision(history, { box: { x: 0, y: -1.4, width, height } }, time);
+  assert.equal(step(0.4, 0.4, 0), 'uncertain');
+  assert.equal(step(0.4, 0.4, 100), 'uncertain');
+  assert.equal(step(0.4, 0.4, 200), 'aligned');
+  assert.equal(step(0.9, 0.8, 300), 'uncertain');
+  assert.equal(step(0.9, 0.8, 400), 'uncertain');
+  assert.equal(step(0.9, 0.8, 500), 'aligned');
+});
+
+test('missing box or face clears advice immediately', () => {
+  const history = [];
+  const box = { box: { x: 0, y: -1.4, width: 0.4, height: 0.3 } };
+  assert.equal(decision(history, box, 0), 'uncertain');
+  assert.equal(decision(history, box, 100), 'uncertain');
+  assert.equal(decision(history, box, 200), 'aligned');
+  assert.equal(decision(history, { state: 'nobox' }, 300), 'nobox');
+  assert.equal(decision(history, box, 400), 'uncertain');
+  assert.equal(decision(history, { state: 'face' }, 500), 'face');
+  assert.equal(history.length, 0);
 });

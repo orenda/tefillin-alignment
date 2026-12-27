@@ -97,7 +97,81 @@ function component(start) {
   return { left, right, top, bottom, count, mean: total / count };
 }
 
-function candidate(patch, pixels, limit) {
+// Round hair, moles and other blobs can pass size, fill and side contrast.
+// A head box occupies its bounding-box corners and keeps a flat top edge.
+function occupiedCorners(left, right, top, bottom, threshold) {
+  if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return false;
+  const width = right - left + 1,
+    height = bottom - top + 1;
+  if (width < 4 || height < 4) return false;
+  const cornerW = Math.max(2, Math.round(width * 0.22));
+  const cornerH = Math.max(2, Math.round(height * 0.22));
+  for (const [x0, y0] of [
+    [left, top],
+    [right - cornerW + 1, top],
+    [left, bottom - cornerH + 1],
+    [right - cornerW + 1, bottom - cornerH + 1],
+  ]) {
+    let darkCount = 0;
+    for (let y = y0; y < y0 + cornerH; y++) {
+      for (let x = x0; x < x0 + cornerW; x++) {
+        if (gray[y * WIDTH + x] <= threshold) darkCount++;
+      }
+    }
+    if (darkCount / (cornerW * cornerH) < 0.55) return false;
+  }
+  return true;
+}
+
+function boxLike(left, right, top, bottom, threshold, mean) {
+  if (!occupiedCorners(left, right, top, bottom, threshold)) return false;
+  const width = right - left + 1;
+  let above = 0,
+    topRow = 0;
+  for (let x = left; x <= right; x++) {
+    above += gray[(top - 2) * WIDTH + x];
+    topRow += gray[top * WIDTH + x];
+  }
+  // Keep the existing side-contrast floor. The top must be similarly distinct.
+  // The bottom stays unchecked because a strap can sit against the base.
+  return above / width - topRow / width >= 18 && above / width - mean >= 18;
+}
+
+function boxBounds(box) {
+  const width = box.width * EYES,
+    height = box.height * EYES;
+  const cx = CENTER + box.x * EYES,
+    cy = EYE_Y + box.y * EYES;
+  return {
+    left: Math.round(cx - width / 2),
+    right: Math.round(cx + width / 2) - 1,
+    top: Math.round(cy - height / 2),
+    bottom: Math.round(cy + height / 2) - 1,
+  };
+}
+
+function regionMean(left, right, top, bottom) {
+  let total = 0,
+    count = 0;
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
+      total += gray[y * WIDTH + x];
+      count++;
+    }
+  }
+  return count ? total / count : 255;
+}
+
+function acceptedBox(proposal, threshold) {
+  if (!proposal?.box) return null;
+  const { left, right, top, bottom } = boxBounds(proposal.box);
+  // Edge-based boxes on a dark field may sit above the component threshold.
+  // Keep a margin above the interior so rounded corners still count as filled.
+  const cut = Math.max(threshold, Math.round(regionMean(left, right, top, bottom) + 28));
+  return occupiedCorners(left, right, top, bottom, cut) ? proposal : null;
+}
+
+function candidate(patch, pixels, limit, threshold) {
   const { left, right, top, bottom, count, mean } = patch;
   const width = right - left + 1,
     height = bottom - top + 1;
@@ -123,6 +197,7 @@ function candidate(patch, pixels, limit) {
   }
   const above = (top - 2) * WIDTH + Math.floor((left + right) / 2);
   if (pixels[above * 4 + 3] < 220 || Math.min(before, after) / height - mean < 18) return null;
+  if (!boxLike(left, right, top, bottom, threshold, mean)) return null;
   return { x, y, width: width / EYES, height: height / EYES };
 }
 
@@ -269,9 +344,10 @@ export function findBox(pixels, limit) {
   const median = brightness(pixels);
   // A dark background can hide the box in a threshold mask. In that case
   // require four supported edges instead of accepting a connected component.
-  if (median < 32) return rectangle(pixels, limit, median) ?? { state: 'uncertain' };
   const strict = Math.min(54, Math.round(median * 0.45));
   const relaxed = Math.min(76, Math.round(median * 0.53));
+  if (median < 32)
+    return acceptedBox(rectangle(pixels, limit, median), relaxed) ?? { state: 'uncertain' };
   let box = null,
     suspicious = false;
   for (const threshold of [strict, relaxed]) {
@@ -281,15 +357,17 @@ export function findBox(pixels, limit) {
       const patch = component(i);
       if (patch.count < 40) continue;
       suspicious = true;
-      const next = candidate(patch, pixels, limit);
+      const next = candidate(patch, pixels, limit, threshold);
       if (!next) continue;
       // The same box can appear at both thresholds. Never guess between two boxes.
       if (box && Math.hypot(box.x - next.x, box.y - next.y) > 0.08) return { state: 'uncertain' };
       box ??= next;
     }
   }
-  if (box) return { box };
-  return rectangle(pixels, limit, median) ?? { state: suspicious ? 'uncertain' : 'nobox' };
+  const accepted = acceptedBox(box && { box }, relaxed);
+  if (accepted) return accepted;
+  const fallback = acceptedBox(rectangle(pixels, limit, median), relaxed);
+  return fallback ?? { state: suspicious || box ? 'uncertain' : 'nobox' };
 }
 
 export function decision(history, result, now) {
@@ -297,14 +375,24 @@ export function decision(history, result, now) {
     history.length = 0;
     return result.state;
   }
-  const { x, y } = result.box;
+  const { x, y, width, height } = result.box;
   const last = history.at(-1);
-  if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12)) history.length = 0;
-  const sample = { x, y, time: now };
+  // A large size change is a new object even when the center stays put.
+  // 45% keeps recorded on-box holds, including F2 front-panel to full-box jumps.
+  const resized =
+    last &&
+    last.width > 0 &&
+    width > 0 &&
+    (Math.abs(width - last.width) / last.width > 0.45 ||
+      Math.abs(height - last.height) / last.height > 0.45);
+  if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12 || resized))
+    history.length = 0;
+  const previous = history.at(-1);
+  const sample = { x, y, width, height, time: now };
   history.push(sample);
   if (history.length > 3) history.shift();
   if (history.length < 3) return 'uncertain';
-  sample.aligned = last.aligned
+  sample.aligned = previous?.aligned
     ? Math.abs(x) < RELEASE_AT
     : history.every((p) => Math.abs(p.x) < ALIGN_BELOW);
   if (sample.aligned) return 'aligned';
