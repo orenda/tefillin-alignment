@@ -29,6 +29,8 @@ const MAX_RESIDUAL = 0.045;
 const MIN_SHAPE = 0.74;
 const MIN_MARGIN = 0.08;
 const JUMP_YAW = 18 * DEG;
+const FRESH_GATE = 0.12;
+const SIZE_TOL = 0.28;
 
 function clamp(value, lo, hi) {
   return Math.max(lo, Math.min(hi, value));
@@ -101,18 +103,20 @@ export function estimatePose(face, width, height, matrix) {
   const { a, b, nose, m, u, d, forehead } = frame;
   let yaw = null;
   let pitch = 0;
-  // Sign yaw so a protruding box obeys x ≈ u + h tan(yaw) in crop coordinates.
+  // MediaPipe z is smaller (more negative) when closer to the camera.
+  // Sign yaw so a protruding box obeys x ≈ u + h tan(yaw) and matches noseOffset.
   if (a.z != null && b.z != null) {
-    yaw = -Math.atan2(b.z - a.z, Math.hypot(b.x - a.x, b.y - a.y) || 1e-6);
+    yaw = Math.atan2(b.z - a.z, Math.hypot(b.x - a.x, b.y - a.y) || 1e-6);
   } else if (matrix) {
     const fromMatrix = matrixYaw(matrix);
-    if (fromMatrix != null) yaw = -fromMatrix;
+    if (fromMatrix != null) yaw = fromMatrix;
   }
   if (yaw == null) {
     yaw = Math.atan2(frame.noseOffset, 0.48);
   }
   if (forehead?.z != null && nose?.z != null) {
-    pitch = Math.atan2(nose.z - forehead.z, Math.hypot(nose.x - forehead.x, nose.y - forehead.y) || d);
+    // Closer landmarks have smaller z, so a nearer nose is forehead.z - nose.z.
+    pitch = Math.atan2(forehead.z - nose.z, Math.hypot(nose.x - forehead.x, nose.y - forehead.y) || d);
   } else if (nose) {
     const noseV = ((nose.x - m.x) * frame.v.x + (nose.y - m.y) * frame.v.y) / d;
     pitch = Math.atan2(noseV - 0.55, 0.7);
@@ -687,9 +691,9 @@ function trackDiagnostics(track, runnerUp) {
     y: track.last.y,
     u: fit.u,
     v: fit.v,
-      h: fit.h,
-      hy: fit.hy,
-      residual: fit.residual,
+    h: fit.h,
+    hy: fit.hy,
+    residual: fit.residual,
     yawMin: fit.yawMin,
     yawMax: fit.yawMax,
     yawSpan: fit.yawSpan,
@@ -715,19 +719,51 @@ function chooseLock(scan) {
   return { ranked, best, lockable };
 }
 
+function sizeClose(candidate, lock) {
+  if (!lock.width || !lock.height) return true;
+  return (
+    Math.abs(candidate.width - lock.width) / lock.width <= SIZE_TOL &&
+    Math.abs(candidate.height - lock.height) / lock.height <= SIZE_TOL
+  );
+}
+
 function freshMatch(candidates, lock, pose) {
-  const px = lock.u + lock.h * Math.tan(pose.yaw);
-  const py = lock.v + (lock.hy || 0) * Math.tan(pose.pitch || 0);
+  const lastYaw = lock.yaw ?? 0;
+  const px =
+    lock.x != null
+      ? lock.x + lock.h * (Math.tan(pose.yaw) - Math.tan(lastYaw))
+      : lock.u + lock.h * Math.tan(pose.yaw);
+  const py = lock.y ?? lock.v + (lock.hy || 0) * Math.tan(pose.pitch || 0);
   let best = null,
-    bestDist = 0.42;
+    bestDist = FRESH_GATE;
   for (const candidate of candidates) {
+    if (candidate.score < MIN_SHAPE || !sizeClose(candidate, lock)) continue;
     const dist = Math.hypot(candidate.x - px, candidate.y - py);
     if (dist < bestDist) {
       best = candidate;
       bestDist = dist;
     }
   }
-  return best;
+  if (!best) return null;
+  const rival = candidates.find(
+    (candidate) =>
+      candidate !== best &&
+      candidate.score >= MIN_SHAPE &&
+      Math.hypot(candidate.x - best.x, candidate.y - best.y) > 0.08 &&
+      Math.hypot(candidate.x - px, candidate.y - py) < 0.28
+  );
+  return rival ? null : best;
+}
+
+function rememberLock(lock, candidate, pose) {
+  lock.x = candidate.x;
+  lock.y = candidate.y;
+  lock.yaw = pose.yaw;
+  lock.pitch = pose.pitch;
+  lock.width = candidate.width;
+  lock.height = candidate.height;
+  lock.score = candidate.score;
+  lock.box = candidate;
 }
 
 export function updateScan(scan, { pose, candidates, now, missingFace = false, stalled = false }) {
@@ -771,7 +807,7 @@ export function updateScan(scan, { pose, candidates, now, missingFace = false, s
       };
       return { state: 'scan', box: null, debug: scan.debug };
     }
-    scan.lock.box = fresh;
+    rememberLock(scan.lock, fresh, pose);
     scan.debug = {
       phase: pose.front ? 'locked' : 'front',
       reject: null,
@@ -820,6 +856,7 @@ export function updateScan(scan, { pose, candidates, now, missingFace = false, s
       scan.debug.lock = null;
       return { state: 'scan', box: null, debug: scan.debug };
     }
+    rememberLock(scan.lock, fresh, pose);
     if (!pose.front) return { state: 'front', box: fresh, debug: scan.debug };
     return { state: 'locked', box: fresh, debug: scan.debug };
   }

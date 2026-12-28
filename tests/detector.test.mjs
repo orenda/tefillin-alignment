@@ -117,7 +117,8 @@ function makeFace({ yaw = 0, width = 640, height = 480, d = 90 } = {}) {
   const c = Math.cos(yaw),
     s = Math.sin(yaw);
   const put = (i, p) => {
-    face[i] = { x: p.x / width, y: p.y / height, z: p.z / width };
+    // MediaPipe FaceLandmarker: closer points have smaller / more negative z.
+    face[i] = { x: p.x / width, y: p.y / height, z: -p.z / width };
   };
   const proj = (fx, fy, fz) => {
     const X = fx * c + fz * s;
@@ -130,8 +131,10 @@ function makeFace({ yaw = 0, width = 640, height = 480, d = 90 } = {}) {
   put(133, { x: left.x + 4, y: left.y, z: left.z });
   put(362, { x: right.x - 4, y: right.y, z: right.z });
   put(263, { x: right.x + 4, y: right.y, z: right.z });
-  put(1, proj(0, 28, 22));
+  const nose = proj(0, 28, 22);
+  put(1, nose);
   put(10, proj(0, -70, 4));
+  face.meta = { nose, left, right, proj, d };
   return face;
 }
 
@@ -318,6 +321,31 @@ test('estimatePose recovers signed yaw from synthetic landmarks', () => {
   }
 });
 
+test('estimatePose follows the MediaPipe z convention and nose-offset sign', () => {
+  const front = makeFace({ yaw: 0 });
+  const eyeZ = (front[33].z + front[263].z) / 2;
+  assert.ok(front[1].z < eyeZ, 'nose must be closer than the eyes');
+  for (const deg of [-12, 12]) {
+    const face = makeFace({ yaw: deg * DEG });
+    const pose = estimatePose(face, 640, 480);
+    const closer = face[33].z < face[263].z ? face[33] : face[263];
+    const farther = closer === face[33] ? face[263] : face[33];
+    assert.ok(closer.z < farther.z);
+    const box = face.meta.proj(0, -70, 0.48 * 90);
+    const noseShift = face.meta.nose.x - 320;
+    const boxShift = box.x - 320;
+    assert.equal(Math.sign(noseShift), Math.sign(boxShift));
+    assert.equal(Math.sign(pose.yaw), Math.sign(deg));
+    assert.equal(Math.sign(pose.yaw), Math.sign(pose.noseOffset));
+    const stripped = [];
+    for (const index of [1, 10, 33, 133, 362, 263]) {
+      stripped[index] = { x: face[index].x, y: face[index].y };
+    }
+    const fallback = estimatePose(stripped, 640, 480);
+    assert.equal(Math.sign(fallback.yaw), Math.sign(pose.yaw));
+  }
+});
+
 test('head-turn lock accepts a protruding cube and stays silent until then', () => {
   const scan = createScan();
   const states = runScan(scan, yawSweep({ h: 0.48 }));
@@ -465,6 +493,71 @@ test('lock requires fresh evidence and drops on a competing target', () => {
     now: 2000,
   });
   assert.equal(last.state, 'scan');
+});
+
+function raggedHair(background) {
+  const pixels = new Uint8ClampedArray(192 * 144 * 4);
+  for (let i = 0; i < 192 * 144; i++) pixels.set([background, background, background, 255], i * 4);
+  for (let y = 48; y < 86; y++) {
+    for (let x = 74; x < 120; x++) {
+      const nx = (x - 96) / 18,
+        ny = (y - 66) / 16;
+      const jag = 0.18 * Math.sin(x * 0.9) + 0.12 * Math.cos(y * 1.3) + 0.08 * Math.sin((x + y) * 0.7);
+      if (nx * nx + ny * ny < 1 + jag) {
+        const shade = 18 + ((x * 3 + y) % 7);
+        pixels.set([shade, shade, shade, 255], (y * 192 + x) * 4);
+      }
+    }
+  }
+  return pixels;
+}
+
+test('protruding ragged hair is measured on 170 and 110 backgrounds', () => {
+  for (const background of [170, 110]) {
+    const candidate = proposeCandidates(raggedHair(background), -0.71).candidates[0];
+    assert.ok(candidate, `hair proposal missing on ${background}`);
+    const scan = createScan();
+    let last;
+    let time = 0;
+    for (let deg = -12; deg <= 12; deg += 3) {
+      const yaw = deg * DEG;
+      last = updateScan(scan, {
+        pose: poseAt(yaw),
+        candidates: [
+          {
+            x: 0.48 * Math.tan(yaw),
+            y: -1.3,
+            width: candidate.width,
+            height: candidate.height,
+            score: candidate.score,
+            shape: candidate.shape,
+            origin: candidate.origin,
+          },
+        ],
+        now: time,
+      });
+      time += 100;
+    }
+    last = updateScan(scan, {
+      pose: poseAt(0),
+      candidates: [
+        {
+          x: 0,
+          y: -1.3,
+          width: candidate.width,
+          height: candidate.height,
+          score: candidate.score,
+          shape: candidate.shape,
+          origin: candidate.origin,
+        },
+      ],
+      now: time,
+    });
+    console.log(
+      `ragged-hair bg=${background} score=${candidate.score.toFixed(3)} corners=${candidate.shape.corners} straight=${candidate.shape.straight.toFixed(2)} fill=${candidate.shape.fill.toFixed(2)} lock=${last.state} reject=${last.debug.reject}`
+    );
+    assert.ok(candidate.score > 0.74, `expected measurable hair score, got ${candidate.score}`);
+  }
 });
 
 test('yaw correction uses fitted protrusion for front-facing centering', () => {
