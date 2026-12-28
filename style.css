@@ -94,7 +94,10 @@ canvas {
 }
 .readout[data-state='uncertain'],
 .readout[data-state='left'],
-.readout[data-state='right'] {
+.readout[data-state='right'],
+.readout[data-state='scan'],
+.readout[data-state='front'],
+.readout[data-state='unidentified'] {
   background: #fff0cd;
   color: #684504;
 }

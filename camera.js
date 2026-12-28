@@ -7,6 +7,7 @@ async function loadModel() {
     baseOptions: { modelAssetPath: new URL('face_landmarker.task', vendor).href, delegate: 'CPU' },
     runningMode: 'VIDEO',
     numFaces: 1,
+    outputFacialTransformationMatrixes: true,
   });
 }
 
@@ -20,6 +21,7 @@ export function createCamera(video, detect, render) {
 
   function stop(state = 'off') {
     if (session) cancelAnimationFrame(session.frame);
+    if (session) detect.reset?.(session.history);
     session = null;
     release(video.srcObject);
     video.pause();
@@ -38,8 +40,10 @@ export function createCamera(video, detect, render) {
         lastTime = now;
         lastFrame = video.currentTime;
         try {
-          const [face] = model.detectForVideo(video, now).faceLandmarks;
-          const { state, tracking } = detect(video, face, current.history, now);
+          const result = model.detectForVideo(video, now);
+          const [face] = result.faceLandmarks;
+          const matrix = result.facialTransformationMatrixes?.[0];
+          const { state, tracking } = detect(video, face, current.history, now, { matrix });
           render(state, tracking);
         } catch (error) {
           modelPromise = null;
@@ -55,6 +59,8 @@ export function createCamera(video, detect, render) {
         // Never leave a previous alignment visible on a frozen camera feed.
         stalled = true;
         current.history.length = 0;
+        current.history.session = null;
+        detect.reset?.(current.history);
         render('stalled');
       }
       current.frame = requestAnimationFrame(frame);

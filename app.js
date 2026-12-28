@@ -13,6 +13,21 @@ const copy = {
   modelwait: ['⋯', 'טוען את המודל', 'Loading the model'],
   face: ['◎', 'הבט ישר למצלמה', 'Look straight at the camera'],
   stalled: ['⋯', 'ממתין לתמונה מהמצלמה', 'Waiting for camera frames'],
+  scan: [
+    '↻',
+    'סובבו לאט את הראש מעט ימינה ושמאלה — בלי להזיז את התפילין',
+    "Slowly turn your head a little left and right — don't move the tefillin",
+  ],
+  front: [
+    '◎',
+    'חזרו להביט ישר והחזיקו את הראש יציב למרכוז',
+    'Face front and hold still for centering',
+  ],
+  unidentified: [
+    '?',
+    'לא ניתן לזהות את הבית. נסו שוב עם תאורה אחידה, שתי העיניים והבית במלואם, וסובבו לאט את הראש',
+    "Can't identify the box. Retry with even light, both eyes and the whole box in view, then slowly turn your head",
+  ],
   uncertain: [
     '?',
     'אין ודאות. הבט ישר וודא ששתי העיניים וכל הבית בתמונה',
@@ -64,7 +79,8 @@ function render(state, tracking) {
     guide.height = video.videoHeight;
     stage.style.aspectRatio = guide.width + ' / ' + guide.height;
   }
-  draw(tracking, state);
+  const outlined = state === 'front' || state === 'left' || state === 'right' || state === 'aligned';
+  draw(outlined ? tracking : null, state);
   show(state);
 }
 

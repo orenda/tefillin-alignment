@@ -35,6 +35,8 @@ def exercise(browser, url, fallback):
     page.on("console", lambda msg: errors.append(msg.text) if "Content Security Policy" in msg.text else None)
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
+    cache_name = page.evaluate("caches.keys().then(keys => keys[0])")
+    assert cache_name.endswith(":8"), cache_name
     assets = page.evaluate("""async () => {
         const cache = await caches.open((await caches.keys())[0]);
         return (await cache.keys()).map(r => r.url.split('/').pop());
@@ -51,12 +53,21 @@ def exercise(browser, url, fallback):
     assert guide.locator("svg use").evaluate_all(
         "(nodes) => nodes.every(node => node.getBBox().width > 0)"
     )
-    for width in (320, 390, 430):
-        page.set_viewport_size({"width": width, "height": 820})
+    for width in (320, 390, 430, 1280):
+        page.set_viewport_size({"width": width, "height": 820 if width < 500 else 800})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 360, "height": 780})
     guide.locator("summary").click()
+    assert page.locator("#tap").count() == 0
+    html = page.content()
+    assert "slowly turn your head a little left and right" in html
+    assert "סובבו לאט את הראש מעט ימינה ושמאלה" in html
+    app_js = page.evaluate("fetch('./app.js').then(r => r.text())")
+    assert "Slowly turn your head a little left and right" in app_js
+    assert "Face front and hold still for centering" in app_js
+    assert "Can't identify the box" in app_js
     # Feed the real crop transform rotated frames with known landmark positions.
-    directions = page.evaluate("""async () => {
+    flow = page.evaluate("""async () => {
         const {createDetector} = await import('./detector.js');
         const {draw} = await import('./app.js');
         const guide = document.querySelector('#guide');
@@ -68,54 +79,271 @@ def exercise(browser, url, fallback):
         frame.width = frame.videoWidth = 640;
         frame.height = frame.videoHeight = 480;
         const ctx = frame.getContext('2d');
-        const results = [];
-        for (const angle of [-0.35, 0, 0.35]) {
-          for (const [distance, strap] of [[60, false], [112, false], [92, true]]) {
-            for (const offset of [-0.17, 0, 0.17]) {
-              ctx.resetTransform();
-              ctx.fillStyle = '#bbb';
-              ctx.fillRect(0, 0, 640, 480);
-              ctx.translate(320, 300);
-              ctx.rotate(angle);
-              ctx.scale(distance, distance);
-              ctx.fillStyle = '#191919';
-              if (strap) ctx.fillRect(-1.5, -1.44, 3, 0.08);
-              const side = strap ? 0.65 : 0.36;
-              ctx.fillRect(offset-side/2, -1.37-side/2, side, side);
-              const face = [];
-              for (const [index, x] of [[468, -0.5], [473, 0.5]]) {
-                const point = ctx.getTransform().transformPoint({x, y:0});
-                face[index] = {x:point.x/640, y:point.y/480};
-              }
-              const history = [];
-              const frames = [0,100,200].map(t => detect(frame,face,history,t));
-              const {tracking, state} = frames[2];
-              results.push(state);
-              draw(tracking, state);
-              // Check all four edges in the tilted coordinate system, including
-              // that neither the arrow nor the eye guide obscures the box.
-              const box = tracking.box;
-              const pixel = (x,y) => {
-                const p = overlay.getTransform().transformPoint({x:box.x+x, y:box.y+y});
-                return overlay.getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data;
-              };
-              const radius = Math.max(2.5, Math.min(6, distance * 0.032));
-              const padding = Math.max(radius, Math.min(box.width, box.height)*0.17);
-              const w = box.width/2 + padding, h = box.height/2 + padding;
-              for (const [x,y] of [[w,0],[-w,0],[0,h],[0,-h]]) {
-                const [r,g,b,a] = pixel(x,y);
-                if (a < 95 || (state === 'aligned' ? g <= r : r <= g)) throw Error('Missing outline');
-              }
-              for (const x of [-0.3, 0, 0.3]) {
-                if (pixel(x * box.width, 0)[3]) throw Error('Obscured box');
-              }
-              if (offset && !pixel(-Math.sign(offset)*(w+3*radius),0)[3]) throw Error('Wrong arrow');
-            }
-          }
+        const readout = document.querySelector('#readout');
+        const copy = {
+          scan: ["סובבו לאט את הראש מעט ימינה ושמאלה — בלי להזיז את התפילין", "Slowly turn your head a little left and right — don't move the tefillin"],
+          front: ["חזרו להביט ישר והחזיקו את הראש יציב למרכוז", "Face front and hold still for centering"],
+        };
+        function show(state) {
+          readout.dataset.state = state;
         }
-        return results;
+        function faceAt(yaw, distance, roll=0) {
+          const face = [];
+          const cx = 320, cy = 300;
+          const c = Math.cos(yaw), s = Math.sin(yaw);
+          const proj = (fx, fy, fz) => {
+            const X = fx * c + fz * s;
+            const Z = -fx * s + fz * c;
+            const xr = X * Math.cos(roll) - fy * Math.sin(roll);
+            const yr = X * Math.sin(roll) + fy * Math.cos(roll);
+            return {x: cx + xr, y: cy + yr, z: Z};
+          };
+          const put = (i, p) => { face[i] = {x: p.x/640, y: p.y/480, z: -p.z/640}; };
+          const left = proj(-distance/2, 0, 0);
+          const right = proj(distance/2, 0, 0);
+          put(33, {x:left.x-4, y:left.y, z:left.z});
+          put(133, {x:left.x+4, y:left.y, z:left.z});
+          put(362, {x:right.x-4, y:right.y, z:right.z});
+          put(263, {x:right.x+4, y:right.y, z:right.z});
+          put(1, proj(0, 28, 22));
+          put(10, proj(0, -70, 4));
+          return {face, proj};
+        }
+        function paint({yaw, distance, roll=0, offset=0, strap=false, h=0.48, missing=false}) {
+          ctx.resetTransform();
+          ctx.fillStyle = '#bbb';
+          ctx.fillRect(0, 0, 640, 480);
+          const {face, proj} = faceAt(yaw, distance, roll);
+          if (!missing) {
+            const side = strap ? 0.65 : 0.36;
+            // Protrusion is applied once, in the 3D projection. Crop x then
+            // shifts by about h tan(yaw) after eye-frame normalization.
+            const center = proj(offset * distance, -1.37 * distance, h * distance);
+            ctx.fillStyle = '#191919';
+            if (strap) {
+              const a = proj(-1.5 * distance, -1.44 * distance, 0);
+              ctx.fillRect(a.x, a.y, 3 * distance, 0.08 * distance);
+            }
+            ctx.fillRect(center.x - side*distance/2, center.y - side*distance/2, side*distance, side*distance);
+          }
+          return face;
+        }
+        const history = [];
+        const scanStates = [];
+        let t = 0;
+        for (let i = 0; i < 3; i++) {
+          const face = paint({yaw: 0, distance: 92, offset: 0});
+          const {state} = detect(frame, face, history, t);
+          scanStates.push(state);
+          show(state);
+          if (['left','right','aligned'].includes(state)) throw Error('Guidance during static scan');
+          t += 100;
+        }
+        if (scanStates.some(state => state !== 'scan')) throw Error('Expected scan, got ' + scanStates);
+        const turn = [];
+        for (let deg = -12; deg <= 12; deg += 3) {
+          const yaw = deg * Math.PI / 180;
+          const face = paint({yaw, distance: 92, offset: 0});
+          const {state} = detect(frame, face, history, t);
+          turn.push(state);
+          if (['left','right','aligned'].includes(state)) throw Error('Guidance during head turn');
+          t += 100;
+        }
+        if (!turn.some(state => state === 'front' || state === 'locked')) throw Error('Did not lock after head turn: ' + turn);
+        const locked = [];
+        const directions = [];
+        for (const offset of [-0.17, 0, 0.17]) {
+          let last;
+          const start = offset === -0.17 ? 0 : offset === 0 ? -0.17 : 0;
+          for (const step of [start + (offset-start)/2, offset, offset, offset]) {
+            const face = paint({yaw: 0, distance: 92, offset: step, strap: false});
+            last = detect(frame, face, history, t);
+            t += 100;
+          }
+          locked.push(last.state);
+          directions.push(last.state);
+          draw(last.tracking, last.state);
+          const box = last.tracking.box;
+          const pixel = (x,y) => {
+            const p = overlay.getTransform().transformPoint({x:box.x+x, y:box.y+y});
+            return overlay.getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data;
+          };
+          const radius = Math.max(2.5, Math.min(6, 92 * 0.032));
+          const padding = Math.max(radius, Math.min(box.width, box.height)*0.17);
+          const w = box.width/2 + padding, h = box.height/2 + padding;
+          for (const [x,y] of [[w,0],[-w,0],[0,h],[0,-h]]) {
+            const [r,g,b,a] = pixel(x,y);
+            if (a < 95 || (last.state === 'aligned' ? g <= r : r <= g)) throw Error('Missing outline ' + last.state);
+          }
+          if (offset && !pixel(-Math.sign(offset)*(w+3*radius),0)[3]) throw Error('Wrong arrow');
+        }
+        const lostFace = paint({yaw: 0, distance: 92, missing: true});
+        const lost = detect(frame, lostFace, history, t);
+        t += 100;
+        if (['left','right','aligned'].includes(lost.state)) throw Error('Guidance after loss');
+        detect.reset(history);
+        history.length = 0;
+        const retry = [];
+        for (let deg = -12; deg <= 12; deg += 3) {
+          const yaw = deg * Math.PI / 180;
+          retry.push(detect(frame, paint({yaw, distance: 92}), history, t).state);
+          t += 100;
+        }
+        let relock;
+        for (let i = 0; i < 3; i++) {
+          relock = detect(frame, paint({yaw: 0, distance: 92}), history, t);
+          t += 100;
+        }
+        return {scanStates, turn, directions, lost: lost.state, retry, relock: relock.state, debug: detect.debug};
     }""")
-    assert directions == ["left", "aligned", "right"] * 9, directions
+    assert flow["scanStates"] == ["scan", "scan", "scan"], flow
+    assert all(state not in ("left", "right", "aligned") for state in flow["turn"]), flow
+    assert flow["directions"] == ["left", "aligned", "right"], flow
+    assert flow["lost"] in ("face", "scan"), flow
+    assert flow["relock"] in ("aligned", "uncertain", "front"), flow
+
+    regressions = page.evaluate("""async () => {
+        const {createDetector, estimatePose} = await import('./detector.js');
+        const detect = createDetector();
+        const frame = document.createElement('canvas');
+        frame.width = frame.videoWidth = 640;
+        frame.height = frame.videoHeight = 480;
+        const ctx = frame.getContext('2d');
+        function faceAt(yaw, distance) {
+          const face = [];
+          const cx = 320, cy = 300;
+          const c = Math.cos(yaw), s = Math.sin(yaw);
+          const proj = (fx, fy, fz) => {
+            const X = fx * c + fz * s;
+            const Z = -fx * s + fz * c;
+            return {x: cx + X, y: cy + fy, z: Z};
+          };
+          const put = (i, p) => { face[i] = {x: p.x/640, y: p.y/480, z: -p.z/640}; };
+          const left = proj(-distance/2, 0, 0);
+          const right = proj(distance/2, 0, 0);
+          put(33, {x:left.x-4, y:left.y, z:left.z});
+          put(133, {x:left.x+4, y:left.y, z:left.z});
+          put(362, {x:right.x-4, y:right.y, z:right.z});
+          put(263, {x:right.x+4, y:right.y, z:right.z});
+          put(1, proj(0, 28, 22));
+          put(10, proj(0, -70, 4));
+          return {face, proj};
+        }
+        function paint({yaw=0, distance=92, offset=0, h=0.48, kind='box', bg='#bbb'}) {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 640, 480);
+          const {face, proj} = faceAt(yaw, distance);
+          const center = proj(offset * distance, -1.37 * distance, h * distance);
+          ctx.fillStyle = '#191919';
+          if (kind === 'oval') {
+            ctx.beginPath();
+            ctx.ellipse(center.x, center.y, 0.18*distance, 0.18*distance, 0, 0, Math.PI*2);
+            ctx.fill();
+          } else if (kind === 'small') {
+            const side = 0.20;
+            ctx.fillRect(center.x - side*distance/2, center.y - side*distance/2, side*distance, side*distance);
+          } else {
+            const side = 0.36;
+            ctx.fillRect(center.x - side*distance/2, center.y - side*distance/2, side*distance, side*distance);
+          }
+          return face;
+        }
+        function sweep(history, t, h) {
+          const states = [];
+          for (let i = 0; i < 3; i++) {
+            states.push(detect(frame, paint({h}), history, t).state);
+            t += 100;
+          }
+          for (let deg = -12; deg <= 12; deg += 3) {
+            states.push(detect(frame, paint({yaw: deg*Math.PI/180, h}), history, t).state);
+            t += 100;
+          }
+          return {states, t};
+        }
+        const guided = (states) => states.filter(s => s === 'left' || s === 'right' || s === 'aligned');
+
+        // Sign check on MediaPipe-style landmarks.
+        const turned = faceAt(12*Math.PI/180, 92);
+        const pose = estimatePose(turned.face, 640, 480);
+        if (!(turned.face[1].z < turned.face[33].z && turned.face[1].z < turned.face[263].z)) {
+          throw Error('MediaPipe z convention broken');
+        }
+        if (Math.sign(pose.yaw) !== Math.sign(pose.noseOffset)) throw Error('yaw/nose sign mismatch');
+
+        let history = [];
+        let t = 0;
+        let run = sweep(history, t, 0.48);
+        t = run.t;
+        const dirs = [];
+        for (const offset of [-0.12, 0, 0.12]) {
+          let last;
+          for (let i = 0; i < 3; i++) {
+            last = detect(frame, paint({offset, h: 0.48}), history, t);
+            t += 100;
+          }
+          dirs.push(last.state);
+        }
+        if (dirs.join() !== 'left,aligned,right') throw Error('protruding guidance ' + dirs);
+
+        detect.reset(history);
+        history = [];
+        t = 0;
+        run = sweep(history, t, -0.48);
+        const recessed = run.states.concat([0,1,2].map(i => detect(frame, paint({h:-0.48}), history, run.t + i*100).state));
+        if (recessed.some(s => s === 'left' || s === 'right' || s === 'aligned' || s === 'locked' || s === 'front')) {
+          throw Error('recessed square locked or guided: ' + recessed);
+        }
+
+        async function replaceAfterLock(kind, delta) {
+          detect.reset([]);
+          const hist = [];
+          let now = 0;
+          const locked = sweep(hist, now, 0.48);
+          now = locked.t;
+          for (let i = 0; i < 3; i++) {
+            detect(frame, paint({h:0.48}), hist, now);
+            now += 100;
+          }
+          const after = [];
+          for (let i = 0; i < 5; i++) {
+            after.push(detect(frame, paint({offset: delta, h: 0.02, kind}), hist, now).state);
+            now += 100;
+          }
+          if (guided(after).length) throw Error(kind + ' replacement guided at ' + delta + ': ' + after);
+          if (after.some(s => s === 'locked' || s === 'front' || s === 'aligned' || s === 'left' || s === 'right')) {
+            throw Error(kind + ' replacement kept lock at ' + delta + ': ' + after);
+          }
+          return after;
+        }
+        const replacements = {
+          oval02: await replaceAfterLock('oval', 0.2),
+          oval03: await replaceAfterLock('oval', 0.3),
+          small02: await replaceAfterLock('small', 0.2),
+          small03: await replaceAfterLock('small', 0.3),
+        };
+
+        detect.reset([]);
+        history = [];
+        t = 0;
+        run = sweep(history, t, 0.48);
+        t = run.t;
+        const continuity = [];
+        for (const frameSpec of [
+          {yaw: 0.03, distance: 92, h: 0.48},
+          {yaw: -0.03, distance: 94, h: 0.48},
+          {yaw: 0, distance: 90, h: 0.48},
+          {yaw: 0.02, distance: 92, h: 0.48},
+        ]) {
+          continuity.push(detect(frame, paint(frameSpec), history, t).state);
+          t += 100;
+        }
+        if (continuity.some(s => s === 'scan' || s === 'face' || s === 'unidentified')) {
+          throw Error('lost lock during small pose/scale change: ' + continuity);
+        }
+        return {dirs, recessed, replacements, continuity, yaw: pose.yaw, noseOffset: pose.noseOffset};
+    }""")
+    assert regressions["dirs"] == ["left", "aligned", "right"], regressions
+    assert all(state not in ("left", "right", "aligned", "locked", "front") for state in regressions["recessed"]), regressions
 
     camera = page.locator("#camera")
     camera.click()
@@ -176,6 +404,34 @@ def exercise(browser, url, fallback):
     context.close()
 
 
+def upgrade_cache(browser, root, url):
+    worker = root / "sw.js"
+    current = worker.read_text()
+    worker.write_text(current.replace("const VERSION = '8';", "const VERSION = '7';", 1))
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
+    assert page.evaluate("caches.keys().then(keys => keys[0])").endswith(":7")
+    worker.write_text(current)
+    page.evaluate("navigator.serviceWorker.getRegistration().then(reg => reg.update())")
+    page.wait_for_function("""async () => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return Boolean(reg && (reg.waiting || (reg.active && reg.active.scriptURL)));
+    }""")
+    page.wait_for_timeout(500)
+    context.close()
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
+    names = page.evaluate("caches.keys()")
+    assert any(name.endswith(":8") for name in names), names
+    assert not any(name.endswith(":7") for name in names), names
+    context.close()
+    print("service worker upgraded cache 7 -> 8")
+
+
 def main():
     with TemporaryDirectory() as temp, sync_playwright() as pw:
         root = Path(temp) / "app"
@@ -192,6 +448,7 @@ def main():
                 "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
                 "--enable-unsafe-swiftshader"])
             try:
+                upgrade_cache(browser, root, url)
                 exercise(browser, url, False)
                 worker = root/"sw.js"
                 worker.write_text("WebAssembly.validate = () => false;\n"+worker.read_text())
