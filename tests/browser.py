@@ -5,12 +5,20 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 from threading import Thread
-from urllib.parse import parse_qs, urlsplit
+from time import sleep
+from urllib.parse import parse_qs, quote, urlsplit
+from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://orenda.github.io/tefillin-alignment/"
+# Public Commons still already listed in handoff/evidence/photos.json (id 40).
+PUBLIC_FACE = (
+    "https://commons.wikimedia.org/wiki/Special:FilePath/"
+    + quote("הרב_אריאל_פרג'ון_בשיחה_בישיבת_תורת_החיים.jpg")
+    + "?width=640"
+)
 
 
 class Server(SimpleHTTPRequestHandler):
@@ -36,7 +44,7 @@ def exercise(browser, url, fallback):
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
     cache_name = page.evaluate("caches.keys().then(keys => keys[0])")
-    assert cache_name.endswith(":8"), cache_name
+    assert cache_name.endswith(":9"), cache_name
     assets = page.evaluate("""async () => {
         const cache = await caches.open((await caches.keys())[0]);
         return (await cache.keys()).map(r => r.url.split('/').pop());
@@ -44,6 +52,10 @@ def exercise(browser, url, fallback):
     engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
     assert sorted(a for a in assets if a.startswith("vision_wasm")) == [engine+".js", engine+".wasm"]
     assert "face_landmarker.task" in assets
+
+    scan_overlay(page, url, fallback)
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
 
     context.set_offline(True)
     assert page.goto(url+"?private=1#ignore").from_service_worker
@@ -404,15 +416,126 @@ def exercise(browser, url, fallback):
     context.close()
 
 
+def overlay_stats(page):
+    return page.evaluate("""() => {
+        const guide = document.querySelector('#guide');
+        const state = document.querySelector('#readout').dataset.state;
+        const width = guide.width, height = guide.height;
+        if (!width || !height) return {state, painted: 0, green: 0, yellow: 0, bw: 0, bh: 0};
+        const data = guide.getContext('2d').getImageData(0, 0, width, height).data;
+        let painted = 0, green = 0, yellow = 0;
+        let minx = width, miny = height, maxx = -1, maxy = -1;
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const i = (y * width + x) * 4;
+            const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+            if (a <= 20) continue;
+            painted++;
+            if (x < minx) minx = x;
+            if (y < miny) miny = y;
+            if (x > maxx) maxx = x;
+            if (y > maxy) maxy = y;
+            if (g > 200 && r < 180 && b > 140 && g > r + 30) green++;
+            if (r > 220 && g > 180 && b < 160 && r > b + 40) yellow++;
+          }
+        }
+        return {
+          state, painted, green, yellow,
+          bw: maxx >= 0 ? maxx - minx + 1 : 0,
+          bh: maxy >= 0 ? maxy - miny + 1 : 0,
+        };
+    }""")
+
+
+def assert_scan_feedback(stats, label):
+    assert stats["state"] in ("scan", "unidentified"), (label, stats)
+    assert stats["painted"] > 0, (label, "missing eye-marker pixels", stats)
+    assert stats["green"] == 0 and stats["yellow"] == 0, (label, "green or arrow pixels", stats)
+    # Eye midpoint dot plus center line stay thin; a box outline is much wider.
+    assert stats["bw"] <= 18 and stats["bh"] >= 20, (label, "overlay is not the eye line", stats)
+
+
+def feed_face(page, kind):
+    page.evaluate("""async (kind) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 480;
+        const ctx = canvas.getContext('2d');
+        let img = null;
+        if (kind === 'public') {
+          const blob = await fetch('./public-face.jpg').then((response) => {
+            if (!response.ok) throw Error('public face missing');
+            return response.blob();
+          });
+          img = await createImageBitmap(blob);
+        }
+        const paint = () => {
+          if (img) {
+            ctx.fillStyle = '#777';
+            ctx.fillRect(0, 0, 640, 480);
+            const scale = Math.min(640 / img.width, 480 / img.height);
+            const w = img.width * scale, h = img.height * scale;
+            ctx.drawImage(img, (640 - w) / 2, (480 - h) / 2, w, h);
+            return;
+          }
+          // Minimal synthetic face the bundled landmarker accepts. The gray
+          // rectangle paint used by the detector tests is not a face.
+          ctx.fillStyle = '#bbb';
+          ctx.fillRect(0, 0, 640, 480);
+          ctx.fillStyle = '#d2b48c';
+          ctx.beginPath();
+          ctx.ellipse(320, 260, 90, 120, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#222';
+          ctx.beginPath();
+          ctx.arc(290, 240, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(350, 240, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(287, 168, 66, 28);
+        };
+        paint();
+        const stream = canvas.captureStream(12);
+        window.__scanFeed = {stream, timer: setInterval(paint, 80)};
+        navigator.mediaDevices.getUserMedia = async () => stream;
+    }""", kind)
+
+
+def scan_overlay(page, url, fallback):
+    engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
+    for kind in ("synthetic", "public"):
+        page.goto(url)
+        page.wait_for_selector('#offline[data-state="ready"]')
+        feed_face(page, kind)
+        page.locator("#camera").click()
+        page.wait_for_selector('#readout[data-state="scan"]', timeout=15000)
+        page.wait_for_timeout(300)
+        scan = overlay_stats(page)
+        assert_scan_feedback(scan, f"{engine} {kind} scan")
+        page.wait_for_selector('#readout[data-state="unidentified"]', timeout=15000)
+        unidentified = overlay_stats(page)
+        assert_scan_feedback(unidentified, f"{engine} {kind} unidentified")
+        page.locator("#camera").click()
+        page.evaluate("""() => {
+            const feed = window.__scanFeed;
+            if (feed) {
+              clearInterval(feed.timer);
+              feed.stream.getTracks().forEach(track => track.stop());
+            }
+        }""")
+        print(engine, kind, "scan overlay", scan, "unidentified overlay", unidentified)
+
+
 def upgrade_cache(browser, root, url):
     worker = root / "sw.js"
     current = worker.read_text()
-    worker.write_text(current.replace("const VERSION = '8';", "const VERSION = '7';", 1))
+    worker.write_text(current.replace("const VERSION = '9';", "const VERSION = '8';", 1))
     context = browser.new_context()
     page = context.new_page()
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
-    assert page.evaluate("caches.keys().then(keys => keys[0])").endswith(":7")
+    assert page.evaluate("caches.keys().then(keys => keys[0])").endswith(":8")
     worker.write_text(current)
     page.evaluate("navigator.serviceWorker.getRegistration().then(reg => reg.update())")
     page.wait_for_function("""async () => {
@@ -426,10 +549,10 @@ def upgrade_cache(browser, root, url):
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
     names = page.evaluate("caches.keys()")
-    assert any(name.endswith(":8") for name in names), names
-    assert not any(name.endswith(":7") for name in names), names
+    assert any(name.endswith(":9") for name in names), names
+    assert not any(name.endswith(":8") for name in names), names
     context.close()
-    print("service worker upgraded cache 7 -> 8")
+    print("service worker upgraded cache 8 -> 9")
 
 
 def main():
@@ -440,6 +563,23 @@ def main():
             (root/name).write_bytes((ROOT/name).read_bytes())
         for name in ["icons", "vendor"]:
             copytree(ROOT/name, root/name)
+        face = root / "public-face.jpg"
+        request = Request(PUBLIC_FACE, headers={"User-Agent": "tefillin-alignment-tests/1.0"})
+        last_error = None
+        for _ in range(4):
+            try:
+                with urlopen(request, timeout=60) as response:
+                    data = response.read()
+                if data[:3] != b"\xff\xd8\xff":
+                    raise ValueError("public face download was not a JPEG")
+                face.write_bytes(data)
+                last_error = None
+                break
+            except Exception as error:
+                last_error = error
+                sleep(2)
+        if last_error:
+            raise last_error
         handler = partial(Server, directory=temp)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             Thread(target=server.serve_forever, daemon=True).start()

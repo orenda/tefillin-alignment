@@ -79,8 +79,7 @@ function render(state, tracking) {
     guide.height = video.videoHeight;
     stage.style.aspectRatio = guide.width + ' / ' + guide.height;
   }
-  const outlined = state === 'front' || state === 'left' || state === 'right' || state === 'aligned';
-  draw(outlined ? tracking : null, state);
+  draw(tracking, state);
   show(state);
 }
 
