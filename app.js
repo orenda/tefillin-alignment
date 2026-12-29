@@ -13,6 +13,16 @@ const copy = {
   modelwait: ['⋯', 'טוען את המודל', 'Loading the model'],
   face: ['◎', 'הבט ישר למצלמה', 'Look straight at the camera'],
   stalled: ['⋯', 'ממתין לתמונה מהמצלמה', 'Waiting for camera frames'],
+  checking: [
+    '⋯',
+    'בודק. המסגרת המקווקוות זמנית ואינה הנחיית מרכוז',
+    'Checking. The dashed outline is provisional, not centering guidance.',
+  ],
+  unidentified: [
+    '?',
+    'לא ניתן לזהות את הבית. אפשר לסובב מעט את הראש אם יש כמה כתמים כהים',
+    'Cannot identify the box. You may turn your head a little if several dark patches appear.',
+  ],
   uncertain: [
     '?',
     'אין ודאות. הבט ישר וודא ששתי העיניים וכל הבית בתמונה',
@@ -72,7 +82,7 @@ export function draw(t, state) {
   ctx.resetTransform();
   ctx.clearRect(0, 0, guide.width, guide.height);
   if (!t) return;
-  const { m, u, v, d, top, box } = t,
+  const { m, u, v, d, top, box, provisional } = t,
     radius = Math.max(2.5, Math.min(6, d * 0.032));
   // Draw in the eye frame, with the origin between the eyes and x along the eye line.
   ctx.setTransform(u.x, u.y, v.x, v.y, m.x, m.y);
@@ -95,13 +105,20 @@ export function draw(t, state) {
   if (!box) return;
 
   // Leave the detected patch visible. The box and arrow follow the head tilt.
-  const color = { aligned: '#76ffae', left: '#ffdf71', right: '#ffdf71' }[state] ?? '#f4fff7';
+  // Provisional outlines stay cyan and dashed. Green and arrows wait for
+  // verified identity, so a first V6 proposal cannot look like guidance.
+  const verified = !provisional && (state === 'aligned' || state === 'left' || state === 'right');
+  const color = verified
+    ? { aligned: '#76ffae', left: '#ffdf71', right: '#ffdf71' }[state]
+    : '#7ec8e3';
   const halfWidth = box.width / 2 + padding;
   const halfHeight = box.height / 2 + padding;
   ctx.strokeStyle = ctx.fillStyle = color;
   ctx.lineWidth = Math.max(2, radius * 0.63);
+  if (!verified) ctx.setLineDash([radius * 1.2, radius * 0.8]);
   ctx.strokeRect(box.x - halfWidth, box.y - halfHeight, 2 * halfWidth, 2 * halfHeight);
-  if (state !== 'left' && state !== 'right') return;
+  ctx.setLineDash([]);
+  if (!verified || (state !== 'left' && state !== 'right')) return;
 
   // Point toward the midline in camera coordinates. CSS mirrors the whole guide.
   const direction = -Math.sign(box.x);

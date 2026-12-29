@@ -93,6 +93,8 @@ canvas {
   color: #0f5b36;
 }
 .readout[data-state='uncertain'],
+.readout[data-state='checking'],
+.readout[data-state='unidentified'],
 .readout[data-state='left'],
 .readout[data-state='right'] {
   background: #fff0cd;

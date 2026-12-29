@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { eyeFrame, findBox, decision } from '../detector.js';
+import { eyeFrame, findBox, decision, proposeBox } from '../detector.js';
 
 function scene(rectangles, background = 170) {
   const pixels = new Uint8ClampedArray(192 * 144 * 4);
@@ -177,4 +177,131 @@ test('strongly turned faces do not receive centering advice', () => {
     face[1].x = x;
     assert.equal(eyeFrame(face, 200, 200), null);
   }
+});
+
+function ellipseScene(cx, cy, rx, ry, shade = 20, background = 170) {
+  const pixels = scene([], background);
+  for (let row = Math.floor(cy - ry); row <= Math.ceil(cy + ry); row++) {
+    for (let col = Math.floor(cx - rx); col <= Math.ceil(cx + rx); col++) {
+      const dx = (col - cx) / rx,
+        dy = (row - cy) / ry;
+      if (dx * dx + dy * dy > 1) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      pixels.set([shade + noise, shade + noise, shade + noise, 255], (row * 192 + col) * 4);
+    }
+  }
+  return pixels;
+}
+
+function hardRaster(draw, shade = 20, background = 170) {
+  const pixels = new Uint8ClampedArray(192 * 144 * 4);
+  for (let y = 0; y < 144; y++) {
+    for (let x = 0; x < 192; x++) {
+      const value = draw(x, y) ? shade : background;
+      pixels.set([value, value, value, 255], 4 * (192 * y + x));
+    }
+  }
+  return pixels;
+}
+
+function lockedState(pixels) {
+  const result = findBox(pixels, -0.71);
+  const history = [];
+  const states = [0, 100, 200].map((time) => decision(history, result, time));
+  return { result, last: states[2] };
+}
+
+test('V6 still proposes a centered oval, but verification withholds guidance', () => {
+  const oval = ellipseScene(96, 62, 15, 11);
+  assert.ok(proposeBox(oval, -0.71).box);
+  const { result, last } = lockedState(oval);
+  assert.equal(Boolean(result.box), false);
+  assert.ok(['uncertain', 'unidentified'].includes(result.state));
+  assert.ok(['uncertain', 'unidentified'].includes(last));
+});
+
+test('centered oval, dome, hair-like ellipse and strap never acquire guidance', () => {
+  const negatives = {
+    round: ellipseScene(96, 62, 13, 13),
+    oval: ellipseScene(96, 62, 15, 11),
+    largeOval: ellipseScene(93, 60, 29, 22),
+    hair: ellipseScene(96, 62, 18, 10, 25),
+    fracOval: hardRaster((x, y) => ((x - 95.5) / 10) ** 2 + ((y - 61.5) / 7) ** 2 <= 1),
+    dome: hardRaster((x, y) => y <= 74 && ((x - 96) / 16) ** 2 + ((74 - y) / 20) ** 2 <= 1),
+    strap: scene([[94, 27, 4, 86, 25]]),
+    competing: scene([
+      [86, 60, 20, 20, 12],
+      [115, 54, 18, 18, 22],
+    ]),
+  };
+  for (const [name, pixels] of Object.entries(negatives)) {
+    const { result, last } = lockedState(pixels);
+    assert.equal(Boolean(result.box), false, name);
+    assert.ok(['uncertain', 'nobox', 'unidentified'].includes(last), name);
+  }
+});
+
+test('integer-radius oval sweeps and flat-bottom domes stay silent', () => {
+  let ovalGuided = 0;
+  for (const background of [170, 70]) {
+    const shade = background === 170 ? 20 : 8;
+    for (let rx = 5; rx <= 30; rx++) {
+      for (let ry = 5; ry <= 30; ry++) {
+        const pixels = hardRaster(
+          (x, y) => ((x - 96) / rx) ** 2 + ((y - 62) / ry) ** 2 <= 1,
+          shade,
+          background,
+        );
+        if (['aligned', 'left', 'right'].includes(lockedState(pixels).last)) ovalGuided++;
+      }
+    }
+  }
+  assert.equal(ovalGuided, 0);
+  let domeGuided = 0;
+  for (let width = 16; width <= 34; width += 2) {
+    for (let height = 12; height <= 30; height += 2) {
+      const rx = width / 2,
+        baseY = 74;
+      const pixels = hardRaster(
+        (x, y) => y <= baseY && ((x - 96) / rx) ** 2 + ((baseY - y) / height) ** 2 <= 1,
+      );
+      if (['aligned', 'left', 'right'].includes(lockedState(pixels).last)) domeGuided++;
+    }
+  }
+  assert.equal(domeGuided, 0);
+});
+
+test('loss and a stale gap clear verified guidance immediately', () => {
+  const history = [];
+  const box = { box: { x: 0, y: -1.4, width: 0.4, height: 0.3 }, verified: true };
+  assert.equal(decision(history, box, 0), 'uncertain');
+  assert.equal(decision(history, box, 100), 'uncertain');
+  assert.equal(decision(history, box, 200), 'aligned');
+  assert.equal(decision(history, { state: 'nobox' }, 300), 'nobox');
+  assert.equal(decision(history, box, 400), 'uncertain');
+  assert.equal(decision(history, box, 1000), 'uncertain');
+});
+
+test('a verified distractor is withheld when another patch fails identity', () => {
+  const pixels = scene([
+    [70, 44, 30, 30, 20],
+    [60, 74, 50, 7, 20],
+    [120, 56, 16, 16, 20],
+  ]);
+  const { result, last } = lockedState(pixels);
+  assert.equal(Boolean(result.box), false);
+  assert.equal(last, 'uncertain');
+});
+
+test('true-box positives still acquire advice, including a strap-connected box', () => {
+  assert.equal(lockedState(scene([[86, 56, 20, 20, 20]])).last, 'aligned');
+  assert.equal(lockedState(scene([[74, 56, 20, 20, 20]])).last, 'left');
+  assert.equal(lockedState(scene([[98, 56, 20, 20, 20]])).last, 'right');
+  const strap = scene([
+    [0, 52, 192, 8, 21],
+    [76, 30, 40, 48, 20],
+    [82, 44, 28, 3, 130],
+    [70, 74, 52, 8, 20],
+  ]);
+  assert.equal(lockedState(strap).last, 'aligned');
 });
