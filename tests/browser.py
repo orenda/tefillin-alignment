@@ -35,6 +35,8 @@ def exercise(browser, url, fallback):
     page.on("console", lambda msg: errors.append(msg.text) if "Content Security Policy" in msg.text else None)
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
+    cache_name = page.evaluate("caches.keys().then(keys => keys[0])")
+    assert cache_name.endswith(":13"), cache_name
     assets = page.evaluate("""async () => {
         const cache = await caches.open((await caches.keys())[0]);
         return (await cache.keys()).map(r => r.url.split('/').pop());
@@ -42,6 +44,10 @@ def exercise(browser, url, fallback):
     engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
     assert sorted(a for a in assets if a.startswith("vision_wasm")) == [engine+".js", engine+".wasm"]
     assert "face_landmarker.task" in assets
+
+    start_camera_overlay(page, url, fallback)
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
 
     context.set_offline(True)
     assert page.goto(url+"?private=1#ignore").from_service_worker
@@ -176,6 +182,142 @@ def exercise(browser, url, fallback):
     context.close()
 
 
+def overlay_stats(page):
+    return page.evaluate("""() => {
+        const guide = document.querySelector('#guide');
+        const state = document.querySelector('#readout').dataset.state;
+        const width = guide.width, height = guide.height;
+        if (!width || !height) return {state, painted: 0, green: 0, yellow: 0, cyan: 0};
+        const data = guide.getContext('2d').getImageData(0, 0, width, height).data;
+        let painted = 0, green = 0, yellow = 0, cyan = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+          if (a <= 20) continue;
+          painted++;
+          if (g > 230 && r < 160 && b > 140 && g > r + 70) green++;
+          if (r > 220 && g > 180 && b < 160 && r > b + 40) yellow++;
+          if (b > 180 && g > 150 && r < 170 && b > r + 30) cyan++;
+        }
+        return {state, painted, green, yellow, cyan};
+    }""")
+
+
+def feed_scene(page):
+    page.evaluate("""async () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 480;
+        const ctx = canvas.getContext('2d');
+        window.__kind = 'face';
+        window.__offset = 0;
+        window.__yaw = 0;
+        const paint = () => {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = '#bbb';
+          ctx.fillRect(0, 0, 640, 480);
+          ctx.save();
+          ctx.translate(320, 240);
+          ctx.rotate(window.__yaw || 0);
+          ctx.fillStyle = '#d2b48c';
+          ctx.beginPath();
+          ctx.ellipse(0, 20, 90, 120, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#3a2a24';
+          ctx.fillRect(-40, -138, 80, 18);
+          ctx.fillStyle = '#222';
+          ctx.beginPath(); ctx.arc(-30, 0, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(30, 0, 8, 0, Math.PI * 2); ctx.fill();
+          const d = 60, cx = (window.__offset || 0) * d, cy = -1.20 * d;
+          ctx.fillStyle = '#191919';
+          if (window.__kind === 'box') ctx.fillRect(cx - 14, cy - 14, 28, 28);
+          if (window.__kind === 'oval') {
+            ctx.beginPath(); ctx.ellipse(cx, cy, 16, 11, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          if (window.__kind === 'dome') {
+            ctx.beginPath(); ctx.ellipse(cx, cy + 8, 16, 14, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+          }
+          if (window.__kind === 'hair') {
+            ctx.beginPath(); ctx.ellipse(cx, cy, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          if (window.__kind === 'strap') ctx.fillRect(-2, -118, 4, 80);
+          ctx.restore();
+        };
+        paint();
+        const stream = canvas.captureStream(12);
+        window.__scanFeed = {stream, timer: setInterval(paint, 80)};
+        navigator.mediaDevices.getUserMedia = async () => stream;
+    }""")
+
+
+def start_camera_overlay(page, url, fallback):
+    engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
+    feed_scene(page)
+    page.locator("#camera").click()
+    page.wait_for_function(
+        "() => ['checking','unidentified'].includes(document.querySelector('#readout').dataset.state)",
+        timeout=20000,
+    )
+    face = overlay_stats(page)
+    assert face["painted"] > 0, (engine, "missing eye feedback", face)
+    assert face["green"] == 0 and face["yellow"] == 0, (engine, face)
+    page.evaluate("window.__kind = 'box'")
+    page.wait_for_function(
+        "() => document.querySelector('#readout').dataset.state === 'aligned'",
+        timeout=8000,
+    )
+    box = overlay_stats(page)
+    assert box["green"] > 0 and box["yellow"] == 0, (engine, box)
+    page.evaluate("window.__kind = 'oval'")
+    page.wait_for_timeout(900)
+    oval = overlay_stats(page)
+    assert oval["green"] == 0 and oval["yellow"] == 0, (engine, "oval guidance", oval)
+    assert oval["state"] in ("unidentified", "checking"), (engine, oval)
+    for kind in ("dome", "hair", "strap"):
+        page.evaluate(f"window.__kind = '{kind}'")
+        page.wait_for_timeout(700)
+        stats = overlay_stats(page)
+        assert stats["green"] == 0 and stats["yellow"] == 0, (engine, kind, stats)
+    page.locator("#camera").click()
+    page.evaluate("""() => {
+        const feed = window.__scanFeed;
+        if (feed) {
+          clearInterval(feed.timer);
+          feed.stream.getTracks().forEach(track => track.stop());
+        }
+    }""")
+    print(engine, "start camera overlay", {"face": face, "box": box, "oval": oval})
+
+
+def upgrade_cache(browser, root, url):
+    worker = root / "sw.js"
+    current = worker.read_text()
+    worker.write_text(current.replace("const VERSION = '13';", "const VERSION = '6';", 1))
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
+    assert page.evaluate("caches.keys().then(keys => keys[0])").endswith(":6")
+    worker.write_text(current)
+    page.evaluate("navigator.serviceWorker.getRegistration().then(reg => reg.update())")
+    page.wait_for_function("""async () => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return Boolean(reg && (reg.waiting || (reg.active && reg.active.scriptURL)));
+    }""")
+    page.wait_for_timeout(500)
+    context.close()
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(url)
+    page.wait_for_selector('#offline[data-state="ready"]')
+    names = page.evaluate("caches.keys()")
+    assert any(name.endswith(":13") for name in names), names
+    assert not any(name.endswith(":6") for name in names), names
+    context.close()
+    print("service worker upgraded cache 6 -> 13")
+
+
 def main():
     with TemporaryDirectory() as temp, sync_playwright() as pw:
         root = Path(temp) / "app"
@@ -192,6 +334,7 @@ def main():
                 "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
                 "--enable-unsafe-swiftshader"])
             try:
+                upgrade_cache(browser, root, url)
                 exercise(browser, url, False)
                 worker = root/"sw.js"
                 worker.write_text("WebAssembly.validate = () => false;\n"+worker.read_text())

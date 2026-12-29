@@ -126,6 +126,164 @@ function candidate(patch, pixels, limit) {
   return { x, y, width: width / EYES, height: height / EYES };
 }
 
+function verifiedCandidate(patch, pixels, limit, threshold) {
+  const next = candidate(patch, pixels, limit);
+  if (!next) return null;
+  const left = patch.left,
+    right = patch.right,
+    top = patch.top,
+    bottom = patch.bottom;
+  if (!shapeOk(left, right, top, bottom, threshold)) return { rejected: true, ...next };
+  const cut = darkCut(left, right, top, bottom, threshold);
+  if (!occupiedCorners(left, right, top, bottom, cut)) return { rejected: true, ...next };
+  return next;
+}
+
+function acceptedBox(proposal, threshold) {
+  if (!proposal?.box) return null;
+  return verifiedBox(proposal.box, threshold) ? proposal : null;
+}
+
+// Round hair, moles and other blobs can pass size, fill and side contrast.
+// Keep the corner cut below the surrounding brightness so dim backgrounds
+// cannot fill an oval's empty corners.
+function occupiedCorners(left, right, top, bottom, threshold) {
+  if (left < 2 || right >= WIDTH - 2 || top < 2 || bottom >= HEIGHT - 2) return false;
+  const width = right - left + 1,
+    height = bottom - top + 1;
+  if (width < 4 || height < 4) return false;
+  const cornerW = Math.max(2, Math.round(width * 0.22));
+  const cornerH = Math.max(2, Math.round(height * 0.22));
+  for (const [x0, y0] of [
+    [left, top],
+    [right - cornerW + 1, top],
+    [left, bottom - cornerH + 1],
+    [right - cornerW + 1, bottom - cornerH + 1],
+  ]) {
+    let darkCount = 0;
+    for (let y = y0; y < y0 + cornerH; y++) {
+      for (let x = x0; x < x0 + cornerW; x++) {
+        if (gray[y * WIDTH + x] <= threshold) darkCount++;
+      }
+    }
+    if (darkCount / (cornerW * cornerH) < 0.55) return false;
+  }
+  return true;
+}
+
+function boxBounds(box) {
+  const width = box.width * EYES,
+    height = box.height * EYES;
+  const cx = CENTER + box.x * EYES,
+    cy = EYE_Y + box.y * EYES;
+  return {
+    left: Math.round(cx - width / 2),
+    right: Math.round(cx + width / 2) - 1,
+    top: Math.round(cy - height / 2),
+    bottom: Math.round(cy + height / 2) - 1,
+  };
+}
+
+function regionMean(left, right, top, bottom) {
+  let total = 0,
+    count = 0;
+  for (let y = Math.max(0, top); y <= Math.min(HEIGHT - 1, bottom); y++) {
+    for (let x = Math.max(0, left); x <= Math.min(WIDTH - 1, right); x++) {
+      total += gray[y * WIDTH + x];
+      count++;
+    }
+  }
+  return count ? total / count : 255;
+}
+
+function surroundMean(left, right, top, bottom) {
+  let total = 0,
+    count = 0;
+  for (let y = top; y <= bottom; y++) {
+    if (left >= 2) {
+      total += gray[y * WIDTH + left - 2];
+      count++;
+    }
+    if (right <= WIDTH - 3) {
+      total += gray[y * WIDTH + right + 2];
+      count++;
+    }
+  }
+  return count ? total / count : 255;
+}
+
+function darkCut(left, right, top, bottom, threshold) {
+  const inside = regionMean(left, right, top, bottom);
+  const surround = surroundMean(left, right, top, bottom);
+  const mid = (inside + surround) / 2;
+  return Math.min(Math.max(threshold, mid), surround - 1);
+}
+
+function rowWidth(left, right, y, cut) {
+  let first = -1,
+    last = -1;
+  for (let x = left; x <= right; x++) {
+    if (gray[y * WIDTH + x] > cut) continue;
+    if (first < 0) first = x;
+    last = x;
+  }
+  return first < 0 ? 0 : last - first + 1;
+}
+
+// Ovals narrow toward both ends. A wider base, taper, glare or modest tilt
+// does not shrink both the upper and lower quartiles relative to the middle.
+function elliptical(left, right, top, bottom, cut) {
+  const height = bottom - top + 1;
+  if (height < 8) return false;
+  const mid = rowWidth(left, right, top + Math.round((height - 1) * 0.5), cut);
+  if (mid < 4) return false;
+  const upper = rowWidth(left, right, top + Math.round((height - 1) * 0.2), cut);
+  const lower = rowWidth(left, right, top + Math.round((height - 1) * 0.8), cut);
+  return upper / mid < 0.92 && lower / mid < 0.92;
+}
+
+// A flat-bottom dome keeps a wide base and a narrow cap.
+function flatDome(left, right, top, bottom, cut) {
+  const height = bottom - top + 1;
+  if (height < 8) return false;
+  const mid = rowWidth(left, right, top + Math.round((height - 1) * 0.5), cut);
+  if (mid < 4) return false;
+  const cap = rowWidth(left, right, top, cut);
+  const base = rowWidth(left, right, bottom, cut);
+  return cap / mid < 0.35 && base / mid > 0.9;
+}
+
+function patchFill(left, right, top, bottom, cut) {
+  let darkCount = 0;
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
+      if (gray[y * WIDTH + x] <= cut) darkCount++;
+    }
+  }
+  return darkCount / ((right - left + 1) * (bottom - top + 1));
+}
+
+function shapeOk(left, right, top, bottom, threshold) {
+  const cut = darkCut(left, right, top, bottom, threshold);
+  return (
+    patchFill(left, right, top, bottom, cut) >= 0.68 &&
+    !elliptical(left, right, top, bottom, cut) &&
+    !flatDome(left, right, top, bottom, cut)
+  );
+}
+
+function verifiedBox(box, threshold) {
+  if (!box) return false;
+  const { left, right, top, bottom } = boxBounds(box);
+  const cut = darkCut(left, right, top, bottom, threshold);
+  return (
+    shapeOk(left, right, top, bottom, threshold) &&
+    occupiedCorners(left, right, top, bottom, cut) &&
+    !elliptical(left, right, top, bottom, cut) &&
+    !flatDome(left, right, top, bottom, cut)
+  );
+}
+
 // A strap can connect the box to hair. Look for a dark rectangle even when
 // those pixels form one large component. Four table reads give a strip mean.
 const STRIDE = WIDTH + 1;
@@ -265,7 +423,9 @@ function rectangle(pixels, limit, median) {
   };
 }
 
-export function findBox(pixels, limit) {
+// V6 acquisition: a dark connected patch, or four supported edges when the
+// background is too dark for a threshold mask. This is only a proposal.
+export function proposeBox(pixels, limit) {
   const median = brightness(pixels);
   // A dark background can hide the box in a threshold mask. In that case
   // require four supported edges instead of accepting a connected component.
@@ -292,19 +452,63 @@ export function findBox(pixels, limit) {
   return rectangle(pixels, limit, median) ?? { state: suspicious ? 'uncertain' : 'nobox' };
 }
 
-export function decision(history, result, now) {
-  if (!result.box) {
-    history.length = 0;
-    return result.state;
+export function findBox(pixels, limit) {
+  const median = brightness(pixels);
+  const strict = Math.min(54, Math.round(median * 0.45));
+  const relaxed = Math.min(76, Math.round(median * 0.53));
+  if (median < 32)
+    return acceptedBox(rectangle(pixels, limit, median), relaxed) ?? { state: 'uncertain' };
+  let box = null,
+    suspicious = false,
+    blocked = false;
+  for (const threshold of [strict, relaxed]) {
+    for (let i = 0; i < SIZE; i++) dark[i] = pixels[4 * i + 3] > 220 && gray[i] <= threshold;
+    for (let i = 0; i < SIZE; i++) {
+      if (!dark[i]) continue;
+      const patch = component(i);
+      if (patch.count < 40) continue;
+      suspicious = true;
+      const next = verifiedCandidate(patch, pixels, limit, threshold);
+      if (!next) continue;
+      // A V6-valid patch that fails the shape check is still a competing object.
+      if (next.rejected) {
+        blocked = true;
+        continue;
+      }
+      if (box && Math.hypot(box.x - next.x, box.y - next.y) > 0.08)
+        return { state: 'uncertain' };
+      box ??= next;
+    }
   }
-  const { x, y } = result.box;
+  if (blocked) return { state: 'uncertain' };
+  if (box) return { box, verified: true };
+  const fallback = acceptedBox(rectangle(pixels, limit, median), relaxed);
+  if (fallback) return { box: fallback.box, verified: true };
+  return { state: suspicious ? 'uncertain' : 'nobox' };
+}
+
+export function decision(history, result, now) {
+  if (!result.box || result.verified === false) {
+    history.length = 0;
+    return result.state ?? 'uncertain';
+  }
+  const { x, y, width, height } = result.box;
   const last = history.at(-1);
-  if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12)) history.length = 0;
-  const sample = { x, y, time: now };
+  // A large size change is a new object even when the center stays put.
+  const resized =
+    last &&
+    last.width > 0 &&
+    width > 0 &&
+    (Math.abs(width - last.width) / last.width > 0.45 ||
+      Math.abs(height - last.height) / last.height > 0.45);
+  if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12 || resized))
+    history.length = 0;
+  const previous = history.at(-1);
+  const sample = { x, y, width, height, time: now };
   history.push(sample);
   if (history.length > 3) history.shift();
   if (history.length < 3) return 'uncertain';
-  sample.aligned = last.aligned
+  sample.aligned = previous?.aligned
     ? Math.abs(x) < RELEASE_AT
     : history.every((p) => Math.abs(p.x) < ALIGN_BELOW);
   if (sample.aligned) return 'aligned';
@@ -335,11 +539,22 @@ export function createDetector() {
       EYE_Y - scale * (m.x * v.x + m.y * v.y)
     );
     ctx.drawImage(video, 0, 0);
-    const result = findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
-    if (result.box) {
-      const { x, y, width, height } = result.box;
+    const pixels = ctx.getImageData(0, 0, WIDTH, HEIGHT).data;
+    const proposal = proposeBox(pixels, limit);
+    const result = findBox(pixels, limit);
+    const shown = result.box ?? proposal.box;
+    if (shown) {
+      const { x, y, width, height } = shown;
       tracking.box = { x: x * d, y: y * d, width: width * d, height: height * d };
     }
-    return { tracking, state: decision(history, result, now) };
+    let state = decision(history, result, now);
+    const guided = state === 'left' || state === 'right' || state === 'aligned';
+    tracking.provisional = Boolean(tracking.box) && !guided;
+    tracking.verified = Boolean(result.verified) && guided;
+    if (tracking.box && !guided) state = result.box ? 'checking' : 'unidentified';
+    else if (!tracking.box && state === 'uncertain')
+      state = proposal.box || result.state === 'uncertain' ? 'unidentified' : 'checking';
+    else if (!tracking.box && state === 'nobox') state = 'checking';
+    return { tracking, state };
   };
 }
