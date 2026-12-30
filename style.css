@@ -88,15 +88,12 @@ canvas {
   margin-block: 10px;
   border-radius: 12px;
 }
-.readout[data-state='aligned'] {
-  background: #e3f4e9;
-  color: #0f5b36;
-}
+.readout[data-state='eyes'],
+.readout[data-state='unverified'],
 .readout[data-state='uncertain'],
-.readout[data-state='left'],
-.readout[data-state='right'] {
-  background: #fff0cd;
-  color: #684504;
+.readout[data-state='nobox'] {
+  background: #eef1ee;
+  color: #303b32;
 }
 .readout[data-state='denied'],
 .readout[data-state='host'],

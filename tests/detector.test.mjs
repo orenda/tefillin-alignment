@@ -18,12 +18,46 @@ function scene(rectangles, background = 170) {
   return pixels;
 }
 
-test('direction stays correct across 36 combinations of position, size, exposure and shade', () => {
-  for (const [offset, expected] of [
-    [-12, 'left'],
-    [0, 'aligned'],
-    [12, 'right'],
-  ]) {
+function paintEllipse(pixels, cx, cy, rx, ry, shade, flatBottom = false) {
+  for (let row = Math.floor(cy - ry); row <= Math.ceil(cy + ry); row++) {
+    for (let col = Math.floor(cx - rx); col <= Math.ceil(cx + rx); col++) {
+      if (col < 0 || row < 0 || col >= 192 || row >= 144) continue;
+      const nx = (col + 0.5 - cx) / rx;
+      const ny = (row + 0.5 - cy) / ry;
+      if (nx * nx + ny * ny > 1) continue;
+      if (flatBottom && row > cy) continue;
+      const noise = ((col * 7 + row * 13) % 9) - 4;
+      const value = shade + noise;
+      pixels.set([value, value, value, 255], (row * 192 + col) * 4);
+    }
+  }
+}
+
+function paintHair(pixels, originX = 78) {
+  for (let i = 0; i < 9; i++) {
+    const x = originX + i * 4;
+    for (let y = 28; y < 86; y++) {
+      const wobble = Math.round(Math.sin((y + i) * 0.35) * 1.4);
+      for (let dx = 0; dx < 2; dx++) {
+        const col = x + wobble + dx;
+        if (col < 0 || col >= 192) continue;
+        pixels.set([22, 22, 22, 255], (y * 192 + col) * 4);
+      }
+    }
+  }
+}
+
+function outlineState(result) {
+  const history = [];
+  return decision(history, result);
+}
+
+const GUIDANCE = new Set(['aligned', 'left', 'right']);
+
+test('centered and offset boxes stay unverified, never directional or aligned', () => {
+  let found = 0;
+  let total = 0;
+  for (const offset of [-12, 0, 12]) {
     for (const size of [12, 20, 32]) {
       for (const [light, shade] of [
         [80, 16],
@@ -31,18 +65,26 @@ test('direction stays correct across 36 combinations of position, size, exposure
         [175, 52],
         [220, 70],
       ]) {
+        total++;
         const pixels = scene([[96 + offset - size / 2, 56, size, size, shade]], light);
         const result = findBox(pixels, -0.71);
-        const history = [];
-        assert.equal(decision(history, result, 0), 'uncertain');
-        assert.equal(decision(history, result, 100), 'uncertain');
-        assert.equal(decision(history, result, 200), expected);
+        const state = outlineState(result);
+        assert.equal(GUIDANCE.has(state), false, `${offset}/${size}/${light}`);
+        if (result.box) {
+          found++;
+          assert.equal(state, 'unverified');
+        } else {
+          assert.ok(['uncertain', 'nobox'].includes(result.state), `${offset}/${size}/${light}`);
+        }
       }
     }
   }
+  assert.equal(total, 36);
+  assert.ok(found >= 30, `expected most synthetic boxes to localize, got ${found}/${total}`);
+  console.log(`synthetic centered/offset boxes localized: ${found}/${total}`);
 });
 
-test('no guidance for ambiguous or incomplete patches', () => {
+test('ambiguous or incomplete patches omit the candidate outline', () => {
   const negatives = {
     empty: [],
     competing: [
@@ -69,45 +111,75 @@ test('no guidance for ambiguous or incomplete patches', () => {
     ],
     strap: [[94, 27, 4, 86, 25]],
   };
+  let outlined = 0;
   for (const [name, rectangles] of Object.entries(negatives)) {
     const result = findBox(scene(rectangles), -0.71);
-    assert.ok(['uncertain', 'nobox'].includes(result.state), name);
+    const state = outlineState(result);
+    assert.equal(GUIDANCE.has(state), false, name);
+    if (result.box) outlined++;
+    else assert.ok(['uncertain', 'nobox'].includes(result.state), name);
   }
   assert.equal(findBox(scene([], 15), -0.71).state, 'uncertain');
+  console.log(`named incomplete/ambiguous negatives with unverified outline: ${outlined}/${Object.keys(negatives).length}`);
 });
 
-test('no transient green during movement, missing detections or a long pause', () => {
-  const history = [];
-  const step = (x, time) => decision(history, { box: { x, y: -1.4 } }, time);
-  assert.equal(step(-0.08, 0), 'uncertain');
-  assert.equal(step(0.08, 100), 'uncertain');
-  assert.equal(step(-0.08, 200), 'uncertain');
-  assert.equal(step(0, 300), 'uncertain');
-  assert.equal(step(0, 400), 'uncertain');
-  assert.equal(step(0, 500), 'aligned');
-  assert.equal(step(0, 1300), 'uncertain');
-  assert.equal(decision(history, { state: 'face' }, 1400), 'face');
-  assert.equal(step(0, 1500), 'uncertain');
-  assert.equal(step(0, 1600), 'uncertain');
-  assert.equal(step(0.075, 1700), 'uncertain');
-});
-
-test('green is easier to acquire from either side and has a small release margin', () => {
-  for (const sign of [-1, 1]) {
-    const history = [];
-    let time = 0;
-    const step = (x) => decision(history, { box: { x: sign * x, y: -1.4 } }, (time += 100));
-    const direction = sign === 1 ? 'right' : 'left';
-    assert.deepEqual([step(0.08), step(0.08), step(0.08)], ['uncertain', 'uncertain', direction]);
-    assert.deepEqual([step(0.07), step(0.06), step(0.074)], ['uncertain', 'uncertain', 'aligned']);
-    for (const offset of [0.076, 0.069, 0.081, 0.089]) assert.equal(step(offset), 'aligned');
-    assert.equal(step(0.09), direction);
-    assert.equal(step(0.08), direction);
-    assert.equal(step(0.08), direction);
-    for (const offset of [0, 0, 0]) step(offset);
-    assert.equal(decision(history, { state: 'nobox' }, (time += 100)), 'nobox');
-    assert.equal(step(0.08), 'uncertain');
+test('shape negatives never receive guidance; outline counts are reported', () => {
+  const cases = [];
+  for (const [rx, ry] of [
+    [10, 7],
+    [11, 7],
+    [14, 10],
+    [16, 12],
+    [18, 18],
+  ]) {
+    for (const offset of [-12, 0, 12]) {
+      const pixels = scene([]);
+      paintEllipse(pixels, 96 + offset, 66, rx, ry, 18);
+      cases.push([`oval-${rx}x${ry}@${offset}`, pixels]);
+    }
   }
+  for (const offset of [-12, 0, 12]) {
+    const dome = scene([]);
+    paintEllipse(dome, 96 + offset, 70, 16, 18, 18, true);
+    cases.push([`dome@${offset}`, dome]);
+    const hair = scene([]);
+    paintHair(hair, 78 + offset);
+    cases.push([`hair@${offset}`, hair]);
+    cases.push([`strap@${offset}`, scene([[[94 + offset, 27, 4, 86, 25]]])]);
+    cases.push([
+      `competing@${offset}`,
+      scene([
+        [86 + offset, 60, 20, 20, 12],
+        [115, 54, 18, 18, 22],
+      ]),
+    ]);
+  }
+  let outlined = 0;
+  const hits = [];
+  for (const [name, pixels] of cases) {
+    const result = findBox(pixels, -0.71);
+    const state = outlineState(result);
+    assert.equal(GUIDANCE.has(state), false, name);
+    if (result.box) {
+      outlined++;
+      hits.push(name);
+      assert.equal(state, 'unverified');
+    }
+  }
+  console.log(`shape/strap/competing negatives with unverified outline: ${outlined}/${cases.length}`);
+  if (hits.length) console.log(`outlined negatives: ${hits.join(', ')}`);
+  assert.equal(cases.length, 27);
+});
+
+test('decision never returns guidance after a found patch, loss, or pause', () => {
+  const history = [];
+  const box = { box: { x: 0, y: -1.4 } };
+  assert.equal(decision(history, box, 0), 'unverified');
+  assert.equal(decision(history, box, 100), 'unverified');
+  assert.equal(decision(history, { box: { x: 0.2, y: -1.4 } }, 200), 'unverified');
+  assert.equal(decision(history, { state: 'face' }, 1400), 'face');
+  assert.equal(decision(history, { state: 'nobox' }, 1500), 'nobox');
+  assert.equal(decision(history, box, 1600), 'unverified');
 });
 
 test('reports the full extent of a non-square box in eye coordinates', () => {
@@ -115,6 +187,7 @@ test('reports the full extent of a non-square box in eye coordinates', () => {
   assert.equal(box.x, 0);
   assert.equal(box.width, 24 / 64);
   assert.equal(box.height, 18 / 64);
+  assert.equal(outlineState({ box }), 'unverified');
 });
 
 test('eye frame compensates for roll and ignores changes in gaze', () => {
@@ -149,6 +222,7 @@ test('opposing edges recover the box where it touches the strap', () => {
     assert.ok(box);
     assert.ok(Math.abs(box.x * 64 - offset) <= 1);
     assert.ok(box.width * 64 >= 39 && box.height * 64 >= 46);
+    assert.equal(outlineState({ box }), 'unverified');
   }
 });
 
@@ -167,7 +241,7 @@ test('edge fallback declines competing rectangles and an image boundary', () => 
   }
 });
 
-test('strongly turned faces do not receive centering advice', () => {
+test('strongly turned faces do not receive a tracking overlay', () => {
   const face = [];
   face[468] = { x: 0.3, y: 0.6 };
   face[473] = { x: 0.7, y: 0.6 };

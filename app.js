@@ -13,15 +13,26 @@ const copy = {
   modelwait: ['⋯', 'טוען את המודל', 'Loading the model'],
   face: ['◎', 'הבט ישר למצלמה', 'Look straight at the camera'],
   stalled: ['⋯', 'ממתין לתמונה מהמצלמה', 'Waiting for camera frames'],
+  eyes: [
+    '◎',
+    'הקו מסמן את האמצע בין העיניים. יישר את הבית ביד מול הקו',
+    'The line marks the midpoint between the eyes. Center the box by hand against the line.',
+  ],
+  unverified: [
+    '▢',
+    'מסגרת לא מאומתת. ייתכן שזה לא הבית. בדוק בעצמך מול הקו',
+    'Unverified outline. This may not be the box. Check it yourself against the line.',
+  ],
   uncertain: [
     '?',
-    'אין ודאות. הבט ישר וודא ששתי העיניים וכל הבית בתמונה',
-    'Unsure. Keep both eyes and the whole box in view.',
+    'אין מסגרת ברורה. השתמש בקו שבין העיניים',
+    'No clear outline. Use the line between the eyes.',
   ],
-  nobox: ['?', 'לא זוהתה תפילין', 'No tefillin box detected'],
-  aligned: ['✓', 'ממורכז לרוחב בלבד', 'Centered left to right only'],
-  left: ['←', 'הזז שמאלה', 'Move left (as shown in the mirror)'],
-  right: ['→', 'הזז ימינה', 'Move right (as shown in the mirror)'],
+  nobox: [
+    '?',
+    'אין מסגרת. השתמש בקו שבין העיניים',
+    'No outline. Use the line between the eyes.',
+  ],
   denied: ['!', 'הגישה למצלמה לא אושרה', 'Camera permission denied. Check Chrome’s site permissions.'],
   host: [
     '!',
@@ -94,30 +105,15 @@ export function draw(t, state) {
   ctx.fill();
   if (!box) return;
 
-  // Leave the detected patch visible. The box and arrow follow the head tilt.
-  const color = { aligned: '#76ffae', left: '#ffdf71', right: '#ffdf71' }[state] ?? '#f4fff7';
+  // Optional V6 localization, shown only as a dashed neutral candidate.
+  // Never color, arrows, or alignment marks.
   const halfWidth = box.width / 2 + padding;
   const halfHeight = box.height / 2 + padding;
-  ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.strokeStyle = '#f4fff7';
   ctx.lineWidth = Math.max(2, radius * 0.63);
+  ctx.setLineDash([radius * 1.2, radius * 0.85]);
   ctx.strokeRect(box.x - halfWidth, box.y - halfHeight, 2 * halfWidth, 2 * halfHeight);
-  if (state !== 'left' && state !== 'right') return;
-
-  // Point toward the midline in camera coordinates. CSS mirrors the whole guide.
-  const direction = -Math.sign(box.x);
-  const start = box.x + direction * (halfWidth + gap);
-  const tip = start + direction * 5 * radius;
-  const tail = tip - direction * 2 * radius;
-  ctx.beginPath();
-  ctx.moveTo(start, box.y);
-  ctx.lineTo(tip, box.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(tip, box.y);
-  ctx.lineTo(tail, box.y - radius * 1.4);
-  ctx.lineTo(tail, box.y + radius * 1.4);
-  ctx.closePath();
-  ctx.fill();
+  ctx.setLineDash([]);
 }
 
 const camera = createCamera(video, createDetector(), render);
@@ -129,7 +125,7 @@ document.addEventListener('visibilitychange', () => {
 
 // Share the public address even in a local preview or when opened with tracking parameters.
 const invitation =
-  'נסו את האפליקציה למרכוז תפילין של ראש בעזרת מצלמת הטלפון.\nhttps://orenda.github.io/tefillin-alignment/';
+  'נסו עזר למרכוז תפילין של ראש: קו בין העיניים, בלי זיהוי אוטומטי של הבית.\nhttps://orenda.github.io/tefillin-alignment/';
 const share = $('share');
 share.href = 'https://wa.me/?text=' + encodeURIComponent(invitation);
 share.addEventListener('click', () => camera.stop());
