@@ -317,12 +317,9 @@ export function createDetector() {
       EYE_Y - scale * (m.x * v.x + m.y * v.y)
     );
     ctx.drawImage(video, 0, 0);
-    const result = findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
-    if (result.box) {
-      const { x, y, width, height } = result.box;
-      tracking.box = { x: x * d, y: y * d, width: width * d, height: height * d };
-      return { tracking, state: decision(history, result) };
-    }
-    return { tracking, state: decision(history, result) === 'nobox' ? 'eyes' : result.state };
+    // Keep the eye overlay independent of unused V6 patch localization.
+    findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
+    history.length = 0;
+    return { tracking, state: 'eyes' };
   };
 }

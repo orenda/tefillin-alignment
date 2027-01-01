@@ -15,23 +15,8 @@ const copy = {
   stalled: ['⋯', 'ממתין לתמונה מהמצלמה', 'Waiting for camera frames'],
   eyes: [
     '◎',
-    'הקו מסמן את האמצע בין העיניים. יישר את הבית ביד מול הקו',
-    'The line marks the midpoint between the eyes. Center the box by hand against the line.',
-  ],
-  unverified: [
-    '▢',
-    'מסגרת לא מאומתת. ייתכן שזה לא הבית. בדוק בעצמך מול הקו',
-    'Unverified outline. This may not be the box. Check it yourself against the line.',
-  ],
-  uncertain: [
-    '?',
-    'אין מסגרת ברורה. השתמש בקו שבין העיניים',
-    'No clear outline. Use the line between the eyes.',
-  ],
-  nobox: [
-    '?',
-    'אין מסגרת. השתמש בקו שבין העיניים',
-    'No outline. Use the line between the eyes.',
+    'מרכז את הבית על הקו האנכי שבין העיניים',
+    'Center the box on the vertical line between your eyes.',
   ],
   denied: ['!', 'הגישה למצלמה לא אושרה', 'Camera permission denied. Check Chrome’s site permissions.'],
   host: [
@@ -75,15 +60,15 @@ function render(state, tracking) {
     guide.height = video.videoHeight;
     stage.style.aspectRatio = guide.width + ' / ' + guide.height;
   }
-  draw(tracking, state);
-  show(state);
+  draw(tracking);
+  show(tracking ? 'eyes' : state);
 }
 
-export function draw(t, state) {
+export function draw(t) {
   ctx.resetTransform();
   ctx.clearRect(0, 0, guide.width, guide.height);
   if (!t) return;
-  const { m, u, v, d, top, box } = t,
+  const { m, u, v, d, top } = t,
     radius = Math.max(2.5, Math.min(6, d * 0.032));
   // Draw in the eye frame, with the origin between the eyes and x along the eye line.
   ctx.setTransform(u.x, u.y, v.x, v.y, m.x, m.y);
@@ -91,11 +76,7 @@ export function draw(t, state) {
   ctx.lineWidth = Math.max(1.5, radius * 0.53);
   ctx.setLineDash([radius * 1.35, radius]);
   ctx.beginPath();
-  const gap = radius * 1.5;
-  // Leave room for the lighter base, which can extend beyond the darkest patch.
-  const padding = box ? Math.max(radius, Math.min(box.width, box.height) * 0.17) : 0;
-  const guideTop = box ? Math.max(top - 0.1 * d, box.y + box.height / 2 + padding + gap) : top - 0.1 * d;
-  ctx.moveTo(0, guideTop);
+  ctx.moveTo(0, top - 0.1 * d);
   ctx.lineTo(0, 0.58 * d);
   ctx.stroke();
   ctx.setLineDash([]);
@@ -103,17 +84,6 @@ export function draw(t, state) {
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, 2 * Math.PI);
   ctx.fill();
-  if (!box) return;
-
-  // Optional V6 localization, shown only as a dashed neutral candidate.
-  // Never color, arrows, or alignment marks.
-  const halfWidth = box.width / 2 + padding;
-  const halfHeight = box.height / 2 + padding;
-  ctx.strokeStyle = '#f4fff7';
-  ctx.lineWidth = Math.max(2, radius * 0.63);
-  ctx.setLineDash([radius * 1.2, radius * 0.85]);
-  ctx.strokeRect(box.x - halfWidth, box.y - halfHeight, 2 * halfWidth, 2 * halfHeight);
-  ctx.setLineDash([]);
 }
 
 const camera = createCamera(video, createDetector(), render);

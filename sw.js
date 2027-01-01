@@ -1,7 +1,7 @@
 'use strict';
 // Bump VERSION whenever any precached file changes. Scope separates caches for
 // different project sites sharing a single username.github.io origin.
-const VERSION = '14';
+const VERSION = '15';
 const scope = self.registration.scope;
 const prefix = `tefillin-pwa:${scope}:`;
 const cacheName = prefix + VERSION;

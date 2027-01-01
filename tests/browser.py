@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://orenda.github.io/tefillin-alignment/"
 V6 = "bc3f71e4e88d0831d2c51351ff3634bf611c6228"
+V14 = "567f070e19b7406b64d870c8f7fb12546305071a"
 FORBIDDEN = (
     "Move left",
     "Move right",
@@ -22,6 +23,10 @@ FORBIDDEN = (
     "ממורכז לרוחב",
     "No tefillin box detected",
     "לא זוהתה תפילין",
+    "Unverified outline",
+    "לא מאומתת",
+    "No clear outline",
+    "אין מסגרת",
 )
 
 
@@ -42,6 +47,25 @@ def write_v6(root):
     ]
     for name in names:
         (root / name).write_bytes(check_output(["git", "-C", str(ROOT), "show", f"{V6}:{name}"]))
+    for name in ["icons", "vendor"]:
+        target = root / name
+        if target.exists():
+            continue
+        copytree(ROOT / name, target)
+
+
+def write_rev(root, rev):
+    names = [
+        "index.html",
+        "sw.js",
+        "app.js",
+        "style.css",
+        "detector.js",
+        "camera.js",
+        "manifest.webmanifest",
+    ]
+    for name in names:
+        (root / name).write_bytes(check_output(["git", "-C", str(ROOT), "show", f"{rev}:{name}"]))
     for name in ["icons", "vendor"]:
         target = root / name
         if target.exists():
@@ -129,20 +153,23 @@ def assert_no_guidance_copy(page):
     assert "הזז" not in html
 
 
-def upgrade(browser, url, root):
-    write_v6(root)
+def upgrade(browser, url, root, start):
+    if start == "6":
+        write_v6(root)
+    else:
+        write_rev(root, V14)
     context = browser.new_context(viewport={"width": 360, "height": 780}, is_mobile=True)
     page = context.new_page()
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
-    assert cache_version(page) == ["6"], cache_version(page)
+    assert cache_version(page) == [start], cache_version(page)
     write_candidate(root)
     page.evaluate("""async () => {
         await fetch('./sw.js', {cache: 'reload'});
         const reg = await navigator.serviceWorker.getRegistration();
         await reg.update();
     }""")
-    page.wait_for_function("""async () => (await caches.keys()).some(key => key.endsWith(':14'))""", timeout=20000)
+    page.wait_for_function("""async () => (await caches.keys()).some(key => key.endsWith(':15'))""", timeout=20000)
     context.close()
 
     context = browser.new_context(viewport={"width": 360, "height": 780}, is_mobile=True)
@@ -150,7 +177,7 @@ def upgrade(browser, url, root):
     page.goto(url)
     page.wait_for_selector('#offline[data-state="ready"]')
     versions = cache_version(page)
-    assert versions == ["14"], versions
+    assert versions == ["15"], versions
     context.set_offline(True)
     assert page.goto(url).from_service_worker
     page.locator("#camera").click()
@@ -158,7 +185,7 @@ def upgrade(browser, url, root):
     page.locator("#camera").click()
     page.wait_for_selector("#readout[data-state=off]")
     context.close()
-    print("cache upgrade 6 -> 14 passed offline Start camera")
+    print(f"cache upgrade {start} -> 15 passed offline Start camera")
 
 
 def exercise(browser, url, fallback):
@@ -185,11 +212,12 @@ def exercise(browser, url, fallback):
     engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
     assert sorted(a for a in assets if a.startswith("vision_wasm")) == [engine+".js", engine+".wasm"]
     assert "face_landmarker.task" in assets
-    assert cache_version(page) == ["14"], cache_version(page)
+    assert cache_version(page) == ["15"], cache_version(page)
     assert_no_guidance_copy(page)
     page.locator("#placement summary").click()
     placement = page.locator("#placement").inner_text()
-    assert "לא מאומתת" in placement and "unverified" in placement
+    assert "הקו האנכי" in placement and "vertical line" in placement
+    assert "unverified" not in placement and "לא מאומתת" not in placement
     page.locator("#placement summary").click()
 
     context.set_offline(True)
@@ -235,8 +263,29 @@ def exercise(browser, url, fallback):
         frame.height = frame.videoHeight = 480;
         const ctx = frame.getContext('2d');
         const counts = {
-          positives: 0, positiveOutlines: 0, negatives: 0, negativeOutlines: 0,
-          eyesWithoutBox: 0, guidancePixels: 0, arrows: 0, cleared: 0
+          positives: 0, negatives: 0, eyes: 0, outlines: 0,
+          guidancePixels: 0, arrows: 0, cleared: 0, boxStates: 0
+        };
+        const boxStates = new Set(['unverified', 'uncertain', 'nobox', 'aligned', 'left', 'right']);
+        const assertEyeLineOnly = (tracking) => {
+          overlay.setTransform(tracking.u.x, tracking.u.y, tracking.v.x, tracking.v.y, tracking.m.x, tracking.m.y);
+          const eyePoint = overlay.getTransform().transformPoint({x:0, y:0});
+          const eye = overlay.getImageData(Math.floor(eyePoint.x), Math.floor(eyePoint.y), 1, 1).data;
+          if (eye[3] < 95) throw Error('Missing eye midpoint');
+          const data = overlay.getImageData(0, 0, 640, 480).data;
+          const radius = Math.max(2.5, Math.min(6, tracking.d * 0.032));
+          for (let y = 0; y < 480; y++) {
+            for (let x = 0; x < 640; x++) {
+              const a = data[(y * 640 + x) * 4 + 3];
+              if (a < 20) continue;
+              const dx = x - tracking.m.x, dy = y - tracking.m.y;
+              const along = dx * tracking.u.x + dy * tracking.u.y;
+              if (Math.abs(along) > radius * 2.2) {
+                counts.outlines++;
+                throw Error('Candidate outline rendered');
+              }
+            }
+          }
         };
         const ink = () => {
           const data = overlay.getImageData(0, 0, 640, 480).data;
@@ -279,42 +328,16 @@ def exercise(browser, url, fallback):
               const side = strap ? 0.65 : 0.36;
               ctx.fillRect(offset-side/2, -1.37-side/2, side, side);
               const {tracking, state} = run(face);
-              if (['aligned','left','right'].includes(state)) throw Error('Guidance state '+state);
-              draw(tracking, state);
+              if (boxStates.has(state) || ['aligned','left','right'].includes(state)) {
+                counts.boxStates++;
+                throw Error('Box or guidance state '+state);
+              }
+              if (state !== 'eyes') throw Error('Expected stable eyes state, got '+state);
+              if (tracking?.box) throw Error('Box attached to tracking');
+              draw(tracking);
               if (!tracking) throw Error('Missing eyes on synthetic face');
-              overlay.setTransform(tracking.u.x, tracking.u.y, tracking.v.x, tracking.v.y, tracking.m.x, tracking.m.y);
-              const eyePoint = overlay.getTransform().transformPoint({x:0, y:0});
-              const eye = overlay.getImageData(Math.floor(eyePoint.x), Math.floor(eyePoint.y), 1, 1).data;
-              if (eye[3] < 95) throw Error('Missing eye midpoint');
-              if (!tracking.box) continue;
-              counts.positiveOutlines++;
-              if (state !== 'unverified') throw Error('Candidate was not labeled unverified');
-              const box = tracking.box;
-              const pixel = (x,y) => {
-                const p = overlay.getTransform().transformPoint({x:box.x+x, y:box.y+y});
-                return overlay.getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data;
-              };
-              overlay.setTransform(tracking.u.x, tracking.u.y, tracking.v.x, tracking.v.y, tracking.m.x, tracking.m.y);
-              const radius = Math.max(2.5, Math.min(6, distance * 0.032));
-              const padding = Math.max(radius, Math.min(box.width, box.height)*0.17);
-              const w = box.width/2 + padding, h = box.height/2 + padding;
-              let edge = 0, gaps = 0;
-              for (let t = -w; t <= w; t += 1) {
-                const sample = pixel(t, -h);
-                if (sample[3] > 40) edge++;
-                else gaps++;
-                if (sample[3] > 40 && sample[1] > sample[0] + 30) throw Error('Green outline');
-              }
-              if (edge < 3) throw Error('Missing dashed outline');
-              if (gaps < 1) throw Error('Outline was not dashed');
-              for (const x of [-0.3, 0, 0.3]) {
-                if (pixel(x * box.width, 0)[3]) throw Error('Obscured box');
-              }
-              const arrowX = -Math.sign(offset || 1) * (w + 3 * radius);
-              if (offset && pixel(arrowX, 0)[3] > 40) {
-                counts.arrows++;
-                throw Error('Arrow still drawn');
-              }
+              counts.eyes++;
+              assertEyeLineOnly(tracking);
             }
           }
         }
@@ -343,22 +366,22 @@ def exercise(browser, url, fallback):
           ctx.fill();
         });
 
-        const negativeHits = [];
         for (const angle of [0, 0.2]) {
           for (const [name, painter] of negatives) {
             counts.negatives++;
             const face = paintFace(angle, 92);
             painter();
             const {tracking, state} = run(face);
-            if (['aligned','left','right'].includes(state)) throw Error('Guidance on '+name);
-            draw(tracking, state);
-            if (!tracking) throw Error('Eyes missing on '+name);
-            counts.eyesWithoutBox += tracking.box ? 0 : 1;
-            if (tracking.box) {
-              counts.negativeOutlines++;
-              negativeHits.push(name+'@'+angle);
-              if (state !== 'unverified') throw Error('Negative outline not unverified');
+            if (boxStates.has(state) || ['aligned','left','right'].includes(state)) {
+              counts.boxStates++;
+              throw Error('Box or guidance state on '+name);
             }
+            if (state !== 'eyes') throw Error('Expected stable eyes state on '+name);
+            if (tracking?.box) throw Error('Box attached on '+name);
+            draw(tracking);
+            if (!tracking) throw Error('Eyes missing on '+name);
+            counts.eyes++;
+            assertEyeLineOnly(tracking);
           }
         }
 
@@ -367,10 +390,11 @@ def exercise(browser, url, fallback):
         ctx.fillStyle = '#191919';
         ctx.fillRect(-0.18, -1.55, 0.36, 0.36);
         const live = run(face);
-        draw(live.tracking, live.state);
+        if (live.state !== 'eyes') throw Error('Expected eyes before loss');
+        draw(live.tracking);
         if (ink() < 10) throw Error('Expected overlay before loss');
         const lost = run([]);
-        draw(lost.tracking, lost.state);
+        draw(lost.tracking);
         if (ink() !== 0) throw Error('Face loss left overlay');
         counts.cleared++;
         draw(null, 'stalled');
@@ -380,22 +404,23 @@ def exercise(browser, url, fallback):
         if (ink() !== 0) throw Error('Stop clear failed');
         counts.cleared++;
         if (counts.guidancePixels) throw Error('Guidance colors present');
-        return {counts, negativeHits};
+        return {counts};
     }""")
     counts = report["counts"]
     assert counts["positives"] == 27, counts
+    assert counts["negatives"] == 16, counts
+    assert counts["eyes"] == 43, counts
+    assert counts["outlines"] == 0, counts
+    assert counts["boxStates"] == 0, counts
     assert counts["guidancePixels"] == 0, counts
     assert counts["arrows"] == 0, counts
     assert counts["cleared"] == 3, counts
     print(
         engine,
         "synthetics",
-        f"positives outlined {counts['positiveOutlines']}/{counts['positives']};",
-        f"negatives outlined {counts['negativeOutlines']}/{counts['negatives']};",
-        f"eyes without box {counts['eyesWithoutBox']}/{counts['negatives']}",
+        f"eyes {counts['eyes']}/{counts['positives'] + counts['negatives']};",
+        f"outlines {counts['outlines']}; box-state {counts['boxStates']}",
     )
-    if report["negativeHits"]:
-        print(engine, "negative outlines:", ", ".join(report["negativeHits"]))
 
     camera.click()
     page.wait_for_selector("#readout[data-state=face]", timeout=20000)
@@ -472,10 +497,7 @@ def live_face(pw, url, fallback, y4m, label):
     context.set_offline(True)
     assert page.goto(url).from_service_worker
     page.locator("#camera").click()
-    page.wait_for_selector(
-        '#readout[data-state="eyes"], #readout[data-state="unverified"], #readout[data-state="uncertain"], #readout[data-state="nobox"]',
-        timeout=20000,
-    )
+    page.wait_for_selector('#readout[data-state="eyes"]', timeout=20000)
     page.wait_for_timeout(800)
     info = page.evaluate("""() => {
         const guide = document.querySelector('#guide');
@@ -497,17 +519,16 @@ def live_face(pw, url, fallback, y4m, label):
     engine = "vision_wasm_nosimd_internal" if fallback else "vision_wasm_internal"
     assert info["ink"] > 20, info
     assert info["green"] == 0 and info["yellow"] == 0, info
-    assert info["state"] not in {"aligned", "left", "right"}, info
-    if info["state"] == "unverified":
-        assert "לא מאומתת" in info["he"] and "Unverified" in info["en"], info
+    assert info["state"] == "eyes", info
+    assert "הקו האנכי" in info["he"] and "vertical line" in info["en"], info
+    body = page.inner_text("body")
+    for phrase in FORBIDDEN:
+        assert phrase not in body, phrase
     page.evaluate("document.querySelector('video').pause()")
     page.wait_for_selector("#readout[data-state=stalled]", timeout=3000)
     assert canvas_ink(page) == 0
     page.evaluate("document.querySelector('video').play()")
-    page.wait_for_selector(
-        '#readout[data-state="eyes"], #readout[data-state="unverified"], #readout[data-state="uncertain"], #readout[data-state="nobox"]',
-        timeout=5000,
-    )
+    page.wait_for_selector('#readout[data-state="eyes"]', timeout=5000)
     page.locator("#camera").click()
     page.wait_for_selector("#readout[data-state=off]")
     assert canvas_ink(page) == 0
@@ -529,7 +550,8 @@ def main():
                 "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
                 "--enable-unsafe-swiftshader"])
             try:
-                upgrade(browser, url, root)
+                upgrade(browser, url, root, "6")
+                upgrade(browser, url, root, "14")
                 write_candidate(root)
                 exercise(browser, url, False)
                 faces = Path(temp) / "faces"

@@ -88,10 +88,7 @@ canvas {
   margin-block: 10px;
   border-radius: 12px;
 }
-.readout[data-state='eyes'],
-.readout[data-state='unverified'],
-.readout[data-state='uncertain'],
-.readout[data-state='nobox'] {
+.readout[data-state='eyes'] {
   background: #eef1ee;
   color: #303b32;
 }
