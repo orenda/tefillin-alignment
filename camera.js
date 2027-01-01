@@ -52,7 +52,7 @@ export function createCamera(video, detect, render) {
           return;
         }
       } else if (!stalled && now - lastTime > 500) {
-        // Never leave a previous alignment visible on a frozen camera feed.
+        // Never leave a previous overlay visible on a frozen camera feed.
         stalled = true;
         current.history.length = 0;
         render('stalled');

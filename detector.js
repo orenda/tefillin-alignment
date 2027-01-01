@@ -4,10 +4,6 @@ const WIDTH = 192,
   EYES = 64;
 const CENTER = WIDTH / 2;
 const EYE_Y = HEIGHT + 0.27 * EYES;
-// Offsets are fractions of the distance between the eyes. A small release
-// margin keeps normal hand motion from toggling a confirmed green result.
-const ALIGN_BELOW = 0.075;
-const RELEASE_AT = 0.09;
 const SIZE = WIDTH * HEIGHT;
 const gray = new Uint8Array(SIZE);
 const histogram = new Uint16Array(256);
@@ -292,26 +288,12 @@ export function findBox(pixels, limit) {
   return rectangle(pixels, limit, median) ?? { state: suspicious ? 'uncertain' : 'nobox' };
 }
 
-export function decision(history, result, now) {
-  if (!result.box) {
-    history.length = 0;
-    return result.state;
-  }
-  const { x, y } = result.box;
-  const last = history.at(-1);
-  if (last && (now - last.time > 500 || Math.hypot(x - last.x, y - last.y) > 0.12)) history.length = 0;
-  const sample = { x, y, time: now };
-  history.push(sample);
-  if (history.length > 3) history.shift();
-  if (history.length < 3) return 'uncertain';
-  sample.aligned = last.aligned
-    ? Math.abs(x) < RELEASE_AT
-    : history.every((p) => Math.abs(p.x) < ALIGN_BELOW);
-  if (sample.aligned) return 'aligned';
-  // The camera preview is mirrored.
-  if (history.every((p) => p.x >= ALIGN_BELOW)) return 'right';
-  if (history.every((p) => p.x <= -ALIGN_BELOW)) return 'left';
-  return 'uncertain';
+// Localization is diagnostic only. A found patch is never treated as a
+// confirmed tefillin box and never produces directional or aligned states.
+export function decision(history, result) {
+  history.length = 0;
+  if (!result.box) return result.state;
+  return 'unverified';
 }
 
 export function createDetector() {
@@ -321,7 +303,7 @@ export function createDetector() {
   const ctx = crop.getContext('2d', { willReadFrequently: true });
   return function detect(video, face, history, now) {
     const tracking = eyeFrame(face, video.videoWidth, video.videoHeight);
-    if (!tracking) return { state: decision(history, { state: 'face' }, now) };
+    if (!tracking) return { state: decision(history, { state: 'face' }) };
     const { m, u, v, d, limit } = tracking;
     const scale = EYES / d;
     ctx.resetTransform();
@@ -335,11 +317,9 @@ export function createDetector() {
       EYE_Y - scale * (m.x * v.x + m.y * v.y)
     );
     ctx.drawImage(video, 0, 0);
-    const result = findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
-    if (result.box) {
-      const { x, y, width, height } = result.box;
-      tracking.box = { x: x * d, y: y * d, width: width * d, height: height * d };
-    }
-    return { tracking, state: decision(history, result, now) };
+    // Keep the eye overlay independent of unused V6 patch localization.
+    findBox(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, limit);
+    history.length = 0;
+    return { tracking, state: 'eyes' };
   };
 }

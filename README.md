@@ -1,6 +1,6 @@
 # Tefillin Alignment · מרכוז תפילין של ראש
 
-A mirrored front-camera tool for left/right alignment. It uses the midpoint between the eyes and looks for the dark box high on the forehead. It does not check height or religious placement. Keep your face straight, keep the box and eyes in frame, and use even front lighting. Dark hair, shadows, or other dark objects can confuse it. Video stays on the device.
+A mirrored front-camera centering aid. It shows the midpoint between the eyes and a vertical center line from the first valid eyes. Center the box by hand on that line. The app does not identify the tefillin box, draw a candidate outline, give left/right arrows, show a green aligned result, or make a religious ruling. Keep your face straight, keep the eyes in frame, and use even front lighting. Video stays on the device.
 
 ## Product and engineering handoff
 
@@ -10,7 +10,7 @@ For a new agent, use the [single Markdown brief](handoff/tefillin-agent-brief.md
 
 ## Placement guide
 
-Open **איך מניחים תפילין של ראש? / Head tefillin placement guide**. The original inline diagrams and Hebrew and English instructions work offline. Only the reference links require a connection. Green is a horizontal estimate. Check that the outline follows the actual box, and verify the height and rear knot separately.
+Open **איך מניחים תפילין של ראש? / Head tefillin placement guide**. The original inline diagrams and Hebrew and English instructions work offline. Only the reference links require a connection. Use the diagrams for the manual check. Verify height and the rear knot separately.
 
 The illustrations summarize [Peninei Halakha, 3:9](https://ph.yhb.org.il/21-03-09/), [Chabad’s placement instructions](https://www.chabad.org/library/article_cdo/aid/102426/jewish/Laws-for-Donning-Tefillin.htm) and [guidance on the original hairline and base](https://anash.org/is-it-straight-tefillin-on-the-head/). They are schematic and do not establish personal measurements.
 
@@ -24,19 +24,19 @@ The `invitation` constant in `app.js` points to https://orenda.github.io/tefilli
 
 - `index.html` and `style.css` define the bilingual screen. `app.js` draws the mirrored guide and handles installation, sharing and offline status. The content policy allows local scripts and WebAssembly without inline scripts or styles.
 - `camera.js` requests video only and loads the bundled MediaPipe face model on demand. Hiding the page, stopping or sharing releases the stream. If permission arrives after cancellation, the obsolete session releases that stream immediately. Returning to the app requires a fresh tap.
-- `detector.js` uses the eye corners, with iris centers as a fallback, to rotate and scale a 192 × 144 crop above the eyes. The distance between the eyes spans 64 crop pixels. Two brightness thresholds find dark patches. Geometry, density, visible edges and side contrast help reject shadows and clipped boxes. A strong sideways turn, estimated from the nose relative to the eye midpoint, pauses guidance.
-- When a strap or dark hair merges with the box, a second pass searches for opposing vertical edges. A summed-area table makes the strip brightness tests inexpensive. The detector checks the top and bottom, proportions and size, then checks contrast across both sides and through their middle. Competing rectangles with similar scores suppress guidance. The second pass runs locally and adds no model or runtime dependency.
-- The outline follows the detected edges and head tilt. White means the app is still checking. Yellow shows which way to move with an arrow beside the box. Green means the box is approximately centered.
-- Three consecutive samples within 7.5% of the eye separation turn the outline green. Once green, the outline stays green until the offset reaches 9% or tracking is lost. This small margin reduces flicker. These thresholds are visual aids. Losing the face or box clears the history. A half-second gap in camera frames clears stale guidance. Competing candidates or unstable positions withhold guidance. This may miss a real box in very dim light or against dark hair.
+- `detector.js` uses the eye corners, with iris centers as a fallback, to place the midpoint and center line. The same landmarks rotate and scale a 192 × 144 crop above the eyes. The distance between the eyes spans 64 crop pixels. Two brightness thresholds find dark patches. Geometry, density, visible edges and side contrast help reject shadows and clipped boxes. A strong sideways turn, estimated from the nose relative to the eye midpoint, hides the overlay.
+- When a strap or dark hair merges with a dark patch, a second pass searches for opposing vertical edges. A summed-area table makes the strip brightness tests inexpensive. Competing rectangles with similar scores omit the outline. The second pass runs locally and adds no model or runtime dependency.
+- The eye midpoint and center line appear as soon as the eyes are usable. Status text stays on the same manual centering instruction. The app never draws a candidate outline, green, arrows, or aligned text.
+- Losing the face clears the overlay. A half-second gap in camera frames clears stale marks. Stop clears the overlay.
 - `sw.js` caches static files, the face model and one engine pair. The SIMD feature probe matches the pinned MediaPipe resolver. Keep both variants on the server. Test both paths whenever updating MediaPipe. Camera frames never enter the offline cache.
 
 ## Tests
 
 Run from this directory. Tests are development tools and are excluded from the offline download.
 
-- `node --test tests/detector.test.mjs` with Node 22.18+ checks synthetic crops, competing objects, motion, eye geometry and missing observations.
-- `python3 tests/browser.py` with Python Playwright and Google Chrome checks offline model startup, rotated synthetic frames, camera denial and cancellation, background shutdown and sharing. It runs a local server in a temporary directory, uses a simulated camera, intercepts WhatsApp navigation and forces the fallback engine in the second run.
-- For a field check, try centered and offset boxes in even light, then check ambiguous cases with hair and shadows. Synthetic cases do not measure real-world accuracy.
+- `node --test tests/detector.test.mjs` with Node 22.18+ checks synthetic crops, competing objects, eye geometry, missing observations, and that localization never returns directional or aligned states.
+- `python3 tests/browser.py` with Python Playwright and Google Chrome checks offline model startup through Start camera, both WASM engines, cache upgrade, rotated synthetic frames, camera denial and cancellation, background shutdown and sharing. It runs a local server in a temporary directory, uses a simulated camera, intercepts WhatsApp navigation and forces the fallback engine in the second run.
+- For a field check, confirm the eye line appears and that no candidate outline or box-state text is shown. Synthetic cases do not measure real-world accuracy.
 
 ## Real photo comparison
 
@@ -48,7 +48,7 @@ Compared with version 5 (`74c481a`), using the same 40 [Wikimedia Commons photos
 | Additional 30 | 1 → 6 | 1 → 2 | 0 → 2 of 18 |
 | Controls 64 | 0 → 0 | 0 → 0 | No box expected |
 
-A box match requires at least 50% intersection over union between the raw rectangle and an approximate hand-marked box in the normalized crop. This includes tentative white rectangles and excludes display padding. Only 46 close-ups had usable geometry and enough visible box to mark. Of 21 close-ups with guidance, 15 cleared this overlap threshold. Some outlines cover only the dark front panel, especially with glare on the lid. Direction and religious placement have no independent ground truth.
+Those V6 counts describe the frozen baseline, which still emitted arrows and green. This candidate shows only the eye line and does not emit that guidance. A box match requires at least 50% intersection over union between the raw rectangle and an approximate hand-marked box in the normalized crop. This includes tentative white rectangles and excludes display padding. Only 46 close-ups had usable geometry and enough visible box to mark. Of 21 close-ups with guidance, 15 cleared this overlap threshold. Some outlines cover only the dark front panel, especially with glare on the lid. Direction and religious placement have no independent ground truth.
 
 The 40 originals were development cases. Earlier prototypes gave false arrows on patterned head coverings, hair and a helmet, and false green on hair. Those failures informed the size and edge checks. On the final replay, one control showed a brief arrow before returning to uncertain. No control showed green. The last 20 controls were reserved for a separate check after tuning and had no guidance on any frame. These selected stills include related scenes and cannot establish accuracy on new users or stability during phone movement. Photos and local diagnostics are excluded from the release.
 
